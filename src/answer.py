@@ -104,7 +104,7 @@ def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=complet
            check: bool = True) -> Answer:
     hits = retrieve(index, question, k=k)
     def done(result: Answer) -> Answer:
-        return _log(question, k, hits, result)
+        return _log(k, hits, result)
     best = max((h.score for h in hits), default=0.0)
     if best < min_score():                                    # 1 · nothing relevant
         return done(refuse(f"best match {best:.2f} below threshold"))
@@ -119,8 +119,8 @@ def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=complet
     return done(Answer("answered", reply.answer, cite(hits, reply.citations)))   # 4
 
 
-def _log(question: str, k: int, hits: list[Hit], result: Answer) -> Answer:
-    line = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "question": question,
+def _log(k: int, hits: list[Hit], result: Answer) -> Answer:
+    line = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "status": result.status, "reason": result.reason, "k": k,
             "best_score": round(max((h.score for h in hits), default=0.0), 3),
             "retrieved": [h.chunk.id for h in hits], "cited": [s["chunk_id"] for s in result.sources]}
