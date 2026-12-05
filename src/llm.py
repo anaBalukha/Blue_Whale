@@ -26,7 +26,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
-from openai import OpenAI
+from openai import (
+    OpenAI,
+    APIError,
+    RateLimitError,
+    APIConnectionError,
+    APITimeoutError,
+)
 
 from . import offline
 from .privacy import append_log
@@ -46,6 +52,39 @@ PRICES = {
     offline.MODEL: (0.0, 0.0),
 }
 
+DEFAULT_TIMEOUT_SECONDS = 45
+MAX_PROVIDER_RETRIES = 0
+
+
+class ProviderUnavailable(RuntimeError):
+    """Safe provider failure, distinct from a grounded refusal."""
+
+
+def provider_call(operation, **kwargs):
+    try:
+        return operation(**kwargs)
+
+    except RateLimitError:
+        raise ProviderUnavailable(
+            "Model provider rate limit reached. Try again later."
+        ) from None
+
+    except APITimeoutError:
+        raise ProviderUnavailable(
+            "Model provider request timed out."
+        ) from None
+
+    except APIConnectionError:
+        raise ProviderUnavailable(
+            "Model provider connection unavailable."
+        ) from None
+
+    except APIError:
+        raise ProviderUnavailable(
+            "Model provider request failed."
+        ) from None
+
+
 _client: OpenAI | None = None
 
 
@@ -55,7 +94,12 @@ def get_client() -> OpenAI:
         key = os.environ.get("OPENROUTER_API_KEY")
         if not key:
             raise RuntimeError("OPENROUTER_API_KEY is not set; copy .env.example to .env")
-        _client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=key)
+        _client = OpenAI(
+            base_url=OPENROUTER_BASE_URL,
+            api_key=key,
+            timeout=DEFAULT_TIMEOUT_SECONDS,
+            max_retries=MAX_PROVIDER_RETRIES,
+        )
     return _client
 
 
@@ -164,7 +208,8 @@ def complete_json(prompt: str, image: bytes | None = None, schema: dict | None =
     if image is not None:
         content.append({"type": "image_url", "image_url": {"url": data_url(image)}})
     t0 = time.perf_counter()
-    resp = client.chat.completions.create(
+    resp = provider_call(
+        client.chat.completions.create,
         model=CHAT_MODEL,
         messages=[{"role": "user", "content": content}],
         response_format={"type": "json_schema",
@@ -179,7 +224,11 @@ def embed(texts: list[str]) -> np.ndarray:
     if OFFLINE:
         return offline.embed(texts, log=log_usage)
     t0 = time.perf_counter()
-    resp = client.embeddings.create(model=EMBED_MODEL, input=texts)
+    resp = provider_call(
+        client.embeddings.create,
+        model=EMBED_MODEL,
+        input=texts,
+    )
     log_usage(resp, latency_ms=ms_since(t0), kind="embed")
     v = np.array([d.embedding for d in resp.data], dtype=np.float32)
     return v / np.linalg.norm(v, axis=1, keepdims=True)   # unit length
@@ -230,7 +279,10 @@ def complete_tools(
     if max_tokens is not None:
         kwargs["max_tokens"] = max_tokens
 
-    response = get_client().chat.completions.create(**kwargs)
+    response = provider_call(
+        get_client().chat.completions.create,
+        **kwargs,
+    )
     log_usage(
         response,
         latency_ms=ms_since(started),
@@ -302,7 +354,10 @@ class Stream:
             kwargs["tools"] = self.tools
             kwargs["tool_choice"] = "auto"
 
-        response = client.chat.completions.create(**kwargs)
+        response = provider_call(
+            client.chat.completions.create,
+            **kwargs,
+        )
 
         try:
             for chunk in response:
