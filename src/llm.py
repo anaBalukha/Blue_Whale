@@ -76,23 +76,74 @@ def ms_since(t0: float) -> int:
     return int((time.perf_counter() - t0) * 1000)
 
 
-def cost_usd(model: str, tokens_in: int, tokens_out: int) -> float:
-    price_in, price_out = PRICES.get(model, (0.0, 0.0))
-    return round((tokens_in * price_in + tokens_out * price_out) / 1_000_000, 6)
+def cost_usd(model: str, tokens_in: int, tokens_out: int) -> float | None:
+    """Estimate cost only when the model price is known."""
+    if model not in PRICES:
+        return None
+
+    price_in, price_out = PRICES[model]
+    return round(
+        (tokens_in * price_in + tokens_out * price_out) / 1_000_000,
+        6,
+    )
 
 
-def log_usage(resp, latency_ms: int = 0, kind: str = "chat", **extra) -> dict:
+def log_usage(
+    resp,
+    latency_ms: int = 0,
+    kind: str = "chat",
+    *,
+    requested_model: str | None = None,
+    **extra,
+) -> dict:
     usage = getattr(resp, "usage", None)
-    tokens_in = getattr(usage, "prompt_tokens", 0) or 0
-    tokens_out = getattr(usage, "completion_tokens", 0) or 0
-    model = getattr(resp, "model", None) or (EMBED_MODEL if kind == "embed" else CHAT_MODEL)
+
+    tokens_in = getattr(usage, "prompt_tokens", None)
+    tokens_out = getattr(usage, "completion_tokens", None)
+
+    if kind == "embed" and tokens_in is not None and tokens_out is None:
+        tokens_out = 0
+
+    usage_available = tokens_in is not None and tokens_out is not None
+
+    requested_model = requested_model or (
+        EMBED_MODEL if kind == "embed" else CHAT_MODEL
+    )
+
+    model = getattr(resp, "model", None) or requested_model
+
+    provider_extra = getattr(usage, "model_extra", None) or {}
+    provider_cost = getattr(usage, "cost", None)
+
+    if provider_cost is None:
+        provider_cost = provider_extra.get("cost")
+
+    if OFFLINE or model == offline.MODEL:
+        cost = 0.0
+        cost_source = "offline"
+
+    elif provider_cost is not None:
+        cost = float(provider_cost)
+        cost_source = "provider"
+
+    elif usage_available and model in PRICES:
+        cost = cost_usd(model, tokens_in, tokens_out)
+        cost_source = "estimate"
+
+    else:
+        cost = None
+        cost_source = "unavailable"
+
     line = {
         "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "kind": kind,
         "model": model,
-        "tokens_in": tokens_in,            # includes image tokens when there is an image
+        "requested_model": requested_model,
+        "tokens_in": tokens_in,
         "tokens_out": tokens_out,
-        "cost_usd": cost_usd(model, tokens_in, tokens_out),
+        "usage_available": usage_available,
+        "cost_usd": cost,
+        "cost_source": cost_source,
         "latency_ms": latency_ms,
     }
     line.update(extra)
@@ -185,6 +236,7 @@ def complete_tools(
         response,
         latency_ms=ms_since(started),
         kind="chat",
+        requested_model=kwargs["model"],
     )
 
     message = response.choices[0].message
