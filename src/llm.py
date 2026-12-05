@@ -140,7 +140,13 @@ def embed_model_name() -> str:
     return offline.MODEL if OFFLINE else EMBED_MODEL
 
 
-def complete_tools(messages: list[dict], tool_schemas: list[dict]) -> dict:
+def complete_tools(
+    messages: list[dict],
+    tool_schemas: list[dict],
+    *,
+    model: str | None = None,
+    timeout: float | None = None,
+) -> dict:
     """Ask the model for one response or a tool request.
 
     The model only requests tools. src.act decides whether they run.
@@ -153,13 +159,20 @@ def complete_tools(messages: list[dict], tool_schemas: list[dict]) -> dict:
         )
 
     started = time.perf_counter()
-    response = get_client().chat.completions.create(
-        model=CHAT_MODEL,
-        messages=messages,
-        tools=tool_schemas,
-        tool_choice="auto",
-        temperature=0,
-    )
+    kwargs = {
+        "model": model or CHAT_MODEL,
+        "messages": messages,
+        "temperature": 0,
+    }
+
+    if tool_schemas:
+        kwargs["tools"] = tool_schemas
+        kwargs["tool_choice"] = "auto"
+
+    if timeout is not None:
+        kwargs["timeout"] = timeout
+
+    response = get_client().chat.completions.create(**kwargs)
     log_usage(
         response,
         latency_ms=ms_since(started),
