@@ -85,3 +85,63 @@ def append_log(path, record):
 
         with path.open("a", encoding="utf-8") as file:
             file.write(json.dumps(record) + "\n")
+
+
+LOG_LOCATIONS = {
+    "usage": ("BLUE_WHALE_USAGE_LOG", "logs/usage.jsonl"),
+    "answers": ("BLUE_WHALE_ANSWER_LOG", "logs/answers.jsonl"),
+    "tools": ("BLUE_WHALE_TOOL_LOG", "logs/tools.jsonl"),
+    "drift": ("BLUE_WHALE_DRIFT_LOG", "logs/drift.jsonl"),
+}
+
+
+def operational_logs():
+    """Return the four configured operational log locations."""
+    return {
+        name: Path(os.environ.get(variable, default))
+        for name, (variable, default) in LOG_LOCATIONS.items()
+    }
+
+
+def main(argv=None):
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Manage Blue Whale operational logs."
+    )
+
+    parser.add_argument(
+        "action",
+        choices=["status", "prune", "delete"],
+    )
+
+    parser.add_argument(
+        "--confirm",
+        action="store_true",
+        help="Explicitly authorize deletion of operational logs.",
+    )
+
+    args = parser.parse_args(argv)
+
+    if args.action == "delete" and not args.confirm:
+        parser.error("Deletion requires --confirm.")
+
+    for name, path in operational_logs().items():
+        if args.action == "status":
+            print(name, "exists" if path.is_file() else "absent")
+
+        elif args.action == "prune":
+            removed = prune_log(path)
+            print(name, "expired records removed:", removed)
+
+        elif args.action == "delete":
+            with _LOCK:
+                path.unlink(missing_ok=True)
+
+            print(name, "deleted or already absent")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
