@@ -1,0 +1,120 @@
+{
+  "timestamp": "2026-12-05T23:42:07.004922+00:00",
+  "commit": "a382751a45e00e7d9b70300bd93c450d46fc3a35",
+  "mode": "offline_injected_model",
+  "request_count": 12,
+  "model_calls": 12,
+  "status_distribution": {
+    "200": 12
+  },
+  "requests": [
+    {
+      "request": 1,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 2,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 3,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 4,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 5,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 6,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 7,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 8,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 9,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 10,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 11,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    },
+    {
+      "request": 12,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      }
+    }
+  ]
+}
