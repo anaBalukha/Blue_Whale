@@ -125,6 +125,12 @@ from .llm import complete_tools
 from .tools import tools_for
 
 MAX_ROUNDS = 3
+MAX_TOOL_CALLS_PER_ROUND = 4
+
+TOOL_BUDGET_MESSAGE = (
+    f"Stopped: more than {MAX_TOOL_CALLS_PER_ROUND} "
+    "tool calls requested in one model round."
+)
 
 SYSTEM_PROMPT = (
     "You are Blue Whale, an assistant for trusted project decisions. "
@@ -199,6 +205,13 @@ def act(
             return ActionReply(
                 "answered",
                 response.get("content") or "",
+                executed,
+            )
+
+        if len(requested) > MAX_TOOL_CALLS_PER_ROUND:
+            return ActionReply(
+                "stopped",
+                TOOL_BUDGET_MESSAGE,
                 executed,
             )
 

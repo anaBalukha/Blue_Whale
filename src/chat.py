@@ -5,6 +5,8 @@ import time
 
 from .act import (
     MAX_ROUNDS,
+    MAX_TOOL_CALLS_PER_ROUND,
+    TOOL_BUDGET_MESSAGE,
     SYSTEM_PROMPT,
     as_assistant,
     call_tool,
@@ -55,6 +57,11 @@ def chat_turn(question, caller=None, llm=None):
                     raise RuntimeError("Empty model response.")
 
                 status = "answered"
+                break
+
+            if len(current.tool_calls) > MAX_TOOL_CALLS_PER_ROUND:
+                status = "stopped"
+                error = TOOL_BUDGET_MESSAGE
                 break
 
             if round_number == MAX_ROUNDS - 1:
