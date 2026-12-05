@@ -8,10 +8,44 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .act import act
+from .rate_limit import RequestLimiter
 from .chat import chat_turn
 
 
 app = FastAPI(title="Blue Whale")
+
+app.state.request_limiter = RequestLimiter()
+
+
+@app.middleware("http")
+async def enforce_request_budget(request, call_next):
+    if (
+        request.method == "POST"
+        and request.url.path in {"/act", "/chat"}
+    ):
+        allowed, retry_after = (
+            app.state.request_limiter.admit()
+        )
+
+        if not allowed:
+            return JSONResponse(
+                status_code=429,
+                headers={
+                    "Retry-After": str(retry_after)
+                },
+                content={
+                    "error": {
+                        "code": "RATE_LIMITED",
+                        "message": (
+                            "Request limit reached. "
+                            "Try again later."
+                        ),
+                    }
+                },
+            )
+
+    return await call_next(request)
+
 
 
 class Ask(BaseModel):
