@@ -29,6 +29,7 @@ import numpy as np
 from openai import OpenAI
 
 from . import offline
+from .privacy import append_log
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 LOG_PATH = Path(os.environ.get("BLUE_WHALE_USAGE_LOG", "logs/usage.jsonl"))
@@ -147,9 +148,7 @@ def log_usage(
         "latency_ms": latency_ms,
     }
     line.update(extra)
-    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with LOG_PATH.open("a") as f:
-        f.write(json.dumps(line) + "\n")
+    append_log(LOG_PATH, line)
     if os.environ.get("BLUE_WHALE_VERBOSE") == "1":
         print(json.dumps(line), file=sys.stderr)
     return line

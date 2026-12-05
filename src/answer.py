@@ -20,6 +20,7 @@ from pydantic import BaseModel, ConfigDict
 
 from .citation_text import sentence_units, has_end_citation
 from .index import Index
+from .privacy import append_log
 from .llm import complete_json, embed_model_name
 from .retrieve import Hit, hybrid
 
@@ -124,7 +125,5 @@ def _log(k: int, hits: list[Hit], result: Answer) -> Answer:
             "status": result.status, "reason": result.reason, "k": k,
             "best_score": round(max((h.score for h in hits), default=0.0), 3),
             "retrieved": [h.chunk.id for h in hits], "cited": [s["chunk_id"] for s in result.sources]}
-    ANSWER_LOG.parent.mkdir(parents=True, exist_ok=True)
-    with ANSWER_LOG.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(line) + "\n")
+    append_log(ANSWER_LOG, line)
     return result

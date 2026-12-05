@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from .misha_retrieval_tool import ToolFailure
 from .tools import Tool
+from .privacy import append_log
 
 
 def brief(error: ValidationError, known_fields: set[str]) -> str:
@@ -104,10 +105,7 @@ def call_tool(
         path = Path(
             os.environ.get("BLUE_WHALE_TOOL_LOG", "logs/tools.jsonl")
         )
-        path.parent.mkdir(parents=True, exist_ok=True)
-
-        with path.open("a", encoding="utf-8") as file:
-            file.write(json.dumps(line) + "\n")
+        append_log(path, line)
     except OSError:
         line["ok"] = False
         line["error"] = (
