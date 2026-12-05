@@ -3,7 +3,7 @@
 import re
 
 BOUNDARY = re.compile(
-    r"""[.!?]+["'”’)]*(?=\s|$|\[\d+\]|[A-Za-z])|\n+"""
+    r"""(?:(?<!\d)\.|\.(?!\d)|[!?])[.!?]*["'”’)]*(?=\s|$|\[\d+\]|[A-Za-z0-9])|\n+"""
 )
 
 POST_CITATIONS = re.compile(
