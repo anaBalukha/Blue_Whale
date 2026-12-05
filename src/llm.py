@@ -146,6 +146,8 @@ def complete_tools(
     *,
     model: str | None = None,
     timeout: float | None = None,
+    response_format: dict | None = None,
+    max_tokens: int | None = None,
 ) -> dict:
     """Ask the model for one response or a tool request.
 
@@ -171,6 +173,12 @@ def complete_tools(
 
     if timeout is not None:
         kwargs["timeout"] = timeout
+
+    if response_format is not None:
+        kwargs["response_format"] = response_format
+
+    if max_tokens is not None:
+        kwargs["max_tokens"] = max_tokens
 
     response = get_client().chat.completions.create(**kwargs)
     log_usage(

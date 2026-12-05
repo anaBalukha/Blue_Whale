@@ -16,6 +16,23 @@ JUDGE_MODEL = os.environ.get(
 
 THRESHOLD = 0.70
 
+JUDGE_RESPONSE_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "judgment",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": {
+                "score": {"type": "number"},
+                "reason": {"type": "string"},
+            },
+            "required": ["score", "reason"],
+            "additionalProperties": False,
+        },
+    },
+}
+
 RUBRIC = """You are grading an answer from Blue Whale,
 a project decision and conversation drift assistant.
 
@@ -97,8 +114,10 @@ def judge(
     reply = complete_tools(
         [{"role": "user", "content": prompt}],
         [],
-        timeout=30,
+        timeout=45,
         model=JUDGE_MODEL,
+        response_format=JUDGE_RESPONSE_FORMAT,
+        max_tokens=2048,
     )
 
     return parse_judgment(reply.get("content") or "")

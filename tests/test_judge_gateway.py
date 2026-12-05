@@ -82,7 +82,9 @@ def test_judge_uses_independent_model_and_actual_sources(monkeypatch):
 
     assert tools == []
     assert kwargs["model"] == "anthropic/test-judge"
-    assert kwargs["timeout"] == 30
+    assert kwargs["timeout"] == 45
+    assert kwargs["max_tokens"] == 2048
+    assert kwargs["response_format"] == judge_module.JUDGE_RESPONSE_FORMAT
 
 
 def test_same_model_family_is_rejected(monkeypatch):
@@ -141,11 +143,15 @@ def test_gateway_supports_judge_without_tools(monkeypatch):
         [],
         model="anthropic/test-judge",
         timeout=30,
+        response_format=judge_module.JUDGE_RESPONSE_FORMAT,
+        max_tokens=2048,
     )
 
     assert len(requests) == 1
     assert requests[0]["model"] == "anthropic/test-judge"
     assert requests[0]["timeout"] == 30
+    assert requests[0]["max_tokens"] == 2048
+    assert requests[0]["response_format"] == judge_module.JUDGE_RESPONSE_FORMAT
     assert "tools" not in requests[0]
     assert "tool_choice" not in requests[0]
 
