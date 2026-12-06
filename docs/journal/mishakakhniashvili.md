@@ -111,3 +111,113 @@ the account has no available credits.
 Next time, I would distinguish read-only proposals from
 consequential execution in the contract and test the
 confirmation boundary before enabling any state changes.
+
+## Week 8 - Fallback Chain
+
+*Retrospective entry, written December 6, 2026.*
+
+I investigated provider availability and failure
+handling while collecting live golden evaluations.
+
+Some free models returned rate-limit and availability
+errors. The original model configuration could not
+complete all planned evaluations reliably.
+
+I introduced bounded provider timeouts, disabled
+automatic SDK retries and added sanitized provider
+failure handling in src/llm.py.
+
+Provider failures are distinguished from legitimate
+grounded refusals.
+
+However, this is only part of the Fallback Chain
+pattern. The dedicated model router, automatic fallback
+between model families, safe caching and before/after
+measurement experiments are not yet implemented on
+the audited development branch.
+
+Next time, I would define the fallback chain, request
+budget and cache eligibility before collecting a large
+live benchmark.
+
+The full Lab 8 implementation remains outstanding.
+
+
+## Week 9 - Golden Set Gate
+
+*Work recorded December 6, 2026.*
+
+I expanded Blue Whale's golden evaluation set to ten
+questions and added an independent semantic judge from
+a different model family.
+
+My most useful question was g3, which asks whether an
+explicit user request to change the MVP interface is
+conversation drift. It protects the priority of explicit
+user decisions and checks multi-document grounding.
+
+Three live evaluation runs each passed 9/10 questions.
+Case g3 failed every time because of citation coverage
+or citation validation, despite sufficient retrieval.
+
+I preserved the original benchmark and added three
+supplemental regression questions. The offline
+supplemental run passed only one of three questions.
+
+I also rehearsed a deliberately broken relevance check.
+The original offline pipeline passed 10/10, while the
+broken version passed only 2/10 and exited with code 1.
+
+This taught me that a correct answer can still fail an
+important product contract and that a gate must detect
+such failures rather than hide them.
+
+I delegated implementation drafts and evidence scripts
+to ChatGPT at rung 3, executed the experiments and
+inspected the resulting reports.
+
+Remote CI proof and independent human review remain
+pending at the time of this entry.
+
+Next time, I would test multi-document citation
+coverage earlier and budget live provider requests
+before starting repeated evaluations.
+
+## Week 10 - Security and Safety
+
+*Work recorded December 6, 2026.*
+
+I investigated five attack categories against Blue
+Whale using synthetic inputs and isolated environments.
+
+The original offline grounded answer reproduced an
+instruction embedded in a retrieved document. I added
+a regression test, observed its failure and introduced
+a source-security guard.
+
+I also investigated request flooding. Before the
+rate limiter, twelve sequential HTTP requests reached
+the injected test model. After the limiter, ten were
+accepted and two received HTTP 429.
+
+Additional work included citation boundary validation,
+bounded tool execution batches and sanitized provider
+failure handling.
+
+I removed raw questions from operational answer logs,
+implemented seven-day log retention and added an
+explicit operator-level deletion command.
+
+The complete offline regression suite reached 278
+passing tests.
+
+Limitations:
+Offline injection experiments do not establish live
+model resistance. The rate limiter is process-local.
+Authenticated multi-user session isolation is not
+implemented. Local deletion does not remove provider
+records or historical Git copies.
+
+Next time, I would establish a threat model and
+privacy requirements before implementing the
+retrieval and tool execution interfaces.

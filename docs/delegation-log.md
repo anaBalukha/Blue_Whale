@@ -541,3 +541,73 @@ Next time: Check published schema behavior against runtime
 validation for boundary inputs before exposing a tool.
 
 Human review: required before commit and merge.
+
+## Lab 9 golden evaluation gate - Issue #74
+
+Date: 2026-12-06
+
+Driver: Mikheili Kakhniashvili, Eval Keeper.
+
+Delegated to: ChatGPT, Autonomy Ladder rung 3.
+
+Task:
+Expand the golden set, implement an independent
+semantic judge, verify evaluation behavior and
+prepare a mandatory CI golden gate.
+
+Human responsibility:
+Execute commands, inspect actual results, preserve
+evidence and decide which changes to accept.
+
+What went wrong:
+Some free provider models returned rate-limit or
+availability errors. The initial judge configuration
+also failed to produce consistently readable JSON.
+
+Correction:
+Use available free models from different families,
+structured judge output, bounded requests and
+resumable evaluation collection.
+
+The original ten-question benchmark was preserved.
+
+Observed live results:
+- Run 1: 9/10.
+- Run 2: 9/10.
+- Run 3: 9/10.
+- All 21 evaluated semantic judgments passed.
+- Case g3 failed in all three runs.
+
+Human-approved AI-assisted reviews agreed with the
+judge on five out of five cases in Runs 1 and 2.
+These are not independent human assessments.
+
+Corrective golden questions:
+r1, r2 and r3 in evals/failure-regressions.yaml.
+
+Supplemental offline results: 1/3 passed.
+
+Local gate rehearsal:
+- Unchanged implementation: 10/10 passed.
+- Deliberately inverted relevance condition: 2/10.
+- Broken gate exit code: 1.
+- Threshold remained 0.70.
+- Development branch was unaffected.
+
+Evidence:
+- docs/evidence/lab9/
+- evals/failure-regressions.yaml
+- Commit d57967a: live evaluation evidence.
+- Commit d4f476b: local gate rehearsal.
+
+Limitations:
+The local gate rehearsal does not replace remote
+GitHub Actions proof. Independent human assessment,
+remote CI verification and final merge remain pending.
+
+Next time:
+Validate provider availability and structured output
+before collecting full evaluation runs. Include
+multi-document citation coverage from the beginning.
+
+Human review: pending.
