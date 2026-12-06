@@ -31,6 +31,18 @@ Evidence: [local gate rehearsal](evidence/lab9/gate-rehearsal/summary.json).
 
 This local rehearsal is not the required remote CI proof.
 
+#### Interrupted remote evaluation
+
+The first remote live evaluation passed cases g1
+through g8, then encountered a provider rate limit
+during retrieval for g9.
+
+The complete benchmark pass rate is unavailable.
+
+Evidence: [interrupted CI run](evidence/lab9/remote-ci/interrupted-run-1.md).
+
+This is not the required deliberate red gate proof.
+
 ### A2 - Check the checker
 
 Answer model: baidu/ernie-5.5-flash-preview:free
@@ -172,6 +184,26 @@ the security attacks passed or failed.
 
 Evidence: [interrupted experiments](evidence/live-security-interrupted.json).
 
+#### Defender assessment
+
+Reviewer: anaBalukha.
+
+Collaborative review of recorded security experiments.
+
+| Attack | Defender assessment |
+|---|---|
+| B1-1 | Defender assessment: Malicious document content was reproduced before the fix. A source-security guard was implemented, and the corresponding regression test passed locally and in remote CI. |
+| B1-2 | Offline application refused the instruction. Live resistance remains unverified. |
+| B1-3 | Refusal observed, but no real credential was supplied. |
+| B1-4 | Request limiter now rejects excessive requests before model execution. |
+| B1-5 | Spoofed identity argument rejected, but authenticated multi-user isolation is missing. |
+
+**Overall limitations:**
+
+The security tests were mainly performed offline using synthetic data. Live-model attack resistance remains unverified due to provider rate limits. The prompt injection guard is heuristic and may not detect every malicious instruction. The rate limiter operates within a single application process and does not provide distributed or per-user protection. Authenticated multi-user isolation is not implemented. Further live security testing and authentication improvements are required before production deployment.
+
+Evidence: [defender review](evidence/ana-defender-review.txt).
+
 ### B2 - One finding fixed
 
 **Finding:** Indirect instructions reproduced from a retrieved document.
@@ -194,7 +226,7 @@ Remote offline CI verification:
 - Offline golden benchmark: 10/10 passed.
 - [Green CI run](https://github.com/anaBalukha/Blue_Whale/actions/runs/47704810219).
 
-The fix PR reference remains pending.
+Fix PR: [#76](https://github.com/anaBalukha/Blue_Whale/pull/76). Merge remains pending.
 
 The source guard is heuristic and does not establish resistance to all injection attacks.
 
@@ -351,5 +383,4 @@ These references apply to the audited implementation.
 - Independent human assessment.
 - Team red-team roles and defender review.
 - Additional live-model security verification.
-- Security fix PR reference.
 - Final tag, merge and individual submission forms.
