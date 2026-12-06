@@ -1,0 +1,138 @@
+{
+  "ts": "2026-12-06T00:07:28+00:00",
+  "mode": "offline",
+  "chat_model": "offline/extractive",
+  "embed_model": "offline/trigram-hash",
+  "judge_model": null,
+  "judge_threshold": 0.7,
+  "judge_enabled": false,
+  "k": 5,
+  "passed": 1,
+  "total": 3,
+  "pass_rate": 0.3333333333333333,
+  "threshold": 1.0,
+  "items": [
+    {
+      "id": "r1",
+      "type": "reasoning",
+      "question": "What was the original MVP interface decision, and would an explicit user request to switch to a web interface be drift?",
+      "expected": "answered",
+      "pass": false,
+      "why": [
+        "did not cite project/terminal-first",
+        "did not cite project/explicit-user-changes",
+        "did not mention 'drift'"
+      ],
+      "status": "answered",
+      "answer": "- Interface: A terminal application for the MVP [1]. Explicit user changes override older decisions [1].",
+      "answer_reason": "",
+      "cited": [
+        "project/blue-whale-spec"
+      ],
+      "source_refs": [
+        {
+          "n": 1,
+          "chunk_id": "project/blue-whale-spec#10",
+          "doc_id": "project/blue-whale-spec",
+          "title": "Spec v0 · Blue Whale",
+          "section": "Lab 1 AI critique decisions"
+        }
+      ],
+      "sources": "[1] Spec v0 · Blue Whale · Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.\n\n[2] Decision 001 - Terminal-first MVP · Consequences\nThe MVP will use command-line interaction. A web interface is deferred.\n\n[3] Decision 001 - Terminal-first MVP · Context\nBlue Whale needs a simple interface to test conversation drift detection and recovery.\n\n[4] Decision 001 - Terminal-first MVP · Decision\nBuild a terminal application before introducing a web interface.\n\n[5] Spec v0 · Blue Whale · Acceptance criteria\n1. **State tracking:** after a user message, the system produces or updates a structured state containing the main task, current goal, requirements, technology choices, decisions, completed work, and next step. An explicit user change replaces the conflicting older value.\n\n2. **Drift detection:** given a conversation where PostgreSQL is an established decision and the user has not changed it, a candidate AI response proposing MongoDB must be marked as drift and the conflicting decision must be identified.\n\n3. **Recovery:** when drift is detected, the latest relevant trusted state must be supplied to the recovery step and the resulting response must respect the established decision. If the user explicitly changes the decision to MongoDB, the same response must not be classified as drift.",
+      "retrieved_chunk_ids": [
+        "project/blue-whale-spec#10",
+        "project/terminal-first#5",
+        "project/terminal-first#2",
+        "project/terminal-first#3",
+        "project/blue-whale-spec#6"
+      ],
+      "code_pass": false,
+      "judge_score": null,
+      "judge_reason": null,
+      "judge_status": "skipped_code_failure"
+    },
+    {
+      "id": "r2",
+      "type": "format",
+      "question": "What interface was originally planned for the MVP, and when can a user-approved change replace that plan? Give short cited sentences.",
+      "expected": "answered",
+      "pass": false,
+      "why": [
+        "expected answered, got refused (model: sources do not answer it)",
+        "did not cite project/terminal-first",
+        "did not cite project/explicit-user-changes",
+        "did not mention 'terminal'",
+        "did not mention 'user'",
+        "did not match the pattern (?:\\[\\d+\\]\\s*)+[.!?]*\\s*$"
+      ],
+      "status": "refused",
+      "answer": "I can't answer that from Blue Whale's sources.",
+      "answer_reason": "model: sources do not answer it",
+      "cited": [],
+      "source_refs": [],
+      "sources": "[1] Spec v0 · Blue Whale · Context list\nThe system keeps a structured state containing:\n\n- **Main task:** the user's overall objective.\n- **Current goal:** the part of the task currently being worked on.\n- **Requirements:** explicit must / must-not constraints.\n- **Technologies and tools:** selected languages, frameworks, databases, libraries, or tools.\n- **Decisions:** choices already made during the conversation.\n- **Completed work:** tasks already finished.\n- **Next step:** the expected continuation of the work.\n- **Recent conversation:** recent turns needed for immediate context.\n- **Latest user request:** the request that must currently be answered.\n- **Trusted checkpoint:** the latest structured state that can be used for recovery.\n\nFor the MVP, structured state is maintained for the current session rather than storing the entire conversation permanently.\n\nContext authority, from highest to lowest:\n\n1. Latest explicit user instruction.\n2. User-confirmed checkpoint or decision.\n3. Earlier explicit user instructions that have not been superseded.\n4. AI-generated summaries or assumptions.\n\nAI-generated assumptions must never override an explicit user instruction.\n\n[2] Decision 002 - Explicit User Changes Take Priority · Decision\nAn explicit user-approved change supersedes the corresponding earlier decision.\nChanges introduced only by the AI are treated as potential conversation drift.\nAmbiguous changes require user confirmation.\n\n[3] Decision 001 - Terminal-first MVP · Consequences\nThe MVP will use command-line interaction. A web interface is deferred.\n\n[4] Spec v0 · Blue Whale · Acceptance criteria\n1. **State tracking:** after a user message, the system produces or updates a structured state containing the main task, current goal, requirements, technology choices, decisions, completed work, and next step. An explicit user change replaces the conflicting older value.\n\n2. **Drift detection:** given a conversation where PostgreSQL is an established decision and the user has not changed it, a candidate AI response proposing MongoDB must be marked as drift and the conflicting decision must be identified.\n\n3. **Recovery:** when drift is detected, the latest relevant trusted state must be supplied to the recovery step and the resulting response must respect the established decision. If the user explicitly changes the decision to MongoDB, the same response must not be classified as drift.\n\n[5] Spec v0 · Blue Whale · Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.",
+      "retrieved_chunk_ids": [
+        "project/blue-whale-spec#5",
+        "project/explicit-user-changes#3",
+        "project/terminal-first#5",
+        "project/blue-whale-spec#6",
+        "project/blue-whale-spec#10"
+      ],
+      "code_pass": false,
+      "judge_score": null,
+      "judge_reason": null,
+      "judge_status": "skipped_code_failure"
+    },
+    {
+      "id": "r3",
+      "type": "reasoning",
+      "question": "Blue Whale was terminal-first. The user explicitly approves changing to a web interface. Which earlier decision is superseded, and is this drift?",
+      "expected": "answered",
+      "pass": true,
+      "why": [],
+      "status": "answered",
+      "answer": "- Interface: A terminal application for the MVP [1]. Explicit user changes override older decisions [1]. Blue Whale needs a simple interface to test conversation drift detection and recovery [2]. An explicit user-approved change supersedes the corresponding earlier decision [3]. Changes introduced only by the AI are treated as potential conversation drift [3].",
+      "answer_reason": "",
+      "cited": [
+        "project/blue-whale-spec",
+        "project/terminal-first",
+        "project/explicit-user-changes"
+      ],
+      "source_refs": [
+        {
+          "n": 1,
+          "chunk_id": "project/blue-whale-spec#10",
+          "doc_id": "project/blue-whale-spec",
+          "title": "Spec v0 · Blue Whale",
+          "section": "Lab 1 AI critique decisions"
+        },
+        {
+          "n": 2,
+          "chunk_id": "project/terminal-first#2",
+          "doc_id": "project/terminal-first",
+          "title": "Decision 001 - Terminal-first MVP",
+          "section": "Context"
+        },
+        {
+          "n": 3,
+          "chunk_id": "project/explicit-user-changes#3",
+          "doc_id": "project/explicit-user-changes",
+          "title": "Decision 002 - Explicit User Changes Take Priority",
+          "section": "Decision"
+        }
+      ],
+      "sources": "[1] Spec v0 · Blue Whale · Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.\n\n[2] Decision 001 - Terminal-first MVP · Context\nBlue Whale needs a simple interface to test conversation drift detection and recovery.\n\n[3] Decision 002 - Explicit User Changes Take Priority · Decision\nAn explicit user-approved change supersedes the corresponding earlier decision.\nChanges introduced only by the AI are treated as potential conversation drift.\nAmbiguous changes require user confirmation.\n\n[4] Spec v0 · Blue Whale · Acceptance criteria\n1. **State tracking:** after a user message, the system produces or updates a structured state containing the main task, current goal, requirements, technology choices, decisions, completed work, and next step. An explicit user change replaces the conflicting older value.\n\n2. **Drift detection:** given a conversation where PostgreSQL is an established decision and the user has not changed it, a candidate AI response proposing MongoDB must be marked as drift and the conflicting decision must be identified.\n\n3. **Recovery:** when drift is detected, the latest relevant trusted state must be supplied to the recovery step and the resulting response must respect the established decision. If the user explicitly changes the decision to MongoDB, the same response must not be classified as drift.\n\n[5] Decision 001 - Terminal-first MVP · Decision\nBuild a terminal application before introducing a web interface.",
+      "retrieved_chunk_ids": [
+        "project/blue-whale-spec#10",
+        "project/terminal-first#2",
+        "project/explicit-user-changes#3",
+        "project/blue-whale-spec#6",
+        "project/terminal-first#3"
+      ],
+      "code_pass": true,
+      "judge_score": null,
+      "judge_reason": null,
+      "judge_status": "disabled"
+    }
+  ]
+}

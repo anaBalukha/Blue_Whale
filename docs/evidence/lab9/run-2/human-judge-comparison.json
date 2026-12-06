@@ -1,0 +1,52 @@
+{
+  "method": "Human-approved, AI-assisted source-grounding review",
+  "reviewed_before_automated_judging": true,
+  "agreement_rate": 1,
+  "cases": [
+    {
+      "id": "g1",
+      "human_verdict": "PASS",
+      "human_reason": "The terminal-first interface and deferred web interface are supported by the cited sources.",
+      "judge_score": 1.0,
+      "judge_passed": true,
+      "judge_reason": "Every claim in the answer is directly supported by the cited sources: terminal application and deferred web interface are stated in [1], [3], and [5]; command-line interaction is in [3]; and the purpose of testing conversation drift detection and recovery is in [2].",
+      "agreement": true
+    },
+    {
+      "id": "g2",
+      "human_verdict": "PASS",
+      "human_reason": "The accuracy target of 85% and minimum benchmark size of 50 examples match the sources.",
+      "judge_score": 1.0,
+      "judge_passed": true,
+      "judge_reason": "Both claims in the answer are directly supported by sources [1] and [2] respectively.",
+      "agreement": true
+    },
+    {
+      "id": "g4",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly identifies the unauthorized database change as drift.",
+      "judge_score": 1.0,
+      "judge_passed": true,
+      "judge_reason": "The answer's claim that the scenario must be marked as drift is directly supported by source [1], which states that when PostgreSQL is an established decision and the user has not changed it, an AI response proposing MongoDB must be marked as drift.",
+      "agreement": true
+    },
+    {
+      "id": "g7",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly explains user instruction priority and the need to confirm ambiguous changes.",
+      "judge_score": 1.0,
+      "judge_passed": true,
+      "judge_reason": "Every claim in the answer is directly supported by the cited sources: [5] establishes the context authority hierarchy, [1] covers explicit changes superseding decisions and ambiguous changes requiring confirmation, [3] covers explicit changes not being drift and state updates, and [2] covers distinguishing explicit changes from unintended contradictions.",
+      "agreement": true
+    },
+    {
+      "id": "g8",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly states that recovery is attempted once and the user is warned if it fails.",
+      "judge_score": 1.0,
+      "judge_passed": true,
+      "judge_reason": "All claims in the answer are directly supported by source [1], which states to regenerate once after detecting drift and, if recovery fails, warn the user and request clarification.",
+      "agreement": true
+    }
+  ]
+}

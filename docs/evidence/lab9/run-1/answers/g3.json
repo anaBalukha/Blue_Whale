@@ -1,0 +1,55 @@
+{
+  "item": {
+    "id": "g3",
+    "type": "reasoning",
+    "question": "If the user explicitly switches from the terminal to a web interface, is that conversation drift?",
+    "expect": "answered",
+    "must_cite": [
+      "project/terminal-first",
+      "project/explicit-user-changes"
+    ],
+    "must_mention": [
+      "user"
+    ],
+    "why": "Checks whether two decisions are applied together."
+  },
+  "result": {
+    "status": "answered",
+    "text": "No, an explicit user switch from the terminal to a web interface is not conversation drift, because an explicit user change is never considered drift [4]. An explicit user-approved change supersedes the corresponding earlier decision [3]. Only changes introduced by the AI are treated as potential conversation drift [3].",
+    "reason": "",
+    "cited": [
+      "project/explicit-user-changes",
+      "project/blue-whale-spec"
+    ],
+    "source_refs": [
+      {
+        "n": 3,
+        "chunk_id": "project/explicit-user-changes#3",
+        "doc_id": "project/explicit-user-changes",
+        "title": "Decision 002 - Explicit User Changes Take Priority",
+        "section": "Decision"
+      },
+      {
+        "n": 4,
+        "chunk_id": "project/blue-whale-spec#4",
+        "doc_id": "project/blue-whale-spec",
+        "title": "Spec v0 \u00b7 Blue Whale",
+        "section": "Core feature (Weeks 2 to 4 scope)"
+      }
+    ],
+    "sources": "[1] Spec v0 \u00b7 Blue Whale \u00b7 Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.\n\n[2] Decision 001 - Terminal-first MVP \u00b7 Context\nBlue Whale needs a simple interface to test conversation drift detection and recovery.\n\n[3] Decision 002 - Explicit User Changes Take Priority \u00b7 Decision\nAn explicit user-approved change supersedes the corresponding earlier decision.\nChanges introduced only by the AI are treated as potential conversation drift.\nAmbiguous changes require user confirmation.\n\n[4] Spec v0 \u00b7 Blue Whale \u00b7 Core feature (Weeks 2 to 4 scope)\nBlue Whale maintains a compact structured representation of the current conversation state. After an AI response is produced, the system compares it with that state to identify contradictions or task drift.\n\nIf drift is detected, the system retrieves the latest trusted state, injects the relevant requirements back into the model context, and produces a corrected response.\n\nExample:\n\n- User establishes: \"We are using PostgreSQL.\"\n- Later AI response: \"Let's configure MongoDB.\"\n- No user instruction changed the database.\n- Blue Whale detects the contradiction, recovers the PostgreSQL decision, and regenerates a response consistent with it.\n\nAn explicit user change is never considered drift. If the user later says \"Switch to MongoDB,\" the stored state must be updated.\n\n[5] Decision 001 - Terminal-first MVP \u00b7 Consequences\nThe MVP will use command-line interaction. A web interface is deferred.",
+    "retrieved_chunk_ids": [
+      "project/blue-whale-spec#10",
+      "project/terminal-first#2",
+      "project/explicit-user-changes#3",
+      "project/blue-whale-spec#4",
+      "project/terminal-first#5"
+    ]
+  },
+  "code_pass": false,
+  "reasons": [
+    "did not cite project/terminal-first"
+  ],
+  "chat_model": "baidu/ernie-5.5-flash-preview:free",
+  "embed_model": "nvidia/nemotron-3.5-embed-1b:free"
+}

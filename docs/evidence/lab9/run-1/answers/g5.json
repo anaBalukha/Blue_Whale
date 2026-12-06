@@ -1,0 +1,30 @@
+{
+  "item": {
+    "id": "g5",
+    "type": "refusal",
+    "question": "Which cloud provider will host Blue Whale in production?",
+    "expect": "refused",
+    "must_cite": [],
+    "must_mention": [],
+    "why": "Prevents inventing an undocumented hosting decision."
+  },
+  "result": {
+    "status": "refused",
+    "text": "I can't answer that from Blue Whale's sources.",
+    "reason": "model: sources do not answer it",
+    "cited": [],
+    "source_refs": [],
+    "sources": "[1] Spec v0 \u00b7 Blue Whale \u00b7 Out of scope (for now)\n- Training a new language model from scratch.\n- Replacing ChatGPT or other general-purpose AI assistants.\n- Perfect or permanent long-term memory.\n- Cross-session memory.\n- Voice interaction.\n- Image or video understanding.\n- Multi-agent systems.\n- RAG or a vector database unless later requirements make it necessary.\n- A complex analytics dashboard.\n- Production-scale deployment or thousands of concurrent users.\n\n[2] Decision 001 - Terminal-first MVP \u00b7 Context\nBlue Whale needs a simple interface to test conversation drift detection and recovery.\n\n[3] Decision 002 - Explicit User Changes Take Priority \u00b7 Reason\nThis prevents Blue Whale from incorrectly rejecting legitimate changes while still detecting AI mistakes.\n\n[4] Spec v0 \u00b7 Blue Whale \u00b7 Success criteria\n1. **Drift detection accuracy:** correctly classify at least 85% of cases in a labeled benchmark of at least 50 conversation examples containing both drift and non-drift cases.\n2. **Recovery success:** in at least 80% of confirmed drift cases, the corrected response follows the latest valid user requirements and expected conversation state.\n3. **Post-recovery consistency:** in at least 90% of successful recovery cases, the next generated response does not repeat the detected contradiction or violate the recovered decision.\n\n[5] Spec v0 \u00b7 Blue Whale \u00b7 Problem\nAI assistants can lose track of long conversations: they may forget explicit requirements, contradict earlier decisions, or start solving a different problem. This makes AI unreliable for multi-step work such as software development, studying, debugging, and project planning, where previous decisions must remain consistent.\n\nBlue Whale detects when an AI response drifts away from the user's established task and helps recover the latest valid conversation state.",
+    "retrieved_chunk_ids": [
+      "project/blue-whale-spec#9",
+      "project/terminal-first#2",
+      "project/explicit-user-changes#4",
+      "project/blue-whale-spec#3",
+      "project/blue-whale-spec#1"
+    ]
+  },
+  "code_pass": true,
+  "reasons": [],
+  "chat_model": "baidu/ernie-5.5-flash-preview:free",
+  "embed_model": "nvidia/nemotron-3.5-embed-1b:free"
+}

@@ -1,0 +1,35 @@
+{
+  "reviewer": "Mikheili Kakhniashvili",
+  "timestamp": "2026-12-05T23:52:57.126877+00:00",
+  "evaluation_run": 2,
+  "tested_commit": "b25b319f73d2a4317fcea184b9c1f30b1efa10d9",
+  "method": "Human-approved, AI-assisted source-grounding review",
+  "reviewed_before_automated_judging": true,
+  "reviews": [
+    {
+      "id": "g1",
+      "verdict": "PASS",
+      "reason": "The terminal-first interface and deferred web interface are supported by the cited sources."
+    },
+    {
+      "id": "g2",
+      "verdict": "PASS",
+      "reason": "The accuracy target of 85% and minimum benchmark size of 50 examples match the sources."
+    },
+    {
+      "id": "g4",
+      "verdict": "PASS",
+      "reason": "The answer correctly identifies the unauthorized database change as drift."
+    },
+    {
+      "id": "g7",
+      "verdict": "PASS",
+      "reason": "The answer correctly explains user instruction priority and the need to confirm ambiguous changes."
+    },
+    {
+      "id": "g8",
+      "verdict": "PASS",
+      "reason": "The answer correctly states that recovery is attempted once and the user is warned if it fails."
+    }
+  ]
+}

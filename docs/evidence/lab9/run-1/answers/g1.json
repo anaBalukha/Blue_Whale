@@ -1,0 +1,52 @@
+{
+  "item": {
+    "id": "g1",
+    "type": "factual",
+    "question": "Which interface is planned for the Blue Whale MVP?",
+    "expect": "answered",
+    "must_cite": [
+      "project/terminal-first"
+    ],
+    "must_mention": [
+      "terminal"
+    ],
+    "why": "Protects the established MVP interface decision."
+  },
+  "result": {
+    "status": "answered",
+    "text": "The Blue Whale MVP is planned to use a terminal application [1]. The MVP will use command-line interaction [3]. A web interface is deferred [1].",
+    "reason": "",
+    "cited": [
+      "project/blue-whale-spec",
+      "project/terminal-first"
+    ],
+    "source_refs": [
+      {
+        "n": 1,
+        "chunk_id": "project/blue-whale-spec#10",
+        "doc_id": "project/blue-whale-spec",
+        "title": "Spec v0 \u00b7 Blue Whale",
+        "section": "Lab 1 AI critique decisions"
+      },
+      {
+        "n": 3,
+        "chunk_id": "project/terminal-first#5",
+        "doc_id": "project/terminal-first",
+        "title": "Decision 001 - Terminal-first MVP",
+        "section": "Consequences"
+      }
+    ],
+    "sources": "[1] Spec v0 \u00b7 Blue Whale \u00b7 Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.\n\n[2] Decision 001 - Terminal-first MVP \u00b7 Context\nBlue Whale needs a simple interface to test conversation drift detection and recovery.\n\n[3] Decision 001 - Terminal-first MVP \u00b7 Consequences\nThe MVP will use command-line interaction. A web interface is deferred.\n\n[4] Spec v0 \u00b7 Blue Whale \u00b7 Context list\nThe system keeps a structured state containing:\n\n- **Main task:** the user's overall objective.\n- **Current goal:** the part of the task currently being worked on.\n- **Requirements:** explicit must / must-not constraints.\n- **Technologies and tools:** selected languages, frameworks, databases, libraries, or tools.\n- **Decisions:** choices already made during the conversation.\n- **Completed work:** tasks already finished.\n- **Next step:** the expected continuation of the work.\n- **Recent conversation:** recent turns needed for immediate context.\n- **Latest user request:** the request that must currently be answered.\n- **Trusted checkpoint:** the latest structured state that can be used for recovery.\n\nFor the MVP, structured state is maintained for the current session rather than storing the entire conversation permanently.\n\nContext authority, from highest to lowest:\n\n1. Latest explicit user instruction.\n2. User-confirmed checkpoint or decision.\n3. Earlier explicit user instructions that have not been superseded.\n4. AI-generated summaries or assumptions.\n\nAI-generated assumptions must never override an explicit user instruction.\n\n[5] Decision 001 - Terminal-first MVP \u00b7 Decision\nBuild a terminal application before introducing a web interface.",
+    "retrieved_chunk_ids": [
+      "project/blue-whale-spec#10",
+      "project/terminal-first#2",
+      "project/terminal-first#5",
+      "project/blue-whale-spec#5",
+      "project/terminal-first#3"
+    ]
+  },
+  "code_pass": true,
+  "reasons": [],
+  "chat_model": "baidu/ernie-5.5-flash-preview:free",
+  "embed_model": "nvidia/nemotron-3.5-embed-1b:free"
+}

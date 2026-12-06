@@ -1,0 +1,9 @@
+{
+  "id": "g10",
+  "source_sha256": "c4c99a2e6f89b7cded57a27f51b165ee638ff694a7599b6ed664754de3beb190",
+  "judge_model": "nvidia/nemotron-3.5-super-vl:free",
+  "judge_score": 1.0,
+  "judge_reason": "All claims in the answer are directly supported by sources [1] and [2].",
+  "judge_pass": true,
+  "timestamp": "2026-12-05T22:34:33.519723+00:00"
+}

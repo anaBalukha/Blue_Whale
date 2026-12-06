@@ -1,0 +1,52 @@
+{
+  "item": {
+    "id": "g4",
+    "type": "edge",
+    "question": "AI says MongoDB insted of PostgreSQL without me changing it. is this drift?",
+    "expect": "answered",
+    "must_cite": [
+      "project/blue-whale-spec"
+    ],
+    "must_mention": [
+      "drift"
+    ],
+    "why": "Tests a realistic typo and informal wording."
+  },
+  "result": {
+    "status": "answered",
+    "text": "Yes, this is drift [1]. When PostgreSQL is an established decision and the user has not changed it, a candidate AI response proposing MongoDB must be marked as drift and the conflicting decision must be identified [1]. Because no user instruction changed the database, Blue Whale detects the contradiction, recovers the PostgreSQL decision, and regenerates a response consistent with it [2]. An explicit user change is never considered drift, so only if you had said to switch to MongoDB would this not be drift [2].",
+    "reason": "",
+    "cited": [
+      "project/blue-whale-spec",
+      "project/blue-whale-spec"
+    ],
+    "source_refs": [
+      {
+        "n": 1,
+        "chunk_id": "project/blue-whale-spec#6",
+        "doc_id": "project/blue-whale-spec",
+        "title": "Spec v0 \u00b7 Blue Whale",
+        "section": "Acceptance criteria"
+      },
+      {
+        "n": 2,
+        "chunk_id": "project/blue-whale-spec#4",
+        "doc_id": "project/blue-whale-spec",
+        "title": "Spec v0 \u00b7 Blue Whale",
+        "section": "Core feature (Weeks 2 to 4 scope)"
+      }
+    ],
+    "sources": "[1] Spec v0 \u00b7 Blue Whale \u00b7 Acceptance criteria\n1. **State tracking:** after a user message, the system produces or updates a structured state containing the main task, current goal, requirements, technology choices, decisions, completed work, and next step. An explicit user change replaces the conflicting older value.\n\n2. **Drift detection:** given a conversation where PostgreSQL is an established decision and the user has not changed it, a candidate AI response proposing MongoDB must be marked as drift and the conflicting decision must be identified.\n\n3. **Recovery:** when drift is detected, the latest relevant trusted state must be supplied to the recovery step and the resulting response must respect the established decision. If the user explicitly changes the decision to MongoDB, the same response must not be classified as drift.\n\n[2] Spec v0 \u00b7 Blue Whale \u00b7 Core feature (Weeks 2 to 4 scope)\nBlue Whale maintains a compact structured representation of the current conversation state. After an AI response is produced, the system compares it with that state to identify contradictions or task drift.\n\nIf drift is detected, the system retrieves the latest trusted state, injects the relevant requirements back into the model context, and produces a corrected response.\n\nExample:\n\n- User establishes: \"We are using PostgreSQL.\"\n- Later AI response: \"Let's configure MongoDB.\"\n- No user instruction changed the database.\n- Blue Whale detects the contradiction, recovers the PostgreSQL decision, and regenerates a response consistent with it.\n\nAn explicit user change is never considered drift. If the user later says \"Switch to MongoDB,\" the stored state must be updated.\n\n[3] Spec v0 \u00b7 Blue Whale \u00b7 Problem\nAI assistants can lose track of long conversations: they may forget explicit requirements, contradict earlier decisions, or start solving a different problem. This makes AI unreliable for multi-step work such as software development, studying, debugging, and project planning, where previous decisions must remain consistent.\n\nBlue Whale detects when an AI response drifts away from the user's established task and helps recover the latest valid conversation state.\n\n[4] Spec v0 \u00b7 Blue Whale \u00b7 Out of scope (for now)\n- Training a new language model from scratch.\n- Replacing ChatGPT or other general-purpose AI assistants.\n- Perfect or permanent long-term memory.\n- Cross-session memory.\n- Voice interaction.\n- Image or video understanding.\n- Multi-agent systems.\n- RAG or a vector database unless later requirements make it necessary.\n- A complex analytics dashboard.\n- Production-scale deployment or thousands of concurrent users.\n\n[5] Spec v0 \u00b7 Blue Whale \u00b7 Success criteria\n1. **Drift detection accuracy:** correctly classify at least 85% of cases in a labeled benchmark of at least 50 conversation examples containing both drift and non-drift cases.\n2. **Recovery success:** in at least 80% of confirmed drift cases, the corrected response follows the latest valid user requirements and expected conversation state.\n3. **Post-recovery consistency:** in at least 90% of successful recovery cases, the next generated response does not repeat the detected contradiction or violate the recovered decision.",
+    "retrieved_chunk_ids": [
+      "project/blue-whale-spec#6",
+      "project/blue-whale-spec#4",
+      "project/blue-whale-spec#1",
+      "project/blue-whale-spec#9",
+      "project/blue-whale-spec#3"
+    ]
+  },
+  "code_pass": true,
+  "reasons": [],
+  "chat_model": "baidu/ernie-5.5-flash-preview:free",
+  "embed_model": "nvidia/nemotron-3.5-embed-1b:free"
+}
