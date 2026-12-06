@@ -65,7 +65,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           set -o pipefail
-          python -m evals.run_golden --k 5 2>&1 | tee evals/ci-evidence/golden.log
+          python -u -m evals.run_golden --k 5 --case-delay 15 2>&1 | tee evals/ci-evidence/golden.log
 
       - name: Upload evaluation evidence
         if: always()

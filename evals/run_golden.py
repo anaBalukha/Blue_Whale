@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import time
 
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,7 +25,7 @@ from evals.judge import judge as semantic_judge
 from src.answer import answer, format_sources
 from src.index import load
 from src.retrieve import hybrid
-from src.llm import CHAT_MODEL, OFFLINE, embed_model_name
+from src.llm import CHAT_MODEL, OFFLINE, embed_model_name, ProviderUnavailable
 
 
 GOLDEN = Path("evals/golden.yaml")
@@ -176,6 +177,7 @@ def run(
     *,
     use_judge: bool | None = None,
     judge_fn=semantic_judge,
+    case_delay: float = 0,
 ) -> dict:
     """Evaluate all golden questions and save actual evidence."""
 
@@ -187,6 +189,9 @@ def run(
             "A real judge cannot run in offline mode."
         )
 
+    if not 0 <= case_delay <= 60:
+        raise ValueError("Case delay must be between 0 and 60 seconds.")
+
     selected_judge = judge_fn if use_judge else None
 
     spec = yaml.safe_load(
@@ -196,16 +201,55 @@ def run(
     index = load()
     rows = []
 
-    for item in spec["items"]:
-        result = ask(index, item["question"], k=k)
-        details = {}
+    for position, item in enumerate(spec["items"]):
 
-        ok, why = passes(
-            item,
-            result,
-            judge=selected_judge,
-            details=details,
-        )
+        if position and not OFFLINE and case_delay:
+            time.sleep(case_delay)
+
+        try:
+            result = ask(index, item["question"], k=k)
+            details = {}
+
+            ok, why = passes(
+                item,
+                result,
+                judge=selected_judge,
+                details=details,
+            )
+
+        except ProviderUnavailable as exc:
+            now = datetime.now(timezone.utc)
+
+            partial = {
+                "ts": now.isoformat(),
+                "mode": "offline" if OFFLINE else "live",
+                "status": "interrupted",
+                "chat_model": CHAT_MODEL,
+                "embed_model": embed_model_name(),
+                "judge_model": JUDGE_MODEL if use_judge else None,
+                "completed_cases": len(rows),
+                "passed_cases": sum(row["pass"] for row in rows),
+                "total": len(spec["items"]),
+                "interrupted_item": item["id"],
+                "threshold": spec["threshold"],
+                "reason": str(exc),
+                "items": rows,
+            }
+
+            RESULTS.mkdir(parents=True, exist_ok=True)
+
+            stamp = now.strftime("%Y-%m-%d-%H%M%S-%f")
+
+            output = RESULTS / f"{stamp}-interrupted.json"
+
+            output.write_text(
+                json.dumps(partial, indent=2, ensure_ascii=False),
+                encoding="utf-8",
+            )
+
+            print(f"Interrupted evaluation evidence: {output}", flush=True)
+
+            raise
 
         rows.append({
             "id": item["id"],
@@ -296,11 +340,19 @@ if __name__ == "__main__":
         help="Run deterministic checks without the judge.",
     )
 
+    parser.add_argument(
+        "--case-delay",
+        type=float,
+        default=0,
+        help="Seconds between live golden cases.",
+    )
+
     args = parser.parse_args()
 
     report = run(
         k=args.k,
         use_judge=False if args.no_judge else None,
+        case_delay=args.case_delay,
     )
 
     sys.exit(
