@@ -85,8 +85,9 @@ multiple project decisions.
 
 Proposed regression:
 Add another question combining the established
-database decision with an explicitly approved
-database change. Require evidence for both decisions.
+terminal-first interface decision with an explicitly
+approved switch to a web interface. Require citations
+to both the original decision and the explicit-change rule.
 
 ## Cross-run conclusion
 

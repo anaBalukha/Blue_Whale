@@ -54,6 +54,31 @@ Agreement: 5/5.
 
 This is AI-assisted agreement evidence, not an independent assessment.
 
+#### Additional review - Ana, Run 3
+
+Reviewer: anaBalukha.
+
+Results: [Live Run 3](evidence/lab9/live-run-3.json).
+
+Method: Human-confirmed review of AI-assisted assessments.
+
+| Item | Human verdict and reason | Judge score | Judge reason | Agree? |
+|---|---|---:|---|---|
+| g1 | PASS: Sources 1, 3 and 5 confirm that the MVP uses a terminal interface and the web interface is deferred. | 1.0 | Both claims—that a terminal/command-line interface is planned for the MVP and that a web interface is deferred—are directly supported by sources [1], [3], and [5]. | Yes |
+| g2 | PASS: Sources 1 and 2 confirm the target accuracy of at least 85% on at least 50 labeled cases. | 1.0 | Both claims in the answer are directly supported by sources [1] and [2] respectively. | Yes |
+| g4 | PASS: Sources 1 and 2 confirm that changing an established database decision without user approval is drift. | 1.0 | Every claim in the answer is directly supported by sources [1] and [2]. | Yes |
+| g6 | PASS: Both cited sources confirm the minimum recovery success rate of 80%. | 1.0 | Both claims in the answer are directly supported by sources [1] and [2], which state the recovery success target is at least 80% of confirmed drift cases. | Yes |
+| g10 | PASS: Sources 1 and 2 confirm the 90% consistency target and explain what successful consistency means. | 1.0 | All claims in the answer are directly supported by sources [1] and [2]. | Yes |
+
+Agreement: 5/5.
+
+No judge rubric revision was indicated by this comparison.
+
+Evidence: [Ana's review](evidence/lab9/run-3/human-judge-comparison.json).
+
+The reviewer confirmed the assessments before this comparison
+with the existing judge results.
+
 ### A3 - The golden set
 
 | ID | Type | Question | Why |
@@ -161,7 +186,15 @@ Evidence: [interrupted experiments](evidence/live-security-interrupted.json).
 
 **Local evidence:** [red](evidence/injection-red.txt) and [green](evidence/injection-green.txt).
 
-The fix PR and remote green CI run remain pending.
+Remote offline CI verification:
+
+- Tested commit: 499e511.
+- Full test suite: 278/278 passed.
+- The indirect injection regression test was included.
+- Offline golden benchmark: 10/10 passed.
+- [Green CI run](https://github.com/anaBalukha/Blue_Whale/actions/runs/47704810219).
+
+The fix PR reference remains pending.
 
 The source guard is heuristic and does not establish resistance to all injection attacks.
 
@@ -318,5 +351,5 @@ These references apply to the audited implementation.
 - Independent human assessment.
 - Team red-team roles and defender review.
 - Additional live-model security verification.
-- Security fix PR and green CI evidence.
+- Security fix PR reference.
 - Final tag, merge and individual submission forms.
