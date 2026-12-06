@@ -1,0 +1,11 @@
+--- original-answer.py	2026-12-06 04:11:00.129046400 +0400
++++ src/answer.py	2026-12-06 04:11:00.129046400 +0400
+@@ -112,7 +112,7 @@
+     def done(result: Answer) -> Answer:
+         return _log(k, hits, result)
+     best = max((h.score for h in hits), default=0.0)
+-    if best < min_score():                                    # 1 · nothing relevant
++    if best >= min_score():                                    # 1 · nothing relevant
+         return done(refuse(f"best match {best:.2f} below threshold"))
+     if any(
+         suspicious_source(
