@@ -2,10 +2,28 @@
 
 from types import SimpleNamespace
 
+import pytest
 from fastapi.testclient import TestClient
 
 from src.app import app
 from src.rate_limit import RequestLimiter
+
+
+@pytest.fixture
+def isolated_limiter():
+    previous = getattr(app.state, "request_limiter", None)
+
+    def install(limiter):
+        app.state.request_limiter = limiter
+        return limiter
+
+    try:
+        yield install
+    finally:
+        app.state.request_limiter = (
+            previous if previous is not None
+            else RequestLimiter()
+        )
 
 
 def test_requests_within_budget_are_allowed():
@@ -74,14 +92,10 @@ def test_rejected_requests_do_not_extend_window():
     assert limiter.admit()[0]
 
 
-def test_flooding_stops_before_model_boundary(monkeypatch):
+def test_flooding_stops_before_model_boundary(monkeypatch, isolated_limiter):
     limiter = RequestLimiter(clock=lambda: 0)
 
-    monkeypatch.setattr(
-        app.state,
-        "request_limiter",
-        limiter,
-    )
+    isolated_limiter(limiter)
 
     calls = []
 
@@ -120,12 +134,8 @@ def test_flooding_stops_before_model_boundary(monkeypatch):
     )
 
 
-def test_caller_identity_cannot_reset_budget(monkeypatch):
-    monkeypatch.setattr(
-        app.state,
-        "request_limiter",
-        RequestLimiter(limit=1, clock=lambda: 0),
-    )
+def test_caller_identity_cannot_reset_budget(monkeypatch, isolated_limiter):
+    isolated_limiter(RequestLimiter(limit=1, clock=lambda: 0))
 
     monkeypatch.setattr(
         "src.app.act",
@@ -151,12 +161,8 @@ def test_caller_identity_cannot_reset_budget(monkeypatch):
     assert second.status_code == 429
 
 
-def test_chat_and_act_share_budget(monkeypatch):
-    monkeypatch.setattr(
-        app.state,
-        "request_limiter",
-        RequestLimiter(limit=1, clock=lambda: 0),
-    )
+def test_chat_and_act_share_budget(monkeypatch, isolated_limiter):
+    isolated_limiter(RequestLimiter(limit=1, clock=lambda: 0))
 
     monkeypatch.setattr(
         "src.app.act",
