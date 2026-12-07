@@ -1,0 +1,19 @@
+PR: 76
+Commit: e8b4774
+
+Offline CI: success
+https://github.com/anaBalukha/Blue_Whale/actions/runs/47710391548
+
+Live CI: interrupted
+https://github.com/anaBalukha/Blue_Whale/actions/runs/47710391446
+
+API secret configuration: passed.
+Live index creation: failed.
+Golden evaluation: skipped.
+Completed golden cases: 0.
+
+Reason:
+Model provider rate limit reached.
+
+This is an infrastructure failure, not a golden
+benchmark quality failure or deliberate regression.
