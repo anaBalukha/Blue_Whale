@@ -221,3 +221,38 @@ records or historical Git copies.
 Next time, I would establish a threat model and
 privacy requirements before implementing the
 retrieval and tool execution interfaces.
+
+### Week 10 follow-up - December 8, 2026
+
+I extended the indirect injection protection from
+grounded answers to search_trusted_sources.
+
+I verified suspicious instructions in document text,
+titles and sections through direct tool calls,
+the shared execution gate and the MCP interface.
+
+The initial regression failed four cases before
+the correction. All five original cases passed
+afterward, along with three additional MCP cases.
+
+The full offline product regression passed 287 tests.
+
+I reproduced the original B2 vulnerability using
+isolated historical snapshots and preserved both
+the failing and passing test outputs.
+
+This showed why security controls need verification
+across every interface that exposes retrieved data.
+
+I also preserved an exact HTTP flooding reproduction
+with the request payload, status codes and retry
+headers.
+
+I delegated implementation drafts and verification
+scripts to ChatGPT at rung 3 and executed the
+experiments locally.
+
+No external model calls were made during this work.
+
+Remote verification, final team review and merge
+remain outstanding.

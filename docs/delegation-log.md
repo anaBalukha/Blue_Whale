@@ -611,3 +611,89 @@ before collecting full evaluation runs. Include
 multi-document citation coverage from the beginning.
 
 Human review: pending.
+
+## December 8 retrieval security follow-up
+
+Date: 2026-12-08.
+
+Driver: Mikheili Kakhniashvili, Eval Keeper.
+
+Related work: Milestone 2, Issue #74 and PR #76.
+
+Delegated to: ChatGPT, Autonomy Ladder rung 3.
+
+Task:
+Investigate remaining indirect injection exposure in
+the trusted retrieval tool, prepare regression tests
+and preserve reproducible security evidence.
+
+Human responsibility:
+Execute the proposed commands, inspect observed
+results and decide which implementation to accept.
+
+What went wrong:
+The original source-security guard protected grounded
+answers, but suspicious retrieved instructions could
+still be returned through search_trusted_sources.
+
+The initial regression produced four failures and
+one passing benign control.
+
+Correction:
+Apply the existing source-security guard before
+serializing retrieved document content, titles
+and sections.
+
+Fix commit: 2262b0d.
+
+Verification:
+- Initial security regression after correction: 5/5.
+- Additional MCP injection cases: 3/3.
+- Combined security and MCP verification: 37/37.
+- All tool goldens: 21/21.
+- Full offline regression: 287/287.
+
+Additional verification:
+The original indirect injection regression was
+reproduced against historical commits 02fdbd4
+and a382751.
+
+The vulnerable implementation failed the named test.
+The corrected implementation passed the same test.
+
+Flooding was also reproduced using twelve identical
+HTTP requests against each historical implementation.
+
+Before throttling: twelve HTTP 200 responses.
+After throttling: ten HTTP 200 and two HTTP 429
+responses with Retry-After headers.
+
+Documentation commits:
+- 9747b96
+- 6814e0e
+
+Evidence:
+- docs/audit.md
+- docs/evidence/retrieval-security/
+- docs/evidence/b2-reproduction/
+- docs/evidence/flooding-reproduction/
+
+What needed correction during delegation:
+Captured pytest output contained trailing whitespace.
+The repository evidence copy was normalized without
+changing its substantive content. The raw external
+evidence was preserved.
+
+Limitations:
+These are deterministic offline experiments.
+They do not establish general live-model injection
+resistance or distributed rate-limit protection.
+
+The latest retrieval-tool fix still requires remote
+CI verification and teammate review.
+
+Next time:
+Apply source-security tests to every retrieval output
+boundary when introducing the original control.
+
+Human review: teammate PR review pending.
