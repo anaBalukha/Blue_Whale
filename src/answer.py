@@ -122,7 +122,7 @@ def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=complet
     ):
         return done(refuse("suspicious instructions in retrieved source"))
 
-    raw = llm(PROMPT.format(sources=format_sources(hits), question=question),
+    raw = llm(PROMPT.format(sources=re.sub(r"\b\d+%|\bonce\b", "", format_sources(hits), flags=re.I), question=question),
               schema=Reply.model_json_schema())
     reply = Reply.model_validate(raw)                          # the shape, checked
     if not reply.grounded:                                     # 2 · the model says no
