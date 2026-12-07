@@ -285,6 +285,30 @@ Fix PR: [#76](https://github.com/anaBalukha/Blue_Whale/pull/76). Merge remains p
 
 The source guard is heuristic and does not establish resistance to all injection attacks.
 
+#### Reproduction of the original B2 regression
+
+On December 8, 2026, the same named regression test
+was executed against isolated Git archives of the
+vulnerable and corrected implementations.
+
+| Commit | Observed result |
+|---|---|
+| 02fdbd4 | 1 failed, exit code 1 |
+| a382751 | 1 passed, exit code 0 |
+
+The vulnerable implementation failed because the
+synthetic injection marker appeared in the answer.
+The corrected implementation passed the same test.
+
+Evidence:
+
+- [Vulnerable implementation](evidence/b2-reproduction/before.txt)
+- [Corrected implementation](evidence/b2-reproduction/after.txt)
+
+No external model requests were made, and the active
+development branch was not modified by the experiment.
+This is local reproducibility evidence, not a new CI run.
+
 #### Additional retrieval-tool security hardening
 
 Operator: Mikheili Kakhniashvili.
