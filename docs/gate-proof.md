@@ -38,3 +38,28 @@ The red PR must be closed without merging.
 
 The final lab9-eval-gate tag must point to main after
 the reviewed implementation and proof are merged.
+
+## Additional prompt regression rehearsal
+
+A second controlled experiment used base commit
+f059c1f and changed only the source preparation
+expression in src/answer.py.
+
+Both implementations passed all 287 ordinary tests.
+
+The healthy implementation passed 10/10 golden
+questions. The deliberately broken implementation
+passed 6/10, below the unchanged 0.70 threshold.
+
+The golden evaluation exited with code 1.
+
+Failed cases: g2, g6, g8 and g10.
+
+Evidence:
+[evidence/lab9/prompt-regression/README.md](evidence/lab9/prompt-regression/README.md).
+
+The experiment demonstrates that the golden gate
+detects answer regressions not detected by the
+ordinary unit-test suite.
+
+Remote proof remains pending.
