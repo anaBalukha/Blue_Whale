@@ -1,0 +1,13 @@
+{"ts": "2026-12-07T23:33:42.004002+00:00", "job": "chat", "outcome": "ok", "model": "baidu/ernie-5.5-flash-preview:free", "place": 1, "cost_usd": 0.0, "ms": 0}
+{"ts": "2026-12-07T23:33:42.004628+00:00", "job": "chat", "outcome": "ok", "model": "baidu/ernie-5.5-flash-preview:free", "place": 1, "cost_usd": 0.0, "ms": 0}
+{"ts": "2026-12-07T23:33:42.005165+00:00", "job": "chat", "outcome": "ok", "model": "baidu/ernie-5.5-flash-preview:free", "place": 1, "cost_usd": 0.0, "ms": 0}
+{"ts": "2026-12-07T23:33:42.005596+00:00", "job": "chat", "outcome": "failed", "model": "baidu/ernie-5.5-flash-preview:free", "place": 1, "why": "TimeoutError"}
+{"ts": "2026-12-07T23:33:42.006218+00:00", "job": "chat", "outcome": "ok", "model": "nvidia/nemotron-3.5-super-vl:free", "place": 2, "cost_usd": 0.0, "ms": 0}
+{"ts": "2026-12-07T23:33:42.006704+00:00", "job": "chat", "outcome": "failed", "model": "baidu/ernie-5.5-flash-preview:free", "place": 1, "why": "TimeoutError"}
+{"ts": "2026-12-07T23:33:42.007049+00:00", "job": "chat", "outcome": "ok", "model": "nvidia/nemotron-3.5-super-vl:free", "place": 2, "cost_usd": 0.0, "ms": 0}
+{"ts": "2026-12-07T23:33:42.007564+00:00", "job": "chat", "outcome": "failed", "model": "baidu/ernie-5.5-flash-preview:free", "place": 1, "why": "TimeoutError"}
+{"ts": "2026-12-07T23:33:42.008055+00:00", "job": "chat", "outcome": "ok", "model": "nvidia/nemotron-3.5-super-vl:free", "place": 2, "cost_usd": 0.0, "ms": 0}
+{"ts": "2026-12-07T23:33:42.008523+00:00", "job": "chat", "outcome": "ok", "model": "baidu/ernie-5.5-flash-preview:free", "place": 1, "cost_usd": 0.0, "ms": 0}
+{"ts": "2026-12-07T23:33:42.009007+00:00", "job": "chat", "outcome": "cache", "saved_usd": 0.0}
+{"ts": "2026-12-07T23:33:42.009640+00:00", "job": "chat", "outcome": "cache", "saved_usd": 0.0}
+{"ts": "2026-12-07T23:33:42.010166+00:00", "job": "chat", "outcome": "cache", "saved_usd": 0.0}

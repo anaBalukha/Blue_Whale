@@ -13,6 +13,7 @@ It does not provide authenticated multi-user session storage.
 | logs/usage.jsonl | Model names, token usage, cost information and latency |
 | logs/tools.jsonl | Tool name, execution status, error information, caller category and latency |
 | logs/drift.jsonl | Drift status and conflict count |
+| logs/router.jsonl | Router outcomes, model names, attempt position, latency and cost metadata |
 | data/corpus/ | Trusted project documents |
 | data/index/ | Retrieved document chunks and embeddings |
 | evals/results/ | Evaluation questions, answers, sources and scores |
@@ -41,7 +42,7 @@ Before appending a new record, append_log calls prune_log.
 Expired records and records with invalid or missing timestamps
 are removed.
 
-This applies to answer, usage, tool and drift logs.
+This applies to answer, usage, tool, drift and router logs.
 
 Retention is enforced when the corresponding log is written or
 when the operator manually runs the pruning command.
@@ -70,7 +71,7 @@ Verify deletion:
 
     python -m src.privacy status
 
-All four logs should report "absent".
+All five configured logs should report "absent".
 
 Deletion without --confirm is rejected.
 
@@ -80,6 +81,7 @@ The default log locations can be overridden through:
 - BLUE_WHALE_ANSWER_LOG
 - BLUE_WHALE_TOOL_LOG
 - BLUE_WHALE_DRIFT_LOG
+- BLUE_WHALE_ROUTER_LOG
 
 The operator must verify that these variables point to the intended
 operational files before running deletion.
@@ -133,3 +135,20 @@ Evidence: docs/evidence/privacy-demo.txt
 All four expired records were removed while recent records
 were preserved. Unconfirmed deletion was rejected.
 Confirmed deletion removed all four synthetic log files.
+
+## Lab 8 public response cache
+
+The bounded in-memory cache stores approved public-help
+responses for at most 300 seconds of reuse, with a
+maximum of 128 entries.
+
+Private conversations and tool-enabled requests are
+excluded. Provider reasoning metadata is not cached.
+
+The cache is process-local. Expired entries are removed
+during subsequent eligible cache lookups, not by a
+background scheduler. Stopping the process clears it.
+
+The operational deletion command includes router logs.
+Historical verification above refers to the original
+four-log implementation.

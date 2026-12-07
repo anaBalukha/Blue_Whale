@@ -59,6 +59,11 @@ MAX_PROVIDER_RETRIES = 0
 class ProviderUnavailable(RuntimeError):
     """Safe provider failure, distinct from a grounded refusal."""
 
+    def __init__(self, message, *, retryable=False, status_code=None):
+        super().__init__(message)
+        self.retryable = retryable
+        self.status_code = status_code
+
 
 def provider_call(operation, **kwargs):
     try:
@@ -66,22 +71,30 @@ def provider_call(operation, **kwargs):
 
     except RateLimitError:
         raise ProviderUnavailable(
-            "Model provider rate limit reached. Try again later."
+            "Model provider rate limit reached. Try again later.",
+            retryable=True,
+            status_code=429,
         ) from None
 
     except APITimeoutError:
         raise ProviderUnavailable(
-            "Model provider request timed out."
+            "Model provider request timed out.",
+            retryable=True,
         ) from None
 
     except APIConnectionError:
         raise ProviderUnavailable(
-            "Model provider connection unavailable."
+            "Model provider connection unavailable.",
+            retryable=True,
         ) from None
 
-    except APIError:
+    except APIError as exc:
+        status = getattr(exc, "status_code", None)
+
         raise ProviderUnavailable(
-            "Model provider request failed."
+            "Model provider request failed.",
+            retryable=status in (408, 429, 500, 502, 503, 504),
+            status_code=status,
         ) from None
 
 
@@ -247,6 +260,7 @@ def complete_tools(
     timeout: float | None = None,
     response_format: dict | None = None,
     max_tokens: int | None = None,
+    include_usage: bool = False,
 ) -> dict:
     """Ask the model for one response or a tool request.
 
@@ -283,7 +297,7 @@ def complete_tools(
         get_client().chat.completions.create,
         **kwargs,
     )
-    log_usage(
+    usage_record = log_usage(
         response,
         latency_ms=ms_since(started),
         kind="chat",
@@ -302,11 +316,16 @@ def complete_tools(
 
     extra = getattr(message, "model_extra", None) or {}
 
-    return {
+    result = {
         "content": message.content,
         "tool_calls": calls,
         "reasoning_details": extra.get("reasoning_details"),
     }
+
+    if include_usage:
+        result["usage"] = usage_record
+
+    return result
 
 
 
