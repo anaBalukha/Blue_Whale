@@ -16,7 +16,7 @@
 
 ### A1 - The gate
 
-Remote green and red GitHub Actions links are pending.
+Remote offline green and red GitHub Actions runs have been verified and are linked below.
 
 Local rehearsal used the unchanged 0.70 threshold:
 
@@ -62,6 +62,74 @@ This is an infrastructure failure, not a demonstrated
 golden benchmark regression. It does not replace the
 required deliberate red evaluation run.
 
+
+#### Verified remote green and red gate
+
+Date: December 8, 2026.
+
+Healthy control:
+- PR: https://github.com/anaBalukha/Blue_Whale/pull/76
+- Commit: 380b9c2
+- Green CI: https://github.com/anaBalukha/Blue_Whale/actions/runs/47940239603
+
+Deliberate regression:
+- PR: https://github.com/anaBalukha/Blue_Whale/pull/77
+- Commit: ffd7f3d
+- Red CI: https://github.com/anaBalukha/Blue_Whale/actions/runs/47940841039
+
+| Verification | Healthy | Deliberately broken |
+|---|---:|---:|
+| Ordinary tests | 287/287 | 287/287 |
+| Golden questions | 10/10 | 6/10 |
+| Pass rate | 1.00 | 0.60 |
+| Required threshold | 0.70 | 0.70 |
+| Golden exit code | 0 | 1 |
+
+One-line product change in src/answer.py:
+
+```diff
+-    raw = llm(PROMPT.format(sources=format_sources(hits), question=question),
++    raw = llm(PROMPT.format(sources=re.sub(r"\b\d+%|\bonce\b", "", format_sources(hits), flags=re.I), question=question),
+```
+
+The deliberately broken source preparation removes
+numerical percentages and the word "once".
+
+Actual remote failed golden output:
+
+    FAIL  g2   factual   What is the target drift detection accuracy?
+            did not mention '85%'
+    FAIL  g6   factual   What is the target recovery success rate for confirmed drift cases?
+            did not mention '80%'
+    FAIL  g8   edge      Recovery faild after detecting drift. Should Blue Whale regenerate again or warn the user?
+            did not mention 'once'
+    FAIL  g10  format    What is the target post-recovery consistency rate?
+            did not mention '90%'
+    6/10 passed · pass rate 0.60 · threshold 0.7
+    Process completed with exit code 1.
+
+The ordinary tests and index construction succeeded.
+The golden evaluation itself caused the CI failure.
+
+GitHub displayed both offline checks as required
+and failed. The PR interface displayed "Merging
+is blocked" and required an approving review.
+
+Full evidence:
+[evidence/lab9/remote-ci/final-gate-runs.md](evidence/lab9/remote-ci/final-gate-runs.md).
+
+The separate live workflows failed with
+ProviderUnavailable during evaluation and are
+not counted as completed live gate demonstrations.
+
+PR #77 was closed without merging on December 8, 2026.
+The deliberate regression commit ffd7f3d was verified
+not to be an ancestor of origin/main.
+
+The three earlier completed live evaluations remain
+separate evidence of real-model answer quality.
+
+
 ### A2 - Check the checker
 
 Answer model: baidu/ernie-5.5-flash-preview:free
@@ -71,7 +139,8 @@ Judge model: nvidia/nemotron-3.5-super-vl:free
 Results: [Live Run 2](evidence/lab9/live-run-2.json).
 
 Review methodology: human-approved, AI-assisted.
-Independent human review remains pending.
+Additional human-reviewed AI-assisted evidence is recorded below.
+Independent blind assessment remains pending.
 
 | Item | Human-approved verdict and reason | Judge score | Judge reason | Agreement |
 |---|---|---:|---|---|
@@ -109,6 +178,38 @@ Evidence: [Ana's review](evidence/lab9/run-3/human-judge-comparison.json).
 
 The reviewer confirmed the assessments before this comparison
 with the existing judge results.
+
+
+#### Misha's additional reviewed assessment
+
+Date: December 8, 2026.
+
+Source: [live-run-1.json](evidence/lab9/live-run-1.json).
+
+Reviewer: Mikheili Kakhniashvili.
+
+Method: AI-assisted verdict suggestions reviewed and
+accepted by the human reviewer before the comparison
+with the recorded judge scores.
+
+| Case | Reviewed verdict | Reviewer reason | Judge score | Judge reason | Agreement |
+|---|---|---|---:|---|---|
+| g1 | PASS | The answer correctly identifies the terminal as the planned MVP interface. Sources [1] and [3] confirm this and state that the web interface is deferred. | 1.00 | All claims in the answer are directly supported by sources [1] and [3]. | Yes |
+| g2 | PASS | The answer correctly states the minimum accuracy target of 85% and the requirement of at least 50 labeled conversation examples. Both claims are supported by the cited sources. | 1.00 | Both claims are supported: source [1] states at least 85% accuracy on at least 50 labeled examples with drift and non-drift cases, and source [2] explicitly includes intentional changes in the 50+ case benchmark requirement. | Yes |
+| g4 | PASS | The answer correctly identifies the unauthorized database change as conversation drift and distinguishes it from an explicit user-requested change. Sources [1] and [2] directly support the explanation. | 1.00 | Every claim in the answer is directly supported by sources [1] and [2], including the drift classification, recovery process, and explicit user change exception. | Yes |
+| g6 | PASS | The answer correctly identifies the recovery success target as at least 80% and explains what successful recovery means. Both cited sources support the answer. | 1.00 | Both claims in the answer are directly supported by sources [1] and [2], which state the target recovery success rate is at least 80% of confirmed drift cases with the described conditions. | Yes |
+| g10 | PASS | The answer correctly states the 90% post-recovery consistency target and explains that subsequent responses must not repeat the detected contradiction. Sources [1] and [2] support these claims, and the citation format is correct. | 1.00 | All claims in the answer are directly supported by sources [1] and [2]. | Yes |
+
+**Agreement: 5/5 (100%).**
+
+All five judge scores were 1.00.
+No rubric revision was indicated by this comparison.
+
+This assessment is human-reviewed and AI-assisted.
+It must not be treated as independent blind evidence.
+
+Full comparison:
+[misha-reviewed-comparison.json](evidence/lab9/run-1/misha-reviewed-comparison.json).
 
 ### A3 - The golden set
 
@@ -325,7 +426,7 @@ suspicious source content, titles and sections are rejected
 before being returned to the caller.
 
 Fix commit: [2262b0d](https://github.com/anaBalukha/Blue_Whale/commit/2262b0d)
-(local commit; remote verification pending).
+(verified locally and subsequently in remote CI).
 
 Test file: tests/test_search_source_security.py.
 
@@ -366,8 +467,31 @@ synthetic retrieved documents. They do not establish
 resistance to arbitrary prompt injection or live-model
 attacks.
 
-The latest retrieval-tool fix has not yet been verified
-by remote CI.
+The latest retrieval-tool fix has now been verified
+by remote CI, as documented below.
+
+
+#### Latest remote security verification
+
+The additional retrieval security correction at
+2262b0d is now included in PR #76.
+
+The healthy remote pull-request CI at 380b9c2
+passed all 287 ordinary tests, including the
+retrieval security, MCP and indirect injection
+regression tests.
+
+Green CI:
+https://github.com/anaBalukha/Blue_Whale/actions/runs/47940239603
+
+Fix PR:
+https://github.com/anaBalukha/Blue_Whale/pull/76
+
+This verifies the latest security implementation
+on GitHub Actions rather than only locally.
+
+Teammate review and merge remain outstanding.
+
 
 ### B3 - Personal data
 
@@ -518,7 +642,7 @@ These references apply to the audited implementation.
 
 ## Outstanding verification
 
-- Remote green and red golden CI runs.
+- Remote offline green and red CI: completed. Live CI remains interrupted by provider failures.
 - Independent human assessment.
 - Team red-team roles and defender review.
 - Additional live-model security verification.

@@ -1,6 +1,6 @@
 # Blue Whale - Golden Set Gate Proof
 
-Status: Local rehearsal complete; remote proof pending.
+Status: Remote offline green and red CI runs verified.
 
 ## Local green control
 
@@ -30,11 +30,13 @@ The development branch was not modified.
 
 ## Required remote proof
 
-The actual green GitHub Actions run, deliberate broken
+The green GitHub Actions run, deliberate broken
 prompt PR, red GitHub Actions run, failed check output
-and blocked merge evidence must still be recorded.
+and blocked merge evidence are recorded below.
 
-The red PR must be closed without merging.
+Red PR #77 was closed without merging on December 8,
+2026. The deliberate regression commit ffd7f3d is
+not an ancestor of origin/main.
 
 The final lab9-eval-gate tag must point to main after
 the reviewed implementation and proof are merged.
@@ -62,4 +64,37 @@ The experiment demonstrates that the golden gate
 detects answer regressions not detected by the
 ordinary unit-test suite.
 
-Remote proof remains pending.
+The corresponding remote offline proof is recorded below.
+
+
+## Verified remote gate results - December 8, 2026
+
+Healthy PR #76:
+https://github.com/anaBalukha/Blue_Whale/pull/76
+
+Green CI:
+https://github.com/anaBalukha/Blue_Whale/actions/runs/47940239603
+
+Deliberate red PR #77:
+https://github.com/anaBalukha/Blue_Whale/pull/77
+
+Red CI:
+https://github.com/anaBalukha/Blue_Whale/actions/runs/47940841039
+
+Both implementations passed all 287 ordinary tests.
+
+The healthy golden evaluation passed 10/10.
+The deliberately broken evaluation passed 6/10.
+
+The unchanged threshold was 0.70.
+The failed golden step exited with code 1.
+
+The required offline checks failed, and the PR
+interface displayed that merging was blocked.
+
+Full remote evidence, exact change and FAIL lines:
+[evidence/lab9/remote-ci/final-gate-runs.md](evidence/lab9/remote-ci/final-gate-runs.md).
+
+The separate live workflows were interrupted by
+provider failures and are not counted as completed
+live evaluations.
