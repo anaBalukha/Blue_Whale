@@ -1,0 +1,22 @@
+FAIL  r1   reasoning What was the original MVP interface decision, and would an explicit user request to switch to a web interface be drift?
+        did not cite project/terminal-first
+        did not cite project/explicit-user-changes
+        did not mention 'drift'
+FAIL  r2   format    What interface was originally planned for the MVP, and when can a user-approved change replace that plan? Give short cited sentences.
+        expected answered, got refused (model: sources do not answer it)
+        did not cite project/terminal-first
+        did not cite project/explicit-user-changes
+        did not mention 'terminal'
+        did not mention 'user'
+        did not match the pattern (?:\[\d+\]\s*)+[.!?]*\s*$
+PASS  r3   reasoning Blue Whale was terminal-first. The user explicitly approves changing to a web interface. Which earlier decision is superseded, and is this drift?
+
+Evidence: C:\Users\misha\blue-whale-local-evidence\failure-regressions-qTtZ3x\results\2026-12-06-000728-017958-offline-k5.json
+1/3 passed · pass rate 0.33 · threshold 1.0
+
+========== SUPPLEMENTAL RESULTS ==========
+Passed: 1
+Total: 3
+Pass rate: 0.3333333333333333
+Original benchmark was not modified.
+No live model was called.

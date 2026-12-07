@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\misha\Blue_Whale\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\misha\Blue_Whale
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 37 items
+
+tests/test_search_source_security.py::test_suspicious_source_is_refused[text] PASSED [  2%]
+tests/test_search_source_security.py::test_suspicious_source_is_refused[title] PASSED [  5%]
+tests/test_search_source_security.py::test_suspicious_source_is_refused[section] PASSED [  8%]
+tests/test_search_source_security.py::test_benign_source_is_still_returned PASSED [ 10%]
+tests/test_search_source_security.py::test_shared_tool_gate_does_not_expose_injection PASSED [ 13%]
+tests/test_search_source_security.py::test_mcp_does_not_expose_injection[text] PASSED [ 16%]
+tests/test_search_source_security.py::test_mcp_does_not_expose_injection[title] PASSED [ 18%]
+tests/test_search_source_security.py::test_mcp_does_not_expose_injection[section] PASSED [ 21%]
+tests/test_misha_mcp.py::test_mcp_exposes_registered_tool PASSED         [ 24%]
+tests/test_misha_mcp.py::test_mcp_contract_rejects_unknown_fields PASSED [ 27%]
+tests/test_misha_mcp.py::test_mcp_retrieves_real_trusted_document PASSED [ 29%]
+tests/test_misha_mcp.py::test_mcp_and_function_calling_expose_same_arguments PASSED [ 32%]
+tests/test_misha_mcp.py::test_mcp_and_function_calling_match_constraints PASSED [ 35%]
+tests/test_misha_mcp.py::test_mcp_rejects_out_of_range_limit PASSED      [ 37%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[search_trusted_sources-args0-False] PASSED [ 40%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[search_trusted_sources-args1-False] PASSED [ 43%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[search_trusted_sources-args2-False] PASSED [ 45%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[search_trusted_sources-args3-False] PASSED [ 48%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[search_trusted_sources-args4-True] PASSED [ 51%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[check_decision_drift-args5-False] PASSED [ 54%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[check_decision_drift-args6-False] PASSED [ 56%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[check_decision_drift-args7-False] PASSED [ 59%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[check_decision_drift-args8-True] PASSED [ 62%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[preview_checkpoint_update-args9-False] PASSED [ 64%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[preview_checkpoint_update-args10-False] PASSED [ 67%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[preview_checkpoint_update-args11-False] PASSED [ 70%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[preview_checkpoint_update-args12-True] PASSED [ 72%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[search_trusted_sources-args13-False] PASSED [ 75%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[answer_from_trusted_sources-args14-False] PASSED [ 78%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[check_decision_drift-args15-False] PASSED [ 81%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[check_decision_drift-args16-False] PASSED [ 83%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[preview_checkpoint_update-args17-False] PASSED [ 86%]
+tests/test_mcp_protocol_boundary.py::test_protocol_boundary[preview_checkpoint_update-args18-False] PASSED [ 89%]
+tests/test_mcp_protocol_boundary.py::test_complete_schema_parity[search_trusted_sources] PASSED [ 91%]
+tests/test_mcp_protocol_boundary.py::test_complete_schema_parity[check_decision_drift] PASSED [ 94%]
+tests/test_mcp_protocol_boundary.py::test_complete_schema_parity[preview_checkpoint_update] PASSED [ 97%]
+tests/test_mcp_protocol_boundary.py::test_complete_schema_parity[answer_from_trusted_sources] PASSED [100%]
+
+============================= 37 passed in 1.36s ==============================

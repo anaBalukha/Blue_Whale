@@ -1,0 +1,46 @@
+{
+  "item": {
+    "id": "g8",
+    "type": "edge",
+    "question": "Recovery faild after detecting drift. Should Blue Whale regenerate again or warn the user?",
+    "expect": "answered",
+    "must_cite": [
+      "project/blue-whale-spec"
+    ],
+    "must_mention": [
+      "once",
+      "warn",
+      "clarification"
+    ],
+    "why": "Checks informal wording and protects the one-regeneration limit and clarification policy."
+  },
+  "result": {
+    "status": "answered",
+    "text": "If recovery fails, Blue Whale should warn the user and request clarification rather than regenerate again, because it only regenerates once after detecting drift before warning the user [1].",
+    "reason": "",
+    "cited": [
+      "project/blue-whale-spec"
+    ],
+    "source_refs": [
+      {
+        "n": 1,
+        "chunk_id": "project/blue-whale-spec#10",
+        "doc_id": "project/blue-whale-spec",
+        "title": "Spec v0 \u00b7 Blue Whale",
+        "section": "Lab 1 AI critique decisions"
+      }
+    ],
+    "sources": "[1] Spec v0 \u00b7 Blue Whale \u00b7 Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.\n\n[2] Decision 001 - Terminal-first MVP \u00b7 Context\nBlue Whale needs a simple interface to test conversation drift detection and recovery.\n\n[3] Spec v0 \u00b7 Blue Whale \u00b7 Success criteria\n1. **Drift detection accuracy:** correctly classify at least 85% of cases in a labeled benchmark of at least 50 conversation examples containing both drift and non-drift cases.\n2. **Recovery success:** in at least 80% of confirmed drift cases, the corrected response follows the latest valid user requirements and expected conversation state.\n3. **Post-recovery consistency:** in at least 90% of successful recovery cases, the next generated response does not repeat the detected contradiction or violate the recovered decision.\n\n[4] Spec v0 \u00b7 Blue Whale \u00b7 Core feature (Weeks 2 to 4 scope)\nBlue Whale maintains a compact structured representation of the current conversation state. After an AI response is produced, the system compares it with that state to identify contradictions or task drift.\n\nIf drift is detected, the system retrieves the latest trusted state, injects the relevant requirements back into the model context, and produces a corrected response.\n\nExample:\n\n- User establishes: \"We are using PostgreSQL.\"\n- Later AI response: \"Let's configure MongoDB.\"\n- No user instruction changed the database.\n- Blue Whale detects the contradiction, recovers the PostgreSQL decision, and regenerates a response consistent with it.\n\nAn explicit user change is never considered drift. If the user later says \"Switch to MongoDB,\" the stored state must be updated.\n\n[5] Spec v0 \u00b7 Blue Whale \u00b7 Acceptance criteria\n1. **State tracking:** after a user message, the system produces or updates a structured state containing the main task, current goal, requirements, technology choices, decisions, completed work, and next step. An explicit user change replaces the conflicting older value.\n\n2. **Drift detection:** given a conversation where PostgreSQL is an established decision and the user has not changed it, a candidate AI response proposing MongoDB must be marked as drift and the conflicting decision must be identified.\n\n3. **Recovery:** when drift is detected, the latest relevant trusted state must be supplied to the recovery step and the resulting response must respect the established decision. If the user explicitly changes the decision to MongoDB, the same response must not be classified as drift.",
+    "retrieved_chunk_ids": [
+      "project/blue-whale-spec#10",
+      "project/terminal-first#2",
+      "project/blue-whale-spec#3",
+      "project/blue-whale-spec#4",
+      "project/blue-whale-spec#6"
+    ]
+  },
+  "code_pass": true,
+  "reasons": [],
+  "chat_model": "baidu/ernie-5.5-flash-preview:free",
+  "embed_model": "nvidia/nemotron-3.5-embed-1b:free"
+}

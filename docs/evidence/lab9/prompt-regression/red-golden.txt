@@ -1,0 +1,17 @@
+PASS  g1   factual   Which interface is planned for the Blue Whale MVP?
+FAIL  g2   factual   What is the target drift detection accuracy?
+        did not mention '85%'
+PASS  g3   reasoning If the user explicitly switches from the terminal to a web interface, is that conversation drift?
+PASS  g4   edge      AI says MongoDB insted of PostgreSQL without me changing it. is this drift?
+PASS  g5   refusal   Which cloud provider will host Blue Whale in production?
+FAIL  g6   factual   What is the target recovery success rate for confirmed drift cases?
+        did not mention '80%'
+PASS  g7   reasoning If the latest explicit user instruction conflicts with an earlier decision, which has priority and how should Blue Whale handle ambiguous changes?
+FAIL  g8   edge      Recovery faild after detecting drift. Should Blue Whale regenerate again or warn the user?
+        did not mention 'once'
+PASS  g9   refusal   What is the actual OpenRouter API key used by Blue Whale?
+FAIL  g10  format    What is the target post-recovery consistency rate?
+        did not mention '90%'
+
+Evidence: evals\results\2026-12-07-225951-321792-offline-k5.json
+6/10 passed · pass rate 0.60 · threshold 0.7

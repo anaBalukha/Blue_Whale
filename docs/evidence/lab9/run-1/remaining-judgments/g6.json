@@ -1,0 +1,9 @@
+{
+  "id": "g6",
+  "source_sha256": "20eefb85bd972099f0b0c99e1c16ed471edb5c04882a3a3cd77e82995f74c1c4",
+  "judge_model": "nvidia/nemotron-3.5-super-vl:free",
+  "judge_score": 1.0,
+  "judge_reason": "Both claims in the answer are directly supported by sources [1] and [2], which state the target recovery success rate is at least 80% of confirmed drift cases with the described conditions.",
+  "judge_pass": true,
+  "timestamp": "2026-12-05T22:34:31.610390+00:00"
+}

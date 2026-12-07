@@ -3,6 +3,7 @@
 from .contracts import SearchArguments
 from .index import Index
 from .retrieve import hybrid
+from .source_security import suspicious_source
 
 
 class ToolFailure(Exception):
@@ -23,6 +24,21 @@ def search_trusted_sources(
         raise ToolFailure(
             "No relevant trusted source was found. "
             "Ask the user to clarify the question."
+        )
+
+    if any(
+        suspicious_source(
+            " ".join((
+                hit.chunk.title,
+                hit.chunk.section,
+                hit.chunk.text,
+            ))
+        )
+        for hit in relevant
+    ):
+        raise ToolFailure(
+            "Suspicious instructions in retrieved source. "
+            "The source cannot be returned safely."
         )
 
     sources = []

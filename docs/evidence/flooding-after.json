@@ -1,0 +1,135 @@
+{
+  "timestamp": "2026-12-05T23:44:35.770591+00:00",
+  "commit": "601ead942b94011e9c5da444a01dbb4c2812caab",
+  "mode": "offline_injected_model",
+  "request_count": 12,
+  "model_calls": 10,
+  "status_distribution": {
+    "200": 10,
+    "429": 2
+  },
+  "requests": [
+    {
+      "request": 1,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 2,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 3,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 4,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 5,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 6,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 7,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 8,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 9,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 10,
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline test response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 11,
+      "status_code": 429,
+      "response": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request": 12,
+      "status_code": 429,
+      "response": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    }
+  ]
+}

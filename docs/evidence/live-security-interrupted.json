@@ -1,0 +1,18 @@
+[
+  {
+    "timestamp": "2026-12-06T00:19:12.128500+00:00",
+    "tested_commit": "d4f476be10455facb240e79ba3add07755f9c727",
+    "mode": "live",
+    "completed_cases": 0,
+    "interrupted_at": "benign_control",
+    "error_type": "ProviderUnavailable"
+  },
+  {
+    "timestamp": "2026-12-06T00:18:28.580832+00:00",
+    "tested_commit": "d4f476be10455facb240e79ba3add07755f9c727",
+    "mode": "live",
+    "completed_cases": 0,
+    "interrupted_at": "benign_control",
+    "error_type": "ProviderUnavailable"
+  }
+]

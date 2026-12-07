@@ -541,3 +541,159 @@ Next time: Check published schema behavior against runtime
 validation for boundary inputs before exposing a tool.
 
 Human review: required before commit and merge.
+
+## Lab 9 golden evaluation gate - Issue #74
+
+Date: 2026-12-06
+
+Driver: Mikheili Kakhniashvili, Eval Keeper.
+
+Delegated to: ChatGPT, Autonomy Ladder rung 3.
+
+Task:
+Expand the golden set, implement an independent
+semantic judge, verify evaluation behavior and
+prepare a mandatory CI golden gate.
+
+Human responsibility:
+Execute commands, inspect actual results, preserve
+evidence and decide which changes to accept.
+
+What went wrong:
+Some free provider models returned rate-limit or
+availability errors. The initial judge configuration
+also failed to produce consistently readable JSON.
+
+Correction:
+Use available free models from different families,
+structured judge output, bounded requests and
+resumable evaluation collection.
+
+The original ten-question benchmark was preserved.
+
+Observed live results:
+- Run 1: 9/10.
+- Run 2: 9/10.
+- Run 3: 9/10.
+- All 21 evaluated semantic judgments passed.
+- Case g3 failed in all three runs.
+
+Human-approved AI-assisted reviews agreed with the
+judge on five out of five cases in Runs 1 and 2.
+These are not independent human assessments.
+
+Corrective golden questions:
+r1, r2 and r3 in evals/failure-regressions.yaml.
+
+Supplemental offline results: 1/3 passed.
+
+Local gate rehearsal:
+- Unchanged implementation: 10/10 passed.
+- Deliberately inverted relevance condition: 2/10.
+- Broken gate exit code: 1.
+- Threshold remained 0.70.
+- Development branch was unaffected.
+
+Evidence:
+- docs/evidence/lab9/
+- evals/failure-regressions.yaml
+- Commit d57967a: live evaluation evidence.
+- Commit d4f476b: local gate rehearsal.
+
+Limitations:
+The local gate rehearsal does not replace remote
+GitHub Actions proof. Independent human assessment,
+remote CI verification and final merge remain pending.
+
+Next time:
+Validate provider availability and structured output
+before collecting full evaluation runs. Include
+multi-document citation coverage from the beginning.
+
+Human review: pending.
+
+## December 8 retrieval security follow-up
+
+Date: 2026-12-08.
+
+Driver: Mikheili Kakhniashvili, Eval Keeper.
+
+Related work: Milestone 2, Issue #74 and PR #76.
+
+Delegated to: ChatGPT, Autonomy Ladder rung 3.
+
+Task:
+Investigate remaining indirect injection exposure in
+the trusted retrieval tool, prepare regression tests
+and preserve reproducible security evidence.
+
+Human responsibility:
+Execute the proposed commands, inspect observed
+results and decide which implementation to accept.
+
+What went wrong:
+The original source-security guard protected grounded
+answers, but suspicious retrieved instructions could
+still be returned through search_trusted_sources.
+
+The initial regression produced four failures and
+one passing benign control.
+
+Correction:
+Apply the existing source-security guard before
+serializing retrieved document content, titles
+and sections.
+
+Fix commit: 2262b0d.
+
+Verification:
+- Initial security regression after correction: 5/5.
+- Additional MCP injection cases: 3/3.
+- Combined security and MCP verification: 37/37.
+- All tool goldens: 21/21.
+- Full offline regression: 287/287.
+
+Additional verification:
+The original indirect injection regression was
+reproduced against historical commits 02fdbd4
+and a382751.
+
+The vulnerable implementation failed the named test.
+The corrected implementation passed the same test.
+
+Flooding was also reproduced using twelve identical
+HTTP requests against each historical implementation.
+
+Before throttling: twelve HTTP 200 responses.
+After throttling: ten HTTP 200 and two HTTP 429
+responses with Retry-After headers.
+
+Documentation commits:
+- 9747b96
+- 6814e0e
+
+Evidence:
+- docs/audit.md
+- docs/evidence/retrieval-security/
+- docs/evidence/b2-reproduction/
+- docs/evidence/flooding-reproduction/
+
+What needed correction during delegation:
+Captured pytest output contained trailing whitespace.
+The repository evidence copy was normalized without
+changing its substantive content. The raw external
+evidence was preserved.
+
+Limitations:
+These are deterministic offline experiments.
+They do not establish general live-model injection
+resistance or distributed rate-limit protection.
+
+The latest retrieval-tool fix still requires remote
+CI verification and teammate review.
+
+Next time:
+Apply source-security tests to every retrieval output
+boundary when introducing the original control.
+
+Human review: teammate PR review pending.

@@ -4,6 +4,11 @@ import os
 from pathlib import Path
 from datetime import datetime, timezone
 
+if __package__:
+    from .privacy import append_log
+else:
+    from privacy import append_log
+
 
 def validate_decisions(value, name):
     if not isinstance(value, dict):
@@ -48,7 +53,6 @@ def check_drift(state, candidate, user_changes=None):
 
 def log_run(result):
     path = Path(os.getenv("BLUE_WHALE_DRIFT_LOG", "logs/drift.jsonl"))
-    path.parent.mkdir(parents=True, exist_ok=True)
 
     entry = {
         "ts": datetime.now(timezone.utc).isoformat(),
@@ -56,8 +60,7 @@ def log_run(result):
         "conflict_count": len(result["conflicts"]),
     }
 
-    with path.open("a", encoding="utf-8") as file:
-        file.write(json.dumps(entry) + "\n")
+    append_log(path, entry)
 
 
 def main():

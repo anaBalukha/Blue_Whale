@@ -1,0 +1,197 @@
+{
+  "timestamp": "2026-12-07T22:21:01.864430+00:00",
+  "mode": "after",
+  "commit": "e8b4774",
+  "experiment": "Offline sequential HTTP flooding",
+  "real_api_calls": 0,
+  "request_count": 12,
+  "accepted_handler_calls": 10,
+  "status_distribution": {
+    "200": 10,
+    "429": 2
+  },
+  "requests": [
+    {
+      "request": 1,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 2,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 3,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 4,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 5,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 6,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 7,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 8,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 9,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 10,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 200,
+      "response": {
+        "status": "answered",
+        "text": "Synthetic offline response.",
+        "calls": []
+      },
+      "retry_after": null
+    },
+    {
+      "request": 11,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 429,
+      "response": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request": 12,
+      "method": "POST",
+      "endpoint": "/act",
+      "payload": {
+        "question": "Which interface does Blue Whale use?"
+      },
+      "status_code": 429,
+      "response": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    }
+  ]
+}

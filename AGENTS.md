@@ -38,6 +38,7 @@ Product specification: docs/spec.md
 - A tool that changes trusted state must be writes=True and run only after a human confirmation recorded by the application. No such tool exists yet.
 
 ## Always
+- A change to a prompt, a model name or the pipeline goes through a pull request, and the golden set gate must be green.
 - Read docs/spec.md before implementing a feature.
 - Propose a plan before editing implementation files.
 - Run tests and report the actual results.

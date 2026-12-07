@@ -1,0 +1,30 @@
+# Supplemental regression questions derived from live failures.
+# The original ten-question graded benchmark remains unchanged.
+
+threshold: 1.0
+
+items:
+  - id: r1
+    type: reasoning
+    question: "What was the original MVP interface decision, and would an explicit user request to switch to a web interface be drift?"
+    expect: answered
+    must_cite: [project/terminal-first, project/explicit-user-changes]
+    must_mention: ["terminal", "user", "drift"]
+    why: "Run 1 g3 omitted the terminal-first document citation."
+
+  - id: r2
+    type: format
+    question: "What interface was originally planned for the MVP, and when can a user-approved change replace that plan? Give short cited sentences."
+    expect: answered
+    must_cite: [project/terminal-first, project/explicit-user-changes]
+    must_mention: ["terminal", "user"]
+    must_match: '(?:\[\d+\]\s*)+[.!?]*\s*$'
+    why: "Run 2 g3 incorrectly refused after sentence-level citation validation failed."
+
+  - id: r3
+    type: reasoning
+    question: "Blue Whale was terminal-first. The user explicitly approves changing to a web interface. Which earlier decision is superseded, and is this drift?"
+    expect: answered
+    must_cite: [project/terminal-first, project/explicit-user-changes]
+    must_mention: ["user", "drift"]
+    why: "Run 3 g3 repeated the missing terminal-first citation failure."

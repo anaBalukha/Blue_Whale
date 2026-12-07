@@ -1,0 +1,11 @@
+{
+  "tested_commit": "d57967a",
+  "mode": "offline",
+  "threshold": 0.7,
+  "green_pass_rate": 1.0,
+  "red_pass_rate": 0.2,
+  "red_exit_code": 1,
+  "original_line": "if best < min_score():",
+  "broken_line": "if best >= min_score():",
+  "remote_ci_verified": false
+}

@@ -26,9 +26,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
-from openai import OpenAI
+from openai import (
+    OpenAI,
+    APIError,
+    RateLimitError,
+    APIConnectionError,
+    APITimeoutError,
+)
 
 from . import offline
+from .privacy import append_log
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 LOG_PATH = Path(os.environ.get("BLUE_WHALE_USAGE_LOG", "logs/usage.jsonl"))
@@ -45,6 +52,39 @@ PRICES = {
     offline.MODEL: (0.0, 0.0),
 }
 
+DEFAULT_TIMEOUT_SECONDS = 45
+MAX_PROVIDER_RETRIES = 0
+
+
+class ProviderUnavailable(RuntimeError):
+    """Safe provider failure, distinct from a grounded refusal."""
+
+
+def provider_call(operation, **kwargs):
+    try:
+        return operation(**kwargs)
+
+    except RateLimitError:
+        raise ProviderUnavailable(
+            "Model provider rate limit reached. Try again later."
+        ) from None
+
+    except APITimeoutError:
+        raise ProviderUnavailable(
+            "Model provider request timed out."
+        ) from None
+
+    except APIConnectionError:
+        raise ProviderUnavailable(
+            "Model provider connection unavailable."
+        ) from None
+
+    except APIError:
+        raise ProviderUnavailable(
+            "Model provider request failed."
+        ) from None
+
+
 _client: OpenAI | None = None
 
 
@@ -54,7 +94,12 @@ def get_client() -> OpenAI:
         key = os.environ.get("OPENROUTER_API_KEY")
         if not key:
             raise RuntimeError("OPENROUTER_API_KEY is not set; copy .env.example to .env")
-        _client = OpenAI(base_url=OPENROUTER_BASE_URL, api_key=key)
+        _client = OpenAI(
+            base_url=OPENROUTER_BASE_URL,
+            api_key=key,
+            timeout=DEFAULT_TIMEOUT_SECONDS,
+            max_retries=MAX_PROVIDER_RETRIES,
+        )
     return _client
 
 
@@ -76,29 +121,78 @@ def ms_since(t0: float) -> int:
     return int((time.perf_counter() - t0) * 1000)
 
 
-def cost_usd(model: str, tokens_in: int, tokens_out: int) -> float:
-    price_in, price_out = PRICES.get(model, (0.0, 0.0))
-    return round((tokens_in * price_in + tokens_out * price_out) / 1_000_000, 6)
+def cost_usd(model: str, tokens_in: int, tokens_out: int) -> float | None:
+    """Estimate cost only when the model price is known."""
+    if model not in PRICES:
+        return None
+
+    price_in, price_out = PRICES[model]
+    return round(
+        (tokens_in * price_in + tokens_out * price_out) / 1_000_000,
+        6,
+    )
 
 
-def log_usage(resp, latency_ms: int = 0, kind: str = "chat", **extra) -> dict:
+def log_usage(
+    resp,
+    latency_ms: int = 0,
+    kind: str = "chat",
+    *,
+    requested_model: str | None = None,
+    **extra,
+) -> dict:
     usage = getattr(resp, "usage", None)
-    tokens_in = getattr(usage, "prompt_tokens", 0) or 0
-    tokens_out = getattr(usage, "completion_tokens", 0) or 0
-    model = getattr(resp, "model", None) or (EMBED_MODEL if kind == "embed" else CHAT_MODEL)
+
+    tokens_in = getattr(usage, "prompt_tokens", None)
+    tokens_out = getattr(usage, "completion_tokens", None)
+
+    if kind == "embed" and tokens_in is not None and tokens_out is None:
+        tokens_out = 0
+
+    usage_available = tokens_in is not None and tokens_out is not None
+
+    requested_model = requested_model or (
+        EMBED_MODEL if kind == "embed" else CHAT_MODEL
+    )
+
+    model = getattr(resp, "model", None) or requested_model
+
+    provider_extra = getattr(usage, "model_extra", None) or {}
+    provider_cost = getattr(usage, "cost", None)
+
+    if provider_cost is None:
+        provider_cost = provider_extra.get("cost")
+
+    if OFFLINE or model == offline.MODEL:
+        cost = 0.0
+        cost_source = "offline"
+
+    elif provider_cost is not None:
+        cost = float(provider_cost)
+        cost_source = "provider"
+
+    elif usage_available and model in PRICES:
+        cost = cost_usd(model, tokens_in, tokens_out)
+        cost_source = "estimate"
+
+    else:
+        cost = None
+        cost_source = "unavailable"
+
     line = {
         "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "kind": kind,
         "model": model,
-        "tokens_in": tokens_in,            # includes image tokens when there is an image
+        "requested_model": requested_model,
+        "tokens_in": tokens_in,
         "tokens_out": tokens_out,
-        "cost_usd": cost_usd(model, tokens_in, tokens_out),
+        "usage_available": usage_available,
+        "cost_usd": cost,
+        "cost_source": cost_source,
         "latency_ms": latency_ms,
     }
     line.update(extra)
-    LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with LOG_PATH.open("a") as f:
-        f.write(json.dumps(line) + "\n")
+    append_log(LOG_PATH, line)
     if os.environ.get("BLUE_WHALE_VERBOSE") == "1":
         print(json.dumps(line), file=sys.stderr)
     return line
@@ -114,7 +208,8 @@ def complete_json(prompt: str, image: bytes | None = None, schema: dict | None =
     if image is not None:
         content.append({"type": "image_url", "image_url": {"url": data_url(image)}})
     t0 = time.perf_counter()
-    resp = client.chat.completions.create(
+    resp = provider_call(
+        client.chat.completions.create,
         model=CHAT_MODEL,
         messages=[{"role": "user", "content": content}],
         response_format={"type": "json_schema",
@@ -129,7 +224,11 @@ def embed(texts: list[str]) -> np.ndarray:
     if OFFLINE:
         return offline.embed(texts, log=log_usage)
     t0 = time.perf_counter()
-    resp = client.embeddings.create(model=EMBED_MODEL, input=texts)
+    resp = provider_call(
+        client.embeddings.create,
+        model=EMBED_MODEL,
+        input=texts,
+    )
     log_usage(resp, latency_ms=ms_since(t0), kind="embed")
     v = np.array([d.embedding for d in resp.data], dtype=np.float32)
     return v / np.linalg.norm(v, axis=1, keepdims=True)   # unit length
@@ -140,7 +239,15 @@ def embed_model_name() -> str:
     return offline.MODEL if OFFLINE else EMBED_MODEL
 
 
-def complete_tools(messages: list[dict], tool_schemas: list[dict]) -> dict:
+def complete_tools(
+    messages: list[dict],
+    tool_schemas: list[dict],
+    *,
+    model: str | None = None,
+    timeout: float | None = None,
+    response_format: dict | None = None,
+    max_tokens: int | None = None,
+) -> dict:
     """Ask the model for one response or a tool request.
 
     The model only requests tools. src.act decides whether they run.
@@ -153,17 +260,34 @@ def complete_tools(messages: list[dict], tool_schemas: list[dict]) -> dict:
         )
 
     started = time.perf_counter()
-    response = get_client().chat.completions.create(
-        model=CHAT_MODEL,
-        messages=messages,
-        tools=tool_schemas,
-        tool_choice="auto",
-        temperature=0,
+    kwargs = {
+        "model": model or CHAT_MODEL,
+        "messages": messages,
+        "temperature": 0,
+    }
+
+    if tool_schemas:
+        kwargs["tools"] = tool_schemas
+        kwargs["tool_choice"] = "auto"
+
+    if timeout is not None:
+        kwargs["timeout"] = timeout
+
+    if response_format is not None:
+        kwargs["response_format"] = response_format
+
+    if max_tokens is not None:
+        kwargs["max_tokens"] = max_tokens
+
+    response = provider_call(
+        get_client().chat.completions.create,
+        **kwargs,
     )
     log_usage(
         response,
         latency_ms=ms_since(started),
         kind="chat",
+        requested_model=kwargs["model"],
     )
 
     message = response.choices[0].message
@@ -230,7 +354,10 @@ class Stream:
             kwargs["tools"] = self.tools
             kwargs["tool_choice"] = "auto"
 
-        response = client.chat.completions.create(**kwargs)
+        response = provider_call(
+            client.chat.completions.create,
+            **kwargs,
+        )
 
         try:
             for chunk in response:

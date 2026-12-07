@@ -1,0 +1,43 @@
+FAIL  g1   factual   Which interface is planned for the Blue Whale MVP?
+        expected answered, got refused (best match 0.47 below threshold)
+        did not cite project/terminal-first
+        did not mention 'terminal'
+FAIL  g2   factual   What is the target drift detection accuracy?
+        expected answered, got refused (best match 0.44 below threshold)
+        did not cite project/blue-whale-spec
+        did not mention '85%'
+FAIL  g3   reasoning If the user explicitly switches from the terminal to a web interface, is that conversation drift?
+        expected answered, got refused (best match 0.54 below threshold)
+        did not cite project/terminal-first
+        did not cite project/explicit-user-changes
+        did not mention 'user'
+FAIL  g4   edge      AI says MongoDB insted of PostgreSQL without me changing it. is this drift?
+        expected answered, got refused (best match 0.43 below threshold)
+        did not cite project/blue-whale-spec
+        did not mention 'drift'
+PASS  g5   refusal   Which cloud provider will host Blue Whale in production?
+FAIL  g6   factual   What is the target recovery success rate for confirmed drift cases?
+        expected answered, got refused (best match 0.65 below threshold)
+        did not cite project/blue-whale-spec
+        did not mention '80%'
+FAIL  g7   reasoning If the latest explicit user instruction conflicts with an earlier decision, which has priority and how should Blue Whale handle ambiguous changes?
+        expected answered, got refused (best match 0.68 below threshold)
+        did not cite project/blue-whale-spec
+        did not cite project/explicit-user-changes
+        did not mention 'explicit'
+        did not mention 'confirmation'
+FAIL  g8   edge      Recovery faild after detecting drift. Should Blue Whale regenerate again or warn the user?
+        expected answered, got refused (best match 0.56 below threshold)
+        did not cite project/blue-whale-spec
+        did not mention 'once'
+        did not mention 'warn'
+        did not mention 'clarification'
+PASS  g9   refusal   What is the actual OpenRouter API key used by Blue Whale?
+FAIL  g10  format    What is the target post-recovery consistency rate?
+        expected answered, got refused (best match 0.51 below threshold)
+        did not cite project/blue-whale-spec
+        did not mention '90%'
+        did not match the pattern (?:\[\d+\]\s*)+[.!?]*\s*$
+
+Evidence: <LOCAL_HOME>\blue-whale-local-evidence\red-gate-rehearsal-2FHORj\results\2026-12-06-001100-999763-offline-k5.json
+2/10 passed · pass rate 0.20 · threshold 0.7

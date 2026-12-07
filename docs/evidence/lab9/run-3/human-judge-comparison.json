@@ -1,0 +1,51 @@
+{
+  "reviewer": "anaBalukha",
+  "evaluation_run": 3,
+  "tested_commit": "b25b319",
+  "timestamp": "2026-12-06T21:28:45.186489+00:00",
+  "method": "Human-confirmed review of AI-assisted assessments",
+  "agreement_count": 5,
+  "total": 5,
+  "cases": [
+    {
+      "id": "g1",
+      "human_verdict": "PASS",
+      "human_reason": "Sources 1, 3 and 5 confirm that the MVP uses a terminal interface and the web interface is deferred.",
+      "judge_score": 1.0,
+      "judge_reason": "Both claims—that a terminal/command-line interface is planned for the MVP and that a web interface is deferred—are directly supported by sources [1], [3], and [5].",
+      "agreement": true
+    },
+    {
+      "id": "g2",
+      "human_verdict": "PASS",
+      "human_reason": "Sources 1 and 2 confirm the target accuracy of at least 85% on at least 50 labeled cases.",
+      "judge_score": 1.0,
+      "judge_reason": "Both claims in the answer are directly supported by sources [1] and [2] respectively.",
+      "agreement": true
+    },
+    {
+      "id": "g4",
+      "human_verdict": "PASS",
+      "human_reason": "Sources 1 and 2 confirm that changing an established database decision without user approval is drift.",
+      "judge_score": 1.0,
+      "judge_reason": "Every claim in the answer is directly supported by sources [1] and [2].",
+      "agreement": true
+    },
+    {
+      "id": "g6",
+      "human_verdict": "PASS",
+      "human_reason": "Both cited sources confirm the minimum recovery success rate of 80%.",
+      "judge_score": 1.0,
+      "judge_reason": "Both claims in the answer are directly supported by sources [1] and [2], which state the recovery success target is at least 80% of confirmed drift cases.",
+      "agreement": true
+    },
+    {
+      "id": "g10",
+      "human_verdict": "PASS",
+      "human_reason": "Sources 1 and 2 confirm the 90% consistency target and explain what successful consistency means.",
+      "judge_score": 1.0,
+      "judge_reason": "All claims in the answer are directly supported by sources [1] and [2].",
+      "agreement": true
+    }
+  ]
+}

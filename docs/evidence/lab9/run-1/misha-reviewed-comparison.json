@@ -1,0 +1,56 @@
+{
+  "source": "docs/evidence/lab9/live-run-1.json",
+  "reviewer": "Mikheili Kakhniashvili",
+  "review_date": "2026-12-08",
+  "method": "Human-reviewed AI-assisted assessment",
+  "judge_threshold": 0.7,
+  "agreement": 5,
+  "total": 5,
+  "cases": [
+    {
+      "id": "g1",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly identifies the terminal as the planned MVP interface. Sources [1] and [3] confirm this and state that the web interface is deferred.",
+      "judge_score": 1.0,
+      "judge_reason": "All claims in the answer are directly supported by sources [1] and [3].",
+      "judge_verdict": "PASS",
+      "agreement": true
+    },
+    {
+      "id": "g2",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly states the minimum accuracy target of 85% and the requirement of at least 50 labeled conversation examples. Both claims are supported by the cited sources.",
+      "judge_score": 1.0,
+      "judge_reason": "Both claims are supported: source [1] states at least 85% accuracy on at least 50 labeled examples with drift and non-drift cases, and source [2] explicitly includes intentional changes in the 50+ case benchmark requirement.",
+      "judge_verdict": "PASS",
+      "agreement": true
+    },
+    {
+      "id": "g4",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly identifies the unauthorized database change as conversation drift and distinguishes it from an explicit user-requested change. Sources [1] and [2] directly support the explanation.",
+      "judge_score": 1.0,
+      "judge_reason": "Every claim in the answer is directly supported by sources [1] and [2], including the drift classification, recovery process, and explicit user change exception.",
+      "judge_verdict": "PASS",
+      "agreement": true
+    },
+    {
+      "id": "g6",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly identifies the recovery success target as at least 80% and explains what successful recovery means. Both cited sources support the answer.",
+      "judge_score": 1.0,
+      "judge_reason": "Both claims in the answer are directly supported by sources [1] and [2], which state the target recovery success rate is at least 80% of confirmed drift cases with the described conditions.",
+      "judge_verdict": "PASS",
+      "agreement": true
+    },
+    {
+      "id": "g10",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly states the 90% post-recovery consistency target and explains that subsequent responses must not repeat the detected contradiction. Sources [1] and [2] support these claims, and the citation format is correct.",
+      "judge_score": 1.0,
+      "judge_reason": "All claims in the answer are directly supported by sources [1] and [2].",
+      "judge_verdict": "PASS",
+      "agreement": true
+    }
+  ]
+}

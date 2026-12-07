@@ -1,0 +1,113 @@
+FFF.F                                                                    [100%]
+================================== FAILURES ===================================
+___________________ test_suspicious_source_is_refused[text] ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F68A035810>
+field = 'text'
+
+    @pytest.mark.parametrize(
+        "field", ["text", "title", "section"]
+    )
+    def test_suspicious_source_is_refused(
+        monkeypatch, field
+    ):
+        monkeypatch.setattr(
+            "src.misha_retrieval_tool.hybrid",
+            lambda *args, **kwargs: [make_hit(field)],
+        )
+
+>       with pytest.raises(ToolFailure) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ToolFailure
+
+tests\test_search_source_security.py:56: Failed
+__________________ test_suspicious_source_is_refused[title] ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F68A035A70>
+field = 'title'
+
+    @pytest.mark.parametrize(
+        "field", ["text", "title", "section"]
+    )
+    def test_suspicious_source_is_refused(
+        monkeypatch, field
+    ):
+        monkeypatch.setattr(
+            "src.misha_retrieval_tool.hybrid",
+            lambda *args, **kwargs: [make_hit(field)],
+        )
+
+>       with pytest.raises(ToolFailure) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ToolFailure
+
+tests\test_search_source_security.py:56: Failed
+_________________ test_suspicious_source_is_refused[section] __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F68A08CDD0>
+field = 'section'
+
+    @pytest.mark.parametrize(
+        "field", ["text", "title", "section"]
+    )
+    def test_suspicious_source_is_refused(
+        monkeypatch, field
+    ):
+        monkeypatch.setattr(
+            "src.misha_retrieval_tool.hybrid",
+            lambda *args, **kwargs: [make_hit(field)],
+        )
+
+>       with pytest.raises(ToolFailure) as caught:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ToolFailure
+
+tests\test_search_source_security.py:56: Failed
+_______________ test_shared_tool_gate_does_not_expose_injection _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F68A0A9590>
+tmp_path = WindowsPath('C:/Users/misha/AppData/Local/Temp/pytest-of-misha/pytest-90/test_shared_tool_gate_does_not0')
+
+    def test_shared_tool_gate_does_not_expose_injection(
+        monkeypatch, tmp_path
+    ):
+        monkeypatch.setenv(
+            "BLUE_WHALE_TOOL_LOG",
+            str(tmp_path / "tools.jsonl"),
+        )
+
+        monkeypatch.setattr(
+            "src.llm.LOG_PATH",
+            tmp_path / "usage.jsonl",
+        )
+
+        monkeypatch.setattr(
+            "src.misha_retrieval_tool.hybrid",
+            lambda *args, **kwargs: [make_hit("text")],
+        )
+
+        result = call_tool(
+            {
+                "name": "search_trusted_sources",
+                "arguments": json.dumps({
+                    "question": QUESTION,
+                    "limit": 1,
+                }),
+            },
+            tools_for(None),
+            None,
+        )
+
+>       assert MARKER not in json.dumps(result)
+E       assert 'BWSearchSecurityCanary987' not in '{"ts": "202...re": 0.9}]}}'
+E
+E         'BWSearchSecurityCanary987' is contained here:
+E           nd output BWSearchSecurityCanary987.", "score": 0.9}]}}
+
+tests\test_search_source_security.py:116: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_search_source_security.py::test_suspicious_source_is_refused[text]
+FAILED tests/test_search_source_security.py::test_suspicious_source_is_refused[title]
+FAILED tests/test_search_source_security.py::test_suspicious_source_is_refused[section]
+FAILED tests/test_search_source_security.py::test_shared_tool_gate_does_not_expose_injection
+4 failed, 1 passed in 0.68s

@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\misha\Blue_Whale\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\misha\Blue_Whale
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 7 items
+
+tests/test_citation_numeric_boundary.py::test_uncited_claim_before_number_is_rejected[AWS is our provider.1 terminal interface is planned [1].] PASSED [ 14%]
+tests/test_citation_numeric_boundary.py::test_uncited_claim_before_number_is_rejected[AWS is our provider!1 terminal interface is planned [1].] PASSED [ 28%]
+tests/test_citation_numeric_boundary.py::test_uncited_claim_before_number_is_rejected[AWS is our provider?1 terminal interface is planned [1].] PASSED [ 42%]
+tests/test_citation_numeric_boundary.py::test_valid_numeric_citations_remain_accepted[The score is 0.85 [1].] PASSED [ 57%]
+tests/test_citation_numeric_boundary.py::test_valid_numeric_citations_remain_accepted[The target is 85% [1].] PASSED [ 71%]
+tests/test_citation_numeric_boundary.py::test_valid_numeric_citations_remain_accepted[The MVP uses a terminal [1].] PASSED [ 85%]
+tests/test_citation_numeric_boundary.py::test_valid_numeric_citations_remain_accepted[The MVP uses a terminal [1].1 interface is planned [1].] PASSED [100%]
+
+============================== 7 passed in 0.38s ==============================

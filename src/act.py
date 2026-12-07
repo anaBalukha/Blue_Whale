@@ -9,6 +9,7 @@ from pydantic import ValidationError
 
 from .misha_retrieval_tool import ToolFailure
 from .tools import Tool
+from .privacy import append_log
 
 
 def brief(error: ValidationError, known_fields: set[str]) -> str:
@@ -104,10 +105,7 @@ def call_tool(
         path = Path(
             os.environ.get("BLUE_WHALE_TOOL_LOG", "logs/tools.jsonl")
         )
-        path.parent.mkdir(parents=True, exist_ok=True)
-
-        with path.open("a", encoding="utf-8") as file:
-            file.write(json.dumps(line) + "\n")
+        append_log(path, line)
     except OSError:
         line["ok"] = False
         line["error"] = (
@@ -127,6 +125,12 @@ from .llm import complete_tools
 from .tools import tools_for
 
 MAX_ROUNDS = 3
+MAX_TOOL_CALLS_PER_ROUND = 4
+
+TOOL_BUDGET_MESSAGE = (
+    f"Stopped: more than {MAX_TOOL_CALLS_PER_ROUND} "
+    "tool calls requested in one model round."
+)
 
 SYSTEM_PROMPT = (
     "You are Blue Whale, an assistant for trusted project decisions. "
@@ -201,6 +205,13 @@ def act(
             return ActionReply(
                 "answered",
                 response.get("content") or "",
+                executed,
+            )
+
+        if len(requested) > MAX_TOOL_CALLS_PER_ROUND:
+            return ActionReply(
+                "stopped",
+                TOOL_BUDGET_MESSAGE,
                 executed,
             )
 
