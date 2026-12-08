@@ -121,7 +121,7 @@ def call_tool(
 # Supervised model-to-tool execution loop
 
 from dataclasses import dataclass, field, asdict
-from .llm import complete_tools
+from . import router
 from .tools import tools_for
 
 MAX_ROUNDS = 3
@@ -183,7 +183,7 @@ def as_assistant(message: dict) -> dict:
 def act(
     question: str,
     caller: str | None = None,
-    llm=complete_tools,
+    llm=None,
 ) -> ActionReply:
     """Execute a bounded conversation with validated tool calls."""
 
@@ -196,9 +196,28 @@ def act(
     ]
 
     executed = []
+    selected_model = None
 
     for _ in range(MAX_ROUNDS):
-        response = llm(messages, schemas)
+        if llm is None:
+            response = router.complete(
+                messages,
+                schemas,
+                model_affinity=selected_model,
+            )
+        else:
+            response = llm(messages, schemas)
+
+        if response.get("degraded"):
+            return ActionReply(
+                "degraded",
+                router.SORRY,
+                executed,
+            )
+
+        if llm is None:
+            selected_model = response["_router_model"]
+
         requested = response.get("tool_calls", [])
 
         if not requested:

@@ -698,6 +698,98 @@ boundary when introducing the original control.
 
 Human review: teammate PR review pending.
 
+## Lab 8 fallback chain - Issue #75
+
+Driver: Mikheili Kakhniashvili.
+
+Delegated to: ChatGPT, Autonomy Ladder rung 3.
+
+Task:
+Implement bounded fallback routing, safe public
+response caching, product integration and reproducible
+before/after measurements.
+
+Human responsibility:
+Execute implementation commands, inspect changes,
+run tests and accept or reject the resulting work.
+
+Implementation:
+- Two configurable free models from different families.
+- Maximum two attempts per initial routed request.
+- Thirty-second SDK timeout per attempt.
+- No fallback on invalid or unauthorized requests.
+- Safe degraded response when models are unavailable.
+- Public cache with 300-second TTL and 128-entry limit.
+- No private conversation or tool-response caching.
+- Model affinity after a tool conversation starts.
+- Router logs included in retention and deletion.
+
+What needed correction:
+The existing model gateway sanitized provider errors
+without preserving whether they were temporary.
+
+Correction:
+Preserve retryable classification and HTTP status
+without exposing raw provider error contents.
+
+Product integration:
+- src/act.py
+- src/public_help.py
+
+Verification:
+- Twelve router unit tests passed.
+- Five router integration tests passed.
+- Two public-help tests passed.
+- Two measurement tests passed.
+- Full offline regression: 309 passing tests.
+
+Measurement design:
+Ten public-help requests with three repeats and three
+simulated primary-model failures.
+
+Limitations:
+Live model compatibility and actual measurements
+remain pending. Offline simulated outcomes are not
+live performance evidence.
+
+Next time:
+Design failure classification and cache eligibility
+before integrating the provider gateway.
+
+Human review: pending teammate PR review.
+
+### Integration follow-up - December 8, 2026
+
+Integrated the preferred router from fc12b27 into a
+separate worktree based on main at 4597e93.
+
+Actual verification:
+
+- 30 focused Lab 8 tests passed.
+- 319 complete product tests passed.
+- 20 privacy regression tests passed.
+- 21 tool golden tests passed.
+- 50/50 structured drift cases passed.
+- 10/10 retrieval golden questions passed.
+
+Controlled measurement:
+
+- Ten requests in each configuration.
+- Three simulated primary-model failures.
+- User-visible errors decreased from three to zero.
+- Successful requests increased from seven to ten.
+- Three fallback answers and three cache hits.
+- No external API calls.
+
+The experiment used an injected synthetic model.
+Live latency, model compatibility and production
+cost remain unverified.
+
+The original Lab 8 branch was preserved.
+Main was not modified.
+
+Team agreement and repository review remain pending.
+
 ## Labs 6 and 7 - Offline application integration
 
 Date: December 8, 2026.

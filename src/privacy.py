@@ -92,11 +92,12 @@ LOG_LOCATIONS = {
     "answers": ("BLUE_WHALE_ANSWER_LOG", "logs/answers.jsonl"),
     "tools": ("BLUE_WHALE_TOOL_LOG", "logs/tools.jsonl"),
     "drift": ("BLUE_WHALE_DRIFT_LOG", "logs/drift.jsonl"),
+    "router": ("BLUE_WHALE_ROUTER_LOG", "logs/router.jsonl"),
 }
 
 
 def operational_logs():
-    """Return the four configured operational log locations."""
+    """Return the configured operational log locations."""
     return {
         name: Path(os.environ.get(variable, default))
         for name, (variable, default) in LOG_LOCATIONS.items()

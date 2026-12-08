@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\misha\Blue_Whale\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\misha\Blue_Whale_Lab8_Integration
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 2 items
+
+tests/test_router_privacy.py::test_router_write_prunes_expired_records PASSED [ 50%]
+tests/test_router_privacy.py::test_router_log_requires_confirmed_deletion PASSED [100%]
+
+============================== 2 passed in 0.49s ==============================

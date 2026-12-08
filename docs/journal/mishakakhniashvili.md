@@ -143,6 +143,65 @@ live benchmark.
 The full Lab 8 implementation remains outstanding.
 
 
+### Follow-up: Fallback chain implementation
+
+I subsequently implemented the Lab 8 router on a
+separate branch under issue #75.
+
+The router protects the initial model request in
+the supervised tool execution loop and the public
+product help feature.
+
+Temporary failures trigger the fallback model.
+Permanent request errors are not hidden by fallback.
+If both models are unavailable, the user receives:
+
+Blue Whale cannot reach its models right now.
+Please try again later.
+
+I implemented a bounded public response cache with
+a five-minute lifetime. Private conversations and
+tool-enabled requests are excluded.
+
+The complete offline test suite reached 309 passing
+tests, including router integration and measurement
+tests.
+
+The measurement script compares ten requests before
+and after routing, with three repeated requests and
+three simulated primary-model outages.
+
+The main lesson was that fallback must preserve the
+application's security contracts. A tool conversation
+stays with its selected model to avoid incompatible
+provider reasoning metadata.
+
+Live measurements and teammate review remain pending.
+
+### Integration reflection - December 8, 2026
+
+I integrated the preferred Lab 8 router into a
+clean branch based on the merged Milestone 2
+implementation.
+
+The complete offline regression reached 319
+passing tests.
+
+The controlled outage experiment recovered three
+failed primary-model requests. Three repeated
+public requests were served from cache.
+
+Router-log retention and confirmed deletion were
+verified using temporary synthetic records.
+
+The main lesson was that operational improvements
+must preserve existing privacy and security guarantees.
+
+The independent judge and streaming gateway retain
+their original model paths.
+
+Live measurement and team approval remain pending.
+
 ## Week 9 - Golden Set Gate
 
 *Work recorded December 6, 2026.*

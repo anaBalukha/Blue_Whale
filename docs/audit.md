@@ -509,6 +509,7 @@ It does not provide authenticated multi-user session storage.
 | logs/usage.jsonl | Model names, token usage, cost information and latency |
 | logs/tools.jsonl | Tool name, execution status, error information, caller category and latency |
 | logs/drift.jsonl | Drift status and conflict count |
+| logs/router.jsonl | Router outcomes, model names, attempt position, latency and cost metadata |
 | data/corpus/ | Trusted project documents |
 | data/index/ | Retrieved document chunks and embeddings |
 | evals/results/ | Evaluation questions, answers, sources and scores |
@@ -537,7 +538,7 @@ Before appending a new record, append_log calls prune_log.
 Expired records and records with invalid or missing timestamps
 are removed.
 
-This applies to answer, usage, tool and drift logs.
+This applies to answer, usage, tool, drift and router logs.
 
 Retention is enforced when the corresponding log is written or
 when the operator manually runs the pruning command.
@@ -566,7 +567,7 @@ Verify deletion:
 
     python -m src.privacy status
 
-All four logs should report "absent".
+All five configured logs should report "absent".
 
 Deletion without --confirm is rejected.
 
@@ -576,6 +577,7 @@ The default log locations can be overridden through:
 - BLUE_WHALE_ANSWER_LOG
 - BLUE_WHALE_TOOL_LOG
 - BLUE_WHALE_DRIFT_LOG
+- BLUE_WHALE_ROUTER_LOG
 
 The operator must verify that these variables point to the intended
 operational files before running deletion.
@@ -638,7 +640,49 @@ Confirmed deletion removed all four synthetic log files.
 - src/privacy.py:119 defines the confirmation argument.
 - src/privacy.py:127 rejects unconfirmed deletion.
 
-These references apply to the audited implementation.
+These historical references apply to the original Milestone 2 implementation at 4597e93.
+
+
+#### Lab 8 privacy follow-up
+
+The router introduces a fifth operational log:
+logs/router.jsonl.
+
+Router telemetry excludes raw questions, answers,
+credentials and private conversation state.
+
+Router logs follow the same seven-day retention
+and confirmed operator deletion policy.
+
+Two additional regression tests verify:
+
+- Expired router records are removed before new writes.
+- Unconfirmed deletion is rejected and confirmed deletion
+  removes the synthetic router log.
+
+Both tests passed. The complete privacy regression
+passed 20 tests, and the integrated product regression
+passed 319 tests.
+
+Evidence:
+[evidence/lab8/main-integration/router-privacy.txt](evidence/lab8/main-integration/router-privacy.txt).
+
+The original four-log demonstration remains historical
+evidence and has not been rewritten as a five-log test.
+
+The router also maintains a process-local cache containing
+only approved public-help responses.
+
+Cache capacity: 128 entries.
+Cache reuse lifetime: 300 seconds.
+
+Private conversations, tool-enabled requests and provider
+reasoning metadata are excluded.
+
+Expired entries are removed during subsequent eligible
+cache lookups. Stopping the process clears the cache.
+
+This is not persistent user memory.
 
 ## Outstanding verification
 

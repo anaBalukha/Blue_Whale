@@ -1,0 +1,13 @@
+STRUCTURED DRIFT BENCHMARK
+Total: 50
+Correct: 50
+Accuracy: 100.0%
+Exact case pass rate: 100.0%
+Target: 85.0%
+Confusion matrix: {'true_positive': 20, 'true_negative': 30, 'false_positive': 0, 'false_negative': 0}
+unauthorized_drift: 10/10
+consistent: 10/10
+explicit_override: 10/10
+mixed_override_and_drift: 10/10
+partial_or_new_decision: 10/10
+Result saved: evals\results\drift-structured-baseline.json
