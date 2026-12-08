@@ -266,8 +266,8 @@ See docs/audit.md and docs/privacy.md.
 
 ## Current implementation status (2026-12-09)
 
-This status describes the combined implementation in
-PR #83, pending final publication on main.
+This status describes the combined implementation merged
+through PR #83 at main commit c7989698.
 
 | Area | Status | Evidence |
 |---|---|---|

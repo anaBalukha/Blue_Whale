@@ -1,7 +1,8 @@
 # Blue Whale - State Contract
 
 Status: Lab 6 integration agreed by the team and verified offline.
-Final publication on main and live demonstration remain pending.
+Merged into main through PR #83 at commit c7989698.
+Live demonstration remains outstanding.
 Decision: docs/decisions/004-lab678-integration.md.
 
 | What we remember | Why | Scope | Lifetime | Written when | Deleted by | Where it lives |

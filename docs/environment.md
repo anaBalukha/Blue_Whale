@@ -31,12 +31,12 @@ Offline tests and retrieval evaluation require no API key.
 | BLUE_WHALE_DRIFT_LOG | Drift detection log | logs/drift.jsonl |
 | BLUE_WHALE_VERBOSE | Print usage diagnostics when set to 1 | Disabled |
 
-## Pending Lab 8 router integration
+## Lab 8 router configuration
 
-The following configuration belongs to the proposed
-combined Lab 6-8 implementation in PR #83.
+The following variables configure the router merged
+into main through PR #83.
 
-| Variable | Purpose | Proposed code default |
+| Variable | Purpose | Code default |
 |---|---|---|
 | BLUE_WHALE_ROUTER_PRIMARY | Primary router model | baidu/ernie-5.5-flash-preview:free |
 | BLUE_WHALE_ROUTER_FALLBACK | Fallback router model | nvidia/nemotron-3.5-super-vl:free |

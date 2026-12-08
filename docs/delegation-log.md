@@ -871,3 +871,40 @@ Evidence: docs/evidence/lab4-corpus/verification.md.
 
 No external model requests were made. The original
 historical milestone tags remain unchanged.
+
+## December 9 final integration follow-up
+
+The team approved the shared Labs 6-8 architecture.
+
+Misha reported unanimous team agreement, which was
+documented in Decision 004.
+
+The backup Spec Keeper synchronized the specification,
+AGENTS.md and shared implementation contracts.
+
+Ana approved the final revision of PR #83.
+
+Merged main commit: c7989698.
+
+Verified main CI:
+
+https://github.com/anaBalukha/Blue_Whale/actions/runs/48171369646
+
+Final observed results:
+
+- Product regression: 399/399 passed.
+- Offline retrieval goldens: 10/10 passed.
+- Corpus: ten documents and 40 indexed chunks.
+
+The remaining three retrospective milestone tags
+were published at the verified main checkpoint.
+
+PR #78 was closed as superseded.
+Issue #75 remains open for live verification.
+
+ChatGPT assisted with documentation reconciliation
+and verification commands.
+
+No additional external model requests were made.
+
+Historical delegation entries remain unchanged.
