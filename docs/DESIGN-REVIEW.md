@@ -10,6 +10,27 @@
 > The original graded snapshot is available at the
 > [design-review tag](https://github.com/anaBalukha/Blue_Whale/tree/design-review).
 > See the [current README](../README.md) for updated status and evidence.
+>
+> **Historical erratum — December 9, 2026.**
+>
+> The original review contains two stale status statements.
+> Lab 3 multimodal implementation had already been merged
+> through [PR #13](https://github.com/anaBalukha/Blue_Whale/pull/13)
+> before the graded snapshot was created.
+>
+> The team contract had also been finalized through
+> [PR #19](https://github.com/anaBalukha/Blue_Whale/pull/19).
+> The original confirmation evidence is recorded in
+> [TEAM-CONTRACT.md](../TEAM-CONTRACT.md).
+>
+> These corrections clarify historical repository facts.
+> They do not certify live-model demonstrations or change
+> the original evaluation results.
+>
+> The historical usage-log reference now points directly
+> to the graded commit. The original design-review tag
+> remains unchanged.
+
 
 
 Team: Blue Whale
@@ -167,7 +188,7 @@ Seven returned valid parsed JSON; three produced JSON decoding
 errors. The calls tested chat and structured output, not
 the complete retrieval and grounding pipeline.
 
-Evidence: [actual usage log](../logs/usage.jsonl) and
+Evidence: [actual usage log at the graded commit](https://github.com/anaBalukha/Blue_Whale/blob/b8931a156e6b93b1cb9e50f9b9b273427e76bd7f/logs/usage.jsonl) and
 [measurement summary](../evals/results/live-free-chat-summary.json).
 
 | Metric | Measured median |
