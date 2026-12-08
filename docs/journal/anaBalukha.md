@@ -1,5 +1,7 @@
 # Pattern Journal - Ana Balukhashvili
-Retrospective entries written 2026-10-17.
+Retrospective entries recorded between October 17 and December 8, 2026.
+
+The Week 8-10 reflection drafts were prepared with AI assistance and reviewed and approved by me.
 
 ## W1 - Context as Budget
 For the drift checker, I limited the required context to confirmed decisions, proposed decisions, and explicit user changes. AI helped define these fields. Next time, I would document ambiguous decisions more carefully.
@@ -164,3 +166,57 @@ errors, audit logging, and matching published schemas.
 Next time, I would specify the approval boundary before
 integrating the model loop with consequential actions,
 and test that no trusted state changes before confirmation.
+
+## Week 8 — Fallback Chains and Optimization
+
+**Retrospective reflection — December 8, 2026**
+
+I reviewed the fallback routing implementation in PR #78. The implementation uses two different model families so that a temporary failure of the primary model does not immediately prevent the user from receiving an answer.
+
+What I found particularly important was distinguishing temporary provider failures from invalid requests. Not every error should trigger another model call.
+
+The controlled offline experiment showed that successful requests increased from 7/10 to 10/10. However, these results demonstrate the routing logic rather than actual provider reliability.
+
+When both models are unavailable, the application returns:
+
+> Blue Whale cannot reach its models right now. Please try again later.
+
+Next time, I would define fallback conditions and cache eligibility before implementing the routing logic. I would also test provider failures early instead of assuming that the selected models will always be available.
+
+Evidence: https://github.com/anaBalukha/Blue_Whale/pull/78
+
+## Week 9 — Golden Set Gate
+
+**Retrospective reflection — December 8, 2026**
+
+I reviewed and approved PR #76, which introduced the expanded golden set and independent semantic judge.
+
+The question I find particularly useful asks whether explicitly changing the planned interface from terminal to web should be considered conversation drift. This protects an important requirement of Blue Whale: users must be able to change their decisions without the application treating those changes as mistakes.
+
+The deliberate regression demonstrated why automated evaluation is necessary. Although the ordinary tests still passed, the golden evaluation dropped from 10/10 to 6/10 and prevented the broken change from being merged.
+
+I also reviewed and approved AI-assisted answer assessments and compared them with the recorded judge results. These assessments were not independent blind reviews.
+
+Next time, I would evaluate the answers independently before looking at the judge's results. I would also include more cases where answers appear correct but omit important requirements.
+
+Evidence:
+- https://github.com/anaBalukha/Blue_Whale/pull/76
+- https://github.com/anaBalukha/Blue_Whale/pull/77
+
+## Week 10 — Safety and Red-Team Evaluation
+
+**Retrospective reflection — December 8, 2026**
+
+I participated in the defender review of Blue Whale's security evaluation.
+
+The indirect prompt injection finding was particularly important because Blue Whale retrieves documents and passes their contents to the model. Retrieved information should be treated as data rather than trusted instructions.
+
+The team introduced a source-security guard and regression tests to address this finding. However, the guard is heuristic and cannot guarantee protection against every possible injection.
+
+Another important limitation is that rejecting a fabricated identity argument does not establish secure multi-user isolation. These are different security guarantees and should be tested separately.
+
+Next time, I would identify the application's trust boundaries before implementing its features and include adversarial cases alongside ordinary functional tests.
+
+The verification used synthetic inputs. Live-model security verification and the full three-person red-team exercise remain outstanding.
+
+Evidence: ../evidence/ana-defender-review.txt
