@@ -944,3 +944,96 @@ outstanding requirements.
 
 No historical entries, test expectations or milestone
 tags were modified.
+
+## December 9 retrospective evidence - Labs 2 and 3
+
+This entry records verifiable historical repository
+facts. It does not recreate missing contemporaneous
+delegation records or human approvals.
+
+### Lab 2 - First team implementation slice
+
+Original implementation author: anaBalukha.
+
+Product PR:
+https://github.com/anaBalukha/Blue_Whale/pull/8
+
+The original PR describes:
+
+- Structured comparison of trusted decisions and AI proposals.
+- Explicit user overrides.
+- Invalid-input handling.
+- Privacy-conscious JSONL logging.
+- Six passing tests.
+
+The original delegation description states that the
+implementation was adapted from Ana's completed HW1
+and independently verified.
+
+Verified repository evidence:
+
+- Formal approval by mishakakhniashvili.
+- Merge commit: 473b532.
+- Successful main CI:
+  https://github.com/anaBalukha/Blue_Whale/actions/runs/39340277502
+
+The subsequent first-slice specification and agent
+instruction update was merged through PR #12:
+
+https://github.com/anaBalukha/Blue_Whale/pull/12
+
+Merge commit: 35c5d95.
+
+Successful main CI:
+https://github.com/anaBalukha/Blue_Whale/actions/runs/39460838830
+
+Historical limitations:
+
+- A dated pre-code plan approval was not verified.
+- The order in which the reviewer read tests and code
+  was not independently established.
+- No dedicated contemporaneous Lab 2 delegation-log
+  entry was located.
+- The product integration preceded the HW1 deadline;
+  any grading implications belong to the instructor.
+
+### Lab 3 - Multimodal implementation
+
+Original implementation author: lexokodavs.
+
+Product PR:
+https://github.com/anaBalukha/Blue_Whale/pull/13
+
+Merge commit: 878abb2.
+
+Successful main CI:
+https://github.com/anaBalukha/Blue_Whale/actions/runs/39486753019
+
+The repository establishes that the multimodal
+implementation was merged and its existing automated
+tests passed.
+
+The original PR delegation and review checklist
+contains unfilled fields. No formal review submission
+was returned during the retrospective inspection.
+
+The original agent, pre-code plan approval,
+delegation difficulties and review procedure
+cannot be established from the available PR evidence.
+
+The original implementation author should supply
+any genuine additional historical evidence and
+document subsequent multimodal corrections separately.
+
+Passing historical CI does not establish successful
+live image extraction or correct handling of every
+confidence-policy boundary.
+
+### Scope of this retrospective entry
+
+The original historical artifacts remain unchanged.
+No missing historical approvals, model calls or
+delegation experiences have been fabricated.
+
+This entry was added during the December 9 audit,
+not during the original labs.
