@@ -10,7 +10,7 @@ from .act import (
     call_tool,
 )
 from .contracts import DecisionMap
-from .llm import complete_tools
+from . import router
 from .sessions import SessionError
 from .tools import Tool, tools_for
 
@@ -65,7 +65,7 @@ REQUEST_TOOL = Tool(
 
 
 def run(goal, store, snapshot, *, llm=None):
-    llm = llm or complete_tools
+    model_affinity = None
 
     allowed = {
         name: tool
@@ -128,7 +128,25 @@ def run(goal, store, snapshot, *, llm=None):
 
     for step in range(1, MAX_STEPS + 1):
 
-        response = llm(messages, schemas)
+        if llm is None:
+            response = router.complete(
+                messages,
+                schemas,
+                job="chat",
+                cache_public=False,
+                model_affinity=model_affinity,
+            )
+
+            if response.get("degraded"):
+                return reply(
+                    "degraded",
+                    router.SORRY,
+                    step,
+                )
+
+            model_affinity = response["_router_model"]
+        else:
+            response = llm(messages, schemas)
         requests = response.get("tool_calls", [])
 
         if not requests:

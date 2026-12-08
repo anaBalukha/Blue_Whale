@@ -60,9 +60,16 @@ def environment(monkeypatch, tmp_path):
         )
 
     monkeypatch.setattr(
-        planner,
-        "complete_tools",
-        model,
+        planner.router,
+        "LOG",
+        tmp_path / "router.jsonl",
+    )
+
+    monkeypatch.setattr(
+        planner.router,
+        "one_call",
+        lambda messages, schemas, **kwargs:
+            model(messages, schemas),
     )
 
     with TestClient(app_module.app) as client:
