@@ -1,0 +1,61 @@
+{
+  "reviewer": "anaBalukha",
+  "review_date": "2026-12-08",
+  "source": "docs/evidence/lab9/live-run-2.json",
+  "method": "Human-reviewed AI-assisted assessment",
+  "previously_seen_judge_results": true,
+  "agreement": 5,
+  "total": 5,
+  "cases": [
+    {
+      "id": "g1",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly identifies the terminal as the MVP interface and explains why it was selected. The cited sources confirm that the web interface is deferred.",
+      "judge_score": 1.0,
+      "judge_threshold": 0.7,
+      "judge_reason": "Every claim in the answer is directly supported by the cited sources: terminal application and deferred web interface are stated in [1], [3], and [5]; command-line interaction is in [3]; and the purpose of testing conversation drift detection and recovery is in [2].",
+      "judge_verdict": "PASS",
+      "agreement": true
+    },
+    {
+      "id": "g2",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly states the 85% accuracy target and the requirement of at least 50 labeled conversation examples. Sources [1] and [2] support both claims.",
+      "judge_score": 1.0,
+      "judge_threshold": 0.7,
+      "judge_reason": "Both claims in the answer are directly supported by sources [1] and [2] respectively.",
+      "judge_verdict": "PASS",
+      "agreement": true
+    },
+    {
+      "id": "g6",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly states that at least 80% of confirmed drift cases must be successfully recovered. Both cited sources confirm this requirement.",
+      "judge_score": 1.0,
+      "judge_threshold": 0.7,
+      "judge_reason": "Both claims in the answer are directly supported by sources [1] and [2], which state the recovery success target is at least 80% of confirmed drift cases.",
+      "judge_verdict": "PASS",
+      "agreement": true
+    },
+    {
+      "id": "g7",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly explains that the latest explicit user instruction overrides earlier decisions and that ambiguous changes require user confirmation. The cited sources support the explanation.",
+      "judge_score": 1.0,
+      "judge_threshold": 0.7,
+      "judge_reason": "Every claim in the answer is directly supported by the cited sources: [5] establishes the context authority hierarchy, [1] covers explicit changes superseding decisions and ambiguous changes requiring confirmation, [3] covers explicit changes not being drift and state updates, and [2] covers distinguishing explicit changes from unintended contradictions.",
+      "judge_verdict": "PASS",
+      "agreement": true
+    },
+    {
+      "id": "g8",
+      "human_verdict": "PASS",
+      "human_reason": "The answer correctly explains that Blue Whale should regenerate only once. If recovery fails, it must warn the user and request clarification, as stated in source [1].",
+      "judge_score": 1.0,
+      "judge_threshold": 0.7,
+      "judge_reason": "All claims in the answer are directly supported by source [1], which states to regenerate once after detecting drift and, if recovery fails, warn the user and request clarification.",
+      "judge_verdict": "PASS",
+      "agreement": true
+    }
+  ]
+}

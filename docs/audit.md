@@ -211,6 +211,29 @@ It must not be treated as independent blind evidence.
 Full comparison:
 [misha-reviewed-comparison.json](evidence/lab9/run-1/misha-reviewed-comparison.json).
 
+#### Ana's additional reviewed assessment - Run 2
+
+Date: December 8, 2026.
+
+Reviewer: anaBalukha.
+
+Source: [Live Run 2](evidence/lab9/live-run-2.json).
+
+Cases: g1, g2, g6, g7 and g8.
+
+All five reviewed verdicts agreed with the recorded
+judge scores of 1.0.
+
+Agreement: 5/5.
+
+The reviewer had previously seen the judge results
+and reviewed AI-suggested assessments.
+
+This is additional human-reviewed, AI-assisted evidence.
+It does not satisfy the independent assessment requirement.
+
+[Full comparison](evidence/lab9/run-2/ana-reviewed-comparison.json).
+
 ### A3 - The golden set
 
 | ID | Type | Question | Why |
@@ -736,10 +759,25 @@ This follow-up describes the proposed combined integration.
 Production authentication and live-model behavior remain
 unverified.
 
+## December 8 provider verification follow-up
+
+A subsequent remote live evaluation built its embedding
+index successfully but failed during answer generation.
+
+Local diagnostics returned HTTP 404 for the original
+answer model and HTTP 429 for a candidate replacement.
+
+No successful live evaluation or judge result is
+claimed from these attempts.
+
+[Diagnostic evidence](evidence/lab9/remote-ci/december-8-provider-diagnostics.md).
+
 ## Outstanding verification
 
 - Remote offline green and red CI: completed. Live CI remains interrupted by provider failures.
 - Independent human assessment.
 - Team red-team roles and defender review.
 - Additional live-model security verification.
-- Final tag, merge and individual submission forms.
+- Milestone implementation merged through PR #76 at commit 4597e93.
+- Main branch CI passed: https://github.com/anaBalukha/Blue_Whale/actions/runs/47944381669
+- Final audit follow-up, tag and individual submission forms.
