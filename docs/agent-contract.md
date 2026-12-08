@@ -1,7 +1,9 @@
 # Blue Whale - Supervised Autonomy Contract
 
 Status: implemented and verified offline on the integration
-branch. Team approval, merge and live demonstration pending.
+branch. Team agreement confirmed; final publication and
+live demonstration remain pending.
+Decision: docs/decisions/004-lab678-integration.md.
 
 ## Contract
 
@@ -15,7 +17,8 @@ branch. Team approval, merge and live demonstration pending.
 3. Human approval required: committing a pending checkpoint.
 
 4. Maximum budget: four planner model rounds, with at most
-   one tool request per round.
+   one tool request per round. Nested retrieval and answer
+generation may require additional provider calls.
 
 5. Before confirming, the user sees the previous checkpoint,
    proposed decisions, changed fields, action ID and expiry.
@@ -83,4 +86,6 @@ A human must inspect proposed decisions before confirming.
 The session and sensitive-value filters do not constitute
 a comprehensive confidentiality or injection defense.
 
-Shared contract approval remains pending.
+The team accepts this contract for the classroom prototype.
+Live verification and production-grade authentication
+remain outstanding.

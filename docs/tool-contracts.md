@@ -222,8 +222,8 @@ Offline tests must use simulated model responses and
 must not require an API key.
 
 The tool audit log must not contain raw questions or
-caller identities. Existing answer diagnostics may record
-the question, so demonstration inputs must be synthetic
+caller identities. Raw questions are excluded from current operational answer logs.
+Demonstration and evaluation inputs must remain synthetic
 and non-sensitive.
 
 A returned answer is not authorization to update
@@ -239,6 +239,44 @@ trusted conversation state.
 - Function-calling and MCP result parity.
 - Exactly one tool audit entry per invocation.
 - Existing product tests and HW2 goldens remain green.
+
+## request_checkpoint_commit — planner only
+
+Status: team-agreed Lab 7 integration, offline verified.
+
+| Property | Contract |
+|---|---|
+| Effect | Validate proposed decision changes |
+| Trusted-state write | None; writes=False |
+| Visibility | Dedicated planner only |
+| Identity | Application-controlled, never a tool argument |
+| Authorization | Separate application confirmation |
+| Expiry | Pending proposal expires after 300 seconds |
+
+Input: changes, using the shared DecisionMap contract.
+
+The map contains one to eight bounded decision fields.
+Unknown arguments and model-supplied authorization are rejected.
+
+The tool returns validated changes. The application may
+park a pending proposal using its own checkpoint snapshot.
+
+The model cannot select the session, supply authoritative
+previous state or commit the proposal.
+
+This capability is not exposed through the public MCP
+registry or ordinary chat tool list.
+
+The subsequent POST /plan/confirm application handler
+checks the session token and stored action ID.
+
+Dedicated offline verification:
+tests/test_planner.py, tests/test_agent.py and
+tests/test_session_app.py.
+
+The existing public tool golden suite covers the four
+ordinary tools. Planner behavior is covered separately
+by its dedicated regression suite.
 
 ## HW2 ownership
 

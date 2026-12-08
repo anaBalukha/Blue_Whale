@@ -1,7 +1,8 @@
 # Blue Whale - State Contract
 
-Status: proposed Lab 6 application integration, verified offline.
-Team approval, merge and live demonstration remain pending.
+Status: Lab 6 integration agreed by the team and verified offline.
+Final publication on main and live demonstration remain pending.
+Decision: docs/decisions/004-lab678-integration.md.
 
 | What we remember | Why | Scope | Lifetime | Written when | Deleted by | Where it lives |
 |---|---|---|---|---|---|---|
@@ -85,8 +86,8 @@ proposal. Every newly created checkpoint receives a random
 generation identifier. Recreating expired or deleted memory
 does not make proposals from the previous generation valid.
 
-Future confirmation handling must also remove outstanding
-proposals when the corresponding session is deleted.
+The integrated confirmation handler removes outstanding
+proposals when the corresponding session memory is deleted.
 
 ## Contract changes
 

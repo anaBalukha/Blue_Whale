@@ -8,6 +8,10 @@ Live measurement pending provider availability.
 Protected features:
 - Supervised tool conversation in src/act.py.
 - Public product help in src/public_help.py.
+- Dedicated checkpoint planner in src/planner.py.
+
+The recorded before/after experiment measures only
+the fixed public-help workload, not planner performance.
 
 Primary: baidu/ernie-5.5-flash-preview:free
 Fallback: nvidia/nemotron-3.5-super-vl:free

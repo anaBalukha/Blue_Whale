@@ -2,14 +2,18 @@
 
 ## 1. Protected model call
 
-Protect the non-streaming conversation model call
-currently provided by src/llm.py complete_tools().
+Protect non-streaming tool conversations, the dedicated
+checkpoint planner and fixed public-help requests.
+These features use complete() in src/router.py.
 
 Preserve existing tool validation and execution budgets.
 
-The independent evaluation judge, embeddings and
-streaming interface remain outside the initial router
-integration scope.
+The independent judge, embeddings, grounded generation,
+multimodal extraction and streaming remain outside
+the current router integration scope.
+
+Preserve model affinity after tool interaction begins.
+The agreed architecture is recorded in Decision 004.
 
 ## 2. Fallback chain
 
@@ -42,7 +46,8 @@ permission errors must not trigger fallback.
 
 ## 4. Cache policy
 
-Use a bounded in-memory cache with a 300-second TTL.
+Use a bounded in-memory cache with a 300-second TTL
+and a maximum of 128 entries.
 
 Caching is disabled by default.
 

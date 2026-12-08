@@ -1,6 +1,6 @@
 # Spec · Blue Whale
 
-*Living specification. Spec Keeper: @lexokodavs. Last updated 2026-11-24 (status, tool layer and Lab 6/7 scope added; requirements and success criteria unchanged).*
+*Living specification. Spec Keeper: @lexokodavs. Backup: @mishakakhniashvili. Updated 2026-12-09. Original product requirements and success criteria remain unchanged.*
 
 ## Problem
 
@@ -125,7 +125,7 @@ Conversation data may contain private or confidential information, so the MVP sh
 ## First slice (Lab 2)
 The core team drift-recovery function (`src/drift_core.py`) accepts `state`, `candidate`, and optional `user_changes` (all dictionaries of string -> string). 
 - **Input Contract:** `state` (established checkpoint decisions), `candidate` (AI generated candidate response/decisions), `user_changes` (explicitly authorized user overrides).
-- **Output Contract:** Returns a dictionary containing `status` (e.g. `"ok"`, `"conflict"`), `effective_state`, and `conflicts`. Invalid input structures yield a structured `INVALID_INPUT` error.
+- **Output Contract:** Returns a dictionary containing `status` (`"consistent"` or `"drift"`), `effective_state`, and `conflicts`. Invalid input structures yield a structured `INVALID_INPUT` error.
 - **Acceptance Criteria:** 
   1. Contradictions between candidate output and established state are successfully flagged.
   2. Explicit user changes override established state and candidate suggestions.
@@ -141,6 +141,7 @@ Model-callable functions go through one gate, `call_tool()` in `src/act.py`, fro
 | `search_trusted_sources` | @mishakakhniashvili | read: retrieves trusted project documents |
 | `check_decision_drift` | @anaBalukha | read: compares supplied prior and proposed decisions |
 | `preview_checkpoint_update` | @lexokodavs | read: calculates a proposed next checkpoint; never writes state |
+| `answer_from_trusted_sources` | Team | read: returns a grounded answer or safe refusal |
 
 Tool acceptance criteria (each is enforced by tests in `tests/` and `evals/tools/*.yaml`):
 
@@ -151,24 +152,155 @@ Tool acceptance criteria (each is enforced by tests in `tests/` and `evals/tools
 
 A tool result is a proposal or evidence. It never becomes a confirmed user decision by itself (authority order above).
 
-## Planned: session state and supervised autonomy (Labs 6 and 7)
+## Session state (Lab 6)
 
-**Not implemented yet, and not yet agreed by the team.** The rows below are the Spec Keeper's proposal. They become requirements only when the team agrees the state contract (Lab 6) and agent contract (Lab 7).
+The team accepts temporary, process-local session memory
+for the classroom prototype.
 
-- **Trusted checkpoint (proposed):** `version` + `decisions`, scoped to one conversation, held by the application. Only a user-confirmed commit may write it; never a tool result, model output or AI summary. Deleting the session deletes it.
-- **Never stored (proposed):** API keys, raw images, full conversation transcripts, identity supplied by the model.
-- **Action that must wait for a human yes (proposed):** committing a previewed checkpoint into trusted state. The commit must check that the stored version still equals the preview's `previous_version`, so a stale preview cannot overwrite newer decisions.
+- POST /session issues an unpredictable bearer token.
+- Session storage uses a hashed internal key.
+- Sessions expire 3600 seconds after creation.
+- At most 128 sessions are active.
+- At most two completed conversation exchanges are retained.
+- Questions are bounded to 500 characters and retained
+  answers to 2000 characters.
+- Explicitly confirmed checkpoint decisions are versioned.
+- GET /me/memory inspects memory.
+- DELETE /me/memory clears exchanges, checkpoints and
+  pending proposals without calling a model.
+- Requests without a session token remain stateless.
 
-## Status (2026-11-24)
+Session tokens provide prototype session isolation,
+not production account authentication.
+
+Sensitive-text detection is heuristic. Permanent storage
+and cross-session memory remain out of scope.
+
+Full contract: docs/state-contract.md.
+
+## Supervised autonomy (Lab 7)
+
+POST /plan accepts a bounded goal and an issued session token.
+
+The planner permits four outer model rounds and at most
+one tool request per round.
+
+The four existing read-only tools remain available.
+The planner also has a private request_checkpoint_commit
+capability that validates proposed decision changes.
+
+This capability does not commit trusted state and is not
+exposed through ordinary chat or MCP.
+
+The application obtains the current checkpoint from
+application-owned storage.
+
+A proposal includes the previous decisions, proposed
+decisions, changed fields, action ID and expiry.
+
+Only one pending proposal is allowed per session.
+Proposals expire after 300 seconds, bounded by session expiry.
+
+POST /plan/confirm accepts exactly one stored action ID.
+The application validates session ownership and checkpoint
+freshness before committing.
+
+Confirmation consumes the proposal. Repeated confirmation
+cannot produce another write. Confirmation never calls a model.
+
+The four-round budget applies to outer planner rounds,
+not all nested provider or retrieval requests.
+
+Full contract: docs/agent-contract.md.
+
+## Fallback routing and optimization (Lab 8)
+
+The router protects non-streaming tool conversations,
+the checkpoint planner and fixed public-help topics.
+
+- Two configurable free models from different families.
+- At most two provider attempts per initial router invocation.
+- Thirty-second timeout per attempt.
+- Temporary failures may trigger fallback.
+- Invalid or unauthorized requests do not trigger fallback.
+- Exhausted temporary failures produce a safe degraded reply.
+- Model affinity is preserved after tool interaction begins.
+
+Public-help responses may be cached for 300 seconds.
+The process-local cache contains at most 128 entries.
+
+Private conversations, tool requests and degraded responses
+must never be cached.
+
+Streaming, embeddings, grounded generation, multimodal
+extraction and the independent judge retain their existing
+specialized gateways.
+
+Universal routing and live provider verification remain
+outstanding. Paid fallback must not be introduced silently.
+
+See docs/fallback-plan.md and docs/measurements.md.
+
+## Evaluation and safety (Labs 9 and 10)
+
+The evaluation contains ten golden questions and an
+independent semantic judge for eligible live answers.
+
+The offline corpus contains ten documents and 40 chunks.
+
+Prompt, model and pipeline changes require a pull request
+and a passing evaluation gate.
+
+Retrieved source screening, request limiting, tool
+validation, operational log retention and session-memory
+deletion are implemented.
+
+Operational logs have a seven-day retention policy.
+They exclude raw user questions and raw tool arguments
+according to the current documented logging controls.
+
+These controls do not establish comprehensive security,
+distributed rate limiting or production authentication.
+
+See docs/audit.md and docs/privacy.md.
+
+## Current implementation status (2026-12-09)
+
+This status describes the combined implementation in
+PR #83, pending final publication on main.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Structured drift detection | implemented | `src/drift_core.py`, `tests/test_drift_core.py` |
-| Image decision extraction + confidence routing (Lab 3) | implemented | `src/multimodal.py`, `src/confidence.py`, `docs/confidence-policy.md` |
-| Grounded retrieval and answers (Lab 4) | implemented, offline-evaluated | 5/5 offline RAG goldens at k=5 (`evals/results/2026-11-08-0522-offline-k5.json`) |
-| Tool layer + MCP (Lab 5 / HW2) | implemented | three tools above, `tests/test_tool_golden.py` |
-| Session state store (Lab 6) | not implemented | proposal above |
-| Supervised loop with confirmation gate (Lab 7) | not implemented | proposal above |
-| Automatic recovery (acceptance criterion 3) | not implemented | README "Not yet complete" |
+| Structured drift comparison | Implemented and tested | src/drift_core.py |
+| Image extraction and confidence routing | Implemented; validation defects outstanding | src/multimodal.py and src/confidence.py |
+| Grounded retrieval | Offline verified on ten documents | docs/evidence/lab4-corpus/ |
+| Shared tools and MCP | Four read-only tools, offline verified | docs/tool-contracts.md |
+| Session state | Implemented and offline verified | docs/state-contract.md |
+| Supervised autonomy | Implemented and offline verified | docs/agent-contract.md |
+| Fallback routing | Implemented for selected non-streaming features | docs/fallback-plan.md |
+| Golden evaluation | 10/10 offline | docs/evidence/combined-reaudit/ |
+| Combined product regression | 399/399 passed locally and in CI | PR #83 |
+| Automatic natural-language recovery | Not complete | Original acceptance criterion 3 |
 
-**Success criteria are not yet demonstrated.** The structured drift benchmark (`python -m evals.run_drift_benchmark`, 50 synthetic structured cases, 100%) measures the deterministic comparison only. Criterion 1 asks for conversation examples, so natural-language extraction is not covered. Criteria 2 and 3 (recovery, post-recovery consistency) cannot be measured until recovery exists.
+## Success criteria verification
+
+The original product targets remain:
+
+- At least 85% drift detection accuracy.
+- At least 80% recovery success.
+- At least 90% post-recovery consistency.
+
+The structured benchmark passed 50/50 synthetic decision
+comparison cases. It does not establish end-to-end
+natural-language conversation drift accuracy.
+
+Recovery and post-recovery consistency remain unverified.
+
+Three earlier local live evaluations passed 9/10 cases.
+Successful remote live evaluation and live verification
+of the expanded corpus remain outstanding.
+
+Independent human assessment and final team security
+verification remain outstanding.
+
+No offline result is represented as real-model quality.

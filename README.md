@@ -320,5 +320,6 @@ Never commit private conversations, credentials or API keys.
 - [Combined Lab 6-8 evidence](docs/evidence/lab678/verification.md)
 
 The session and planner implementation is verified offline.
-The proposed combined integration still requires team
-approval before publication on main.
+The team has agreed to the combined integration.
+Final publication on main requires the normal PR review
+and passing CI checks.
