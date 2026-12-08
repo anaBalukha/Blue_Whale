@@ -8,7 +8,7 @@ suggestions contradict previously confirmed decisions.
 - Structured drift detection with explicit user overrides.
 - Hybrid BM25/vector retrieval from trusted project documents.
 - Grounded answers, citation validation and safe refusals.
-- Lab 3 multimodal extraction and confidence routing.
+- Lab 3 multimodal extraction and confidence routing (validation defects identified during retrospective review).
 - Strict tool contracts and shared execution gates.
 - Bounded tool-calling loop with a maximum of three model rounds.
 - Four read-only tools exposed through MCP and function calling.
@@ -64,7 +64,8 @@ See [tool contracts](docs/tool-contracts.md) and
 - Successful remote live golden evaluation.
 - Live model-driven planning, routing and streaming verification.
 - Natural-language drift, recovery and consistency evaluation.
-- Production authentication and deployment.
+- Production deployment.
+- Multimodal validation corrections and live image verification.
 
 The current structured comparison benchmark does not establish
 end-to-end natural-language drift detection or recovery accuracy.
@@ -121,6 +122,9 @@ answers are simulated, not real-model quality measurements.
 
 Live model calls require OPENROUTER_API_KEY in the shell
 environment and may incur provider charges.
+
+See [environment configuration](docs/environment.md)
+for all supported configuration variables.
 
 Evaluation runs create result files in evals/results/.
 Commit only intentionally selected evidence.
@@ -203,7 +207,7 @@ and [streaming evaluation](docs/streaming-eval.md).
 
 - Combined integration result: 10/10 golden cases passed.
 - Pass rate: 100%; configured threshold: 70%.
-- [Combined result](docs/evidence/lab678/offline-golden-results.json)
+- [Latest combined result](docs/evidence/combined-reaudit/golden-results.json)
 - Configuration: k=5, BLUE_WHALE_MIN_SCORE=0.30.
 - [Historical five-question result](evals/results/2026-11-28-0419-offline-k5.json)
 - [Earlier passing result](evals/results/2026-11-08-0522-offline-k5.json)
@@ -218,10 +222,14 @@ failures. See [Milestone 2 audit](docs/audit.md).
 
 Combined offline verification on December 8, 2026:
 
-- Full product regression: 390/390 passed.
+- Full product regression: 399/399 passed.
+- Individual HW1 regression (Misha and Ana): 11/11 passed.
+- Tool golden tests: 21/21 passed.
+- Trusted corpus: 10 documents, 40 indexed chunks.
 - Retrieval golden evaluation: 10/10 passed.
 - Dependencies: no broken requirements.
-- [Combined verification](docs/evidence/lab678/verification.md)
+- [Latest combined verification](docs/evidence/combined-reaudit/verification.md)
+- [Earlier integration evidence](docs/evidence/lab678/verification.md)
 
 Historical verification on November 28, 2026:
 

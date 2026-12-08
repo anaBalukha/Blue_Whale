@@ -1,5 +1,11 @@
 # Blue Whale - Streaming Interface
 
+> Historical streaming slice documentation.
+> The later proposed session-memory and confirmation
+> integration is described in state-contract.md and
+> agent-contract.md. This document preserves the original
+> streaming interface and its verification scope.
+
 ## Scope
 
 This slice introduces local HTTP transport and streamed model

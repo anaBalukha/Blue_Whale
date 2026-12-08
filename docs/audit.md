@@ -10,7 +10,7 @@
 
 **Live evaluation baseline:** b25b319
 
-**Final audited tag:** Pending merge and verification.
+**Lab 9 evaluation checkpoint:** [lab9-eval-gate](https://github.com/anaBalukha/Blue_Whale/tree/lab9-eval-gate), commit `4597e93`. Remote offline CI verified. Final combined integration and audit review remain pending.
 
 ## Part A - Evaluation
 
@@ -405,7 +405,7 @@ Remote offline CI verification:
 - Offline golden benchmark: 10/10 passed.
 - [Green CI run](https://github.com/anaBalukha/Blue_Whale/actions/runs/47704810219).
 
-Fix PR: [#76](https://github.com/anaBalukha/Blue_Whale/pull/76). Merge remains pending.
+Fix PR: [#76](https://github.com/anaBalukha/Blue_Whale/pull/76). Merged into main at commit `4597e93`. [Successful main CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/47944381669).
 
 The source guard is heuristic and does not establish resistance to all injection attacks.
 
@@ -780,4 +780,5 @@ claimed from these attempts.
 - Additional live-model security verification.
 - Milestone implementation merged through PR #76 at commit 4597e93.
 - Main branch CI passed: https://github.com/anaBalukha/Blue_Whale/actions/runs/47944381669
-- Final audit follow-up, tag and individual submission forms.
+- Lab 9 evaluation tag: published at `4597e93`.
+- Final audit follow-up, combined integration and individual submission forms remain outstanding.
