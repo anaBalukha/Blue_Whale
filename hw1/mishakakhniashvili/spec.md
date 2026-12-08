@@ -40,5 +40,23 @@ and failed_ids.
 The tool evaluates supplied test outcomes only. It does not
 generate AI responses or decide whether an answer is correct.
 
+## Cost and napkin math
+
+The evaluator uses deterministic Python comparisons.
+It makes zero external model requests and consumes
+zero model tokens per evaluation.
+
+For 1,000 evaluations:
+
+1,000 x $0 model API cost = $0.
+
+Verification: all HW1 tests and CLI examples must
+run successfully without API credentials.
+
+Local computing costs are excluded. No measured
+latency target is claimed.
+
+Added during the December 9 retrospective audit.
+
 ## Out of scope
 Live model calls, retrieval, citation scoring, and dashboards.
