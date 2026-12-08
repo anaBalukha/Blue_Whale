@@ -10,7 +10,7 @@
 
 **Live evaluation baseline:** b25b319
 
-**Lab 9 evaluation checkpoint:** [lab9-eval-gate](https://github.com/anaBalukha/Blue_Whale/tree/lab9-eval-gate), commit `4597e93`. Remote offline CI verified. Final combined integration and audit review remain pending.
+**Lab 9 evaluation checkpoint:** [lab9-eval-gate](https://github.com/anaBalukha/Blue_Whale/tree/lab9-eval-gate), commit `4597e93`. Remote offline CI verified. Combined integration is merged. Final audit review remains pending.
 
 ## Part A - Evaluation
 
@@ -753,9 +753,12 @@ Evidence:
 - [Combined verification](evidence/lab678/verification.md)
 - [Personal data handling](privacy.md)
 
-The combined offline product passed 390 tests.
+The earlier combined offline product passed 390 tests.
+After the corpus expansion, the final combined product
+passed 399 tests locally and on main.
 
-This follow-up describes the proposed combined integration.
+The integration was merged through PR #83 at c7989698.
+Evidence: [main CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48171369646).
 Production authentication and live-model behavior remain
 unverified.
 
@@ -781,4 +784,46 @@ claimed from these attempts.
 - Milestone implementation merged through PR #76 at commit 4597e93.
 - Main branch CI passed: https://github.com/anaBalukha/Blue_Whale/actions/runs/47944381669
 - Lab 9 evaluation tag: published at `4597e93`.
-- Final audit follow-up, combined integration and individual submission forms remain outstanding.
+- Combined integration: merged through PR #83 at c7989698.
+- Final combined main CI: 399/399 product tests and 10/10 golden cases passed.
+- Final audit review and individual submission forms remain outstanding.
+
+## December 9 combined integration checkpoint
+
+The team agreed to the shared Labs 6-8 architecture.
+Decision record: docs/decisions/004-lab678-integration.md.
+
+PR #83 received final repository approval and was
+squash-merged into main at c7989698.
+
+Verified main CI:
+
+https://github.com/anaBalukha/Blue_Whale/actions/runs/48171369646
+
+| Verification | Observed result |
+|---|---|
+| Product regression | 399/399 |
+| Offline retrieval golden cases | 10/10 |
+| Trusted corpus | 10 documents |
+| Indexed chunks | 40 |
+
+The following retrospective offline milestone tags were
+published at the verified main checkpoint:
+
+- lab6-streaming-state
+- lab7-agent-loop
+- lab8-optimization
+
+All ten milestone tags are now published.
+Earlier historical tags remain unchanged.
+
+PR #78 was closed as superseded by PR #83.
+Issue #75 remains open for outstanding live verification.
+
+The original historical evidence remains preserved.
+
+This audit remains a working draft until the remaining
+independent human assessment and team security review
+are completed.
+
+The tags do not certify successful live demonstrations.

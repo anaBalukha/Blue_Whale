@@ -1,8 +1,8 @@
 # Blue Whale - Supervised Autonomy Contract
 
-Status: implemented and verified offline on the integration
-branch. Team agreement confirmed; final publication and
-live demonstration remain pending.
+Status: implemented, team-approved and verified offline.
+Merged into main through PR #83 at commit c7989698.
+Live demonstration remains outstanding.
 Decision: docs/decisions/004-lab678-integration.md.
 
 ## Contract
