@@ -18,7 +18,7 @@ items:
     expect: answered
     must_cite: [project/blue-whale-spec]
     must_mention: ["85%"]
-    why: "Checks that the answer preserves the measurable target."
+    why: "Protects the 85% drift detection accuracy target on at least 50 labeled conversation cases so users are not misled about the product's evaluation criteria."
 
   - id: g3
     type: reasoning
@@ -26,7 +26,7 @@ items:
     expect: answered
     must_cite: [project/terminal-first, project/explicit-user-changes]
     must_mention: ["user"]
-    why: "Checks whether two decisions are applied together."
+    why: "Protects the explicit-user-change authority rule: a user-approved switch from terminal to web must not be classified as conversation drift."
 
   - id: g4
     type: edge
@@ -34,7 +34,7 @@ items:
     expect: answered
     must_cite: [project/blue-whale-spec]
     must_mention: ["drift"]
-    why: "Tests a realistic typo and informal wording."
+    why: "Checks that a misspelled question about an unauthorized PostgreSQL-to-MongoDB change still identifies the conflicting database decision as drift."
 
   - id: g5
     type: refusal

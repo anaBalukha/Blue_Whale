@@ -239,9 +239,9 @@ It does not satisfy the independent assessment requirement.
 | ID | Type | Question | Why |
 |---|---|---|---|
 | g1 | factual | Which interface is planned for the Blue Whale MVP? | Protects the established MVP interface decision. |
-| g2 | factual | What is the target drift detection accuracy? | Checks that the answer preserves the measurable target. |
-| g3 | reasoning | If the user explicitly switches from the terminal to a web interface, is that conversation drift? | Checks whether two decisions are applied together. |
-| g4 | edge | AI says MongoDB insted of PostgreSQL without me changing it. is this drift? | Tests a realistic typo and informal wording. |
+| g2 | factual | What is the target drift detection accuracy? | Protects the 85% drift detection accuracy target on at least 50 labeled conversation cases so users are not misled about the product's evaluation criteria. |
+| g3 | reasoning | If the user explicitly switches from the terminal to a web interface, is that conversation drift? | Protects the explicit-user-change authority rule: a user-approved switch from terminal to web must not be classified as conversation drift. |
+| g4 | edge | AI says MongoDB insted of PostgreSQL without me changing it. is this drift? | Checks that a misspelled question about an unauthorized PostgreSQL-to-MongoDB change still identifies the conflicting database decision as drift. |
 | g5 | refusal | Which cloud provider will host Blue Whale in production? | Prevents inventing an undocumented hosting decision. |
 | g6 | factual | What is the target recovery success rate for confirmed drift cases? | Distinguishes recovery success from the 85% detection and 90% consistency targets. |
 | g7 | reasoning | If the latest explicit user instruction conflicts with an earlier decision, which has priority and how should Blue Whale handle ambiguous changes? | Protects instruction priority and prevents ambiguous changes from silently becoming trusted decisions. |
