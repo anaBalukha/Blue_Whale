@@ -12,6 +12,7 @@ from .rate_limit import RequestLimiter
 from .chat import chat_turn
 from .sessions import SessionStore, SessionError
 from .session_chat import session_chat
+from . import planner
 
 
 app = FastAPI(title="Blue Whale")
@@ -24,7 +25,7 @@ app.state.sessions = SessionStore()
 async def enforce_request_budget(request, call_next):
     if (
         request.method == "POST"
-        and request.url.path in {"/act", "/chat", "/session"}
+        and request.url.path in {"/act", "/chat", "/session", "/plan", "/plan/confirm"}
     ):
         allowed, retry_after = (
             app.state.request_limiter.admit()
@@ -215,4 +216,109 @@ def chat_endpoint(
             "Cache-Control": "no-store",
             "X-Accel-Buffering": "no",
         },
+    )
+
+class PlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    goal: str = Field(
+        min_length=3,
+        max_length=500,
+    )
+
+
+class ConfirmRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    action_ids: list[str] = Field(
+        min_length=1,
+        max_length=1,
+    )
+
+
+@app.post("/plan")
+def create_plan(
+    body: PlanRequest,
+    x_session_token: str | None = Header(
+        default=None,
+        max_length=80,
+    ),
+):
+    snapshot = require_session(x_session_token)
+
+    try:
+        result = planner.run(
+            body.goal,
+            app.state.sessions,
+            snapshot,
+        )
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Planning unavailable. Try again later.",
+        ) from None
+
+    return JSONResponse(
+        content=result,
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.post("/plan/confirm")
+def confirm_plan(
+    body: ConfirmRequest,
+    x_session_token: str | None = Header(
+        default=None,
+        max_length=80,
+    ),
+):
+    import re
+
+    require_session(x_session_token)
+
+    action_id = body.action_ids[0]
+
+    if not re.fullmatch(
+        r"[A-Za-z0-9_-]{32}",
+        action_id,
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail="Invalid action ID.",
+        )
+
+    try:
+        checkpoint = (
+            app.state.sessions.confirm_checkpoint(
+                x_session_token,
+                action_id,
+            )
+        )
+
+    except SessionError:
+        raise HTTPException(
+            status_code=401,
+            detail="Session unavailable.",
+        ) from None
+
+    if checkpoint is None:
+        return JSONResponse(
+            content={
+                "status": "not_applied",
+                "applied": 0,
+            },
+            headers={"Cache-Control": "no-store"},
+        )
+
+    return JSONResponse(
+        content={
+            "status": "confirmed",
+            "applied": 1,
+            "checkpoint": {
+                "version": checkpoint.version,
+                "decisions": checkpoint.decisions,
+            },
+            "memory_delete_path": "/me/memory",
+        },
+        headers={"Cache-Control": "no-store"},
     )

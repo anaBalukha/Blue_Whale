@@ -10,7 +10,10 @@ from dataclasses import dataclass, field
 from threading import RLock
 
 from .memory import Checkpoint, MemoryStore
-from .agent import ConfirmationGate
+from .agent import ConfirmationGate, ProposalError
+from .contracts import DecisionMap
+from .lexo_checkpoint_tool import MAX_VERSION
+from pydantic import TypeAdapter
 
 
 SESSION_TTL_SECONDS = 3600
@@ -230,3 +233,94 @@ class SessionStore:
             result["exchanges_deleted"] = count
 
             return result
+
+    def park_checkpoint(self, snapshot, changes):
+        """Park a validated update without changing trusted memory."""
+
+        changes = TypeAdapter(DecisionMap).validate_python(
+            changes
+        )
+
+        with self._lock:
+            self._expire_locked()
+
+            session = self._sessions.get(snapshot.key)
+
+            if (
+                session is None
+                or session.revision != snapshot.revision
+            ):
+                raise SessionError(
+                    "Session changed. Create a new plan."
+                )
+
+            current = self.memory.recall(snapshot.key)
+
+            if current != snapshot.checkpoint:
+                raise SessionError(
+                    "Checkpoint changed. Create a new plan."
+                )
+
+            previous = (
+                current.decisions if current else {}
+            )
+
+            merged = {**previous, **changes}
+
+            merged = TypeAdapter(
+                DecisionMap
+            ).validate_python(merged)
+
+            if any(
+                SENSITIVE.search(name)
+                or SENSITIVE.search(value)
+                for name, value in merged.items()
+            ):
+                raise SessionError(
+                    "Sensitive decisions cannot be stored."
+                )
+
+            if merged == previous:
+                return None
+
+            if current and current.version >= MAX_VERSION:
+                raise SessionError(
+                    "Checkpoint version limit reached."
+                )
+
+            proposal = self.gate.propose(
+                snapshot.key,
+                merged,
+            )
+
+            # Invalidate older concurrent planning snapshots.
+            session.revision += 1
+
+            return proposal
+
+    def confirm_checkpoint(self, token, action_id):
+        """Confirm only an existing proposal for this session."""
+
+        key = self._key(token)
+
+        with self._lock:
+            self._expire_locked()
+
+            session = self._sessions.get(key)
+
+            if session is None:
+                raise SessionError("Session unavailable.")
+
+            try:
+                checkpoint = self.gate.confirm(
+                    key,
+                    action_id,
+                )
+            except ProposalError:
+                # Do not disclose another session's proposal.
+                return None
+
+            if checkpoint is not None:
+                session.revision += 1
+
+            return checkpoint

@@ -111,5 +111,27 @@ The current implementation uses process-local bearer
 tokens for a local classroom prototype. It does not
 provide production account authentication.
 
-Live streaming verification, terminal memory controls,
-and the human confirmation endpoint remain outstanding.
+The Lab 7 planner and confirmation endpoint have now
+been implemented and verified offline. Checkpoint writes
+require a pending proposal and a separate confirmation.
+
+Live streaming verification and terminal memory controls
+remain outstanding. HTTP memory controls are implemented.
+
+## Lab 7 integration follow-up
+
+POST /plan prepares a pending checkpoint proposal.
+
+POST /plan/confirm accepts a stored action ID and checks
+the application-issued session token.
+
+The model cannot supply the authoritative previous checkpoint,
+session identity or approval.
+
+Pending proposals expire after 300 seconds and cannot survive
+session deletion.
+
+The application revision check prevents a planning request
+started before deletion from parking an outdated proposal.
+
+See docs/agent-contract.md and tests/test_planner.py.

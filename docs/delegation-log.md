@@ -697,3 +697,53 @@ Apply source-security tests to every retrieval output
 boundary when introducing the original control.
 
 Human review: teammate PR review pending.
+
+## Labs 6 and 7 - Offline application integration
+
+Date: December 8, 2026.
+
+Delegation level: Rung 3, AI-assisted code generation
+with human execution and review.
+
+### Task
+
+Integrate the existing checkpoint store and confirmation
+gate with the local HTTP and streaming application.
+
+Preserve existing read-only tools, retrieval behavior,
+MCP contracts and Milestone 2 security controls.
+
+### AI contribution
+
+ChatGPT proposed the session architecture and supplied
+implementation scripts, HTTP endpoints, deterministic
+test models and regression tests.
+
+### Human verification
+
+Misha executed the integration commands and test suites,
+and inspected the resulting source changes.
+
+Actual results:
+
+- Memory and confirmation baseline: 35 tests passed.
+- Session component: 10 new tests passed.
+- HTTP memory integration: 12 new tests passed.
+- HTTP planner integration: 12 new tests passed.
+- Complete memory and agent suite: 69 tests passed.
+- Complete product suite: 356 tests passed.
+
+Ana's earlier streaming implementation remains the
+foundation of the conversation interface.
+
+### Decisions and limitations
+
+The proposed implementation uses temporary in-process
+sessions and separately confirmed checkpoint writes.
+
+The new endpoints and shared state contracts require
+team approval before merging.
+
+No external model requests were used in this integration.
+
+Evidence: docs/evidence/lab67/verification.md
