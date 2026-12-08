@@ -663,6 +663,19 @@ Confirmed deletion removed all four synthetic log files.
 
 These references apply to the audited implementation.
 
+## December 8 provider verification follow-up
+
+A subsequent remote live evaluation built its embedding
+index successfully but failed during answer generation.
+
+Local diagnostics returned HTTP 404 for the original
+answer model and HTTP 429 for a candidate replacement.
+
+No successful live evaluation or judge result is
+claimed from these attempts.
+
+[Diagnostic evidence](evidence/lab9/remote-ci/december-8-provider-diagnostics.md).
+
 ## Outstanding verification
 
 - Remote offline green and red CI: completed. Live CI remains interrupted by provider failures.
