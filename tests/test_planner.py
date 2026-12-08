@@ -6,6 +6,7 @@ import json
 import pytest
 
 from fastapi.testclient import TestClient
+from starlette.datastructures import State
 
 from src import planner
 from src.sessions import SessionStore, SessionError
@@ -37,17 +38,10 @@ def environment(monkeypatch, tmp_path):
         str(tmp_path / "tools.jsonl"),
     )
 
-    monkeypatch.setattr(
-        app_module.app.state,
-        "sessions",
-        store,
-    )
-
-    monkeypatch.setattr(
-        app_module.app.state,
-        "request_limiter",
-        RequestLimiter(),
-    )
+    original_state = app_module.app.state
+    isolated_state = State()
+    isolated_state.sessions = store
+    isolated_state.request_limiter = RequestLimiter()
 
     def model(messages, schemas):
         prompts.append(
@@ -72,8 +66,13 @@ def environment(monkeypatch, tmp_path):
             model(messages, schemas),
     )
 
-    with TestClient(app_module.app) as client:
-        yield client, store, prompts
+    app_module.app.state = isolated_state
+
+    try:
+        with TestClient(app_module.app) as client:
+            yield client, store, prompts
+    finally:
+        app_module.app.state = original_state
 
 
 def session(client):

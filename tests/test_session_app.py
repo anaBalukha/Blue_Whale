@@ -7,6 +7,7 @@ import secrets
 import pytest
 
 from fastapi.testclient import TestClient
+from starlette.datastructures import State
 
 from src.sessions import SessionStore
 from src.rate_limit import RequestLimiter
@@ -47,17 +48,10 @@ def environment(monkeypatch):
         )
         return FakeStream()
 
-    monkeypatch.setattr(
-        app_module.app.state,
-        "sessions",
-        store,
-    )
-
-    monkeypatch.setattr(
-        app_module.app.state,
-        "request_limiter",
-        RequestLimiter(),
-    )
+    original_state = app_module.app.state
+    isolated_state = State()
+    isolated_state.sessions = store
+    isolated_state.request_limiter = RequestLimiter()
 
     monkeypatch.setattr(
         chat_module,
@@ -65,8 +59,13 @@ def environment(monkeypatch):
         fake_model,
     )
 
-    with TestClient(app_module.app) as client:
-        yield client, store, prompts
+    app_module.app.state = isolated_state
+
+    try:
+        with TestClient(app_module.app) as client:
+            yield client, store, prompts
+    finally:
+        app_module.app.state = original_state
 
 
 def create_session(client):
@@ -354,11 +353,7 @@ def test_expired_session_cannot_access_http_memory(
         clock=lambda: now[0]
     )
 
-    monkeypatch.setattr(
-        app_module.app.state,
-        "sessions",
-        expiring_store,
-    )
+    app_module.app.state.sessions = expiring_store
 
     headers = create_session(client)
 
