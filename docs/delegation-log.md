@@ -697,3 +697,35 @@ Apply source-security tests to every retrieval output
 boundary when introducing the original control.
 
 Human review: teammate PR review pending.
+
+## Retrospective Lab 4 corpus correction
+
+Task: Audit the original Lab 4 corpus against the
+published course requirements and expand it safely.
+
+Agent: ChatGPT, used for audit, implementation
+suggestions and regression-test preparation.
+
+Autonomy: Rung 3, AI-assisted implementation with
+operator-executed verification.
+
+Finding: The original corpus contained only three
+documents instead of the required minimum of ten.
+
+Correction: Prepare seven reference documents from
+existing project documentation, with source provenance.
+
+Review findings: The first candidate excerpts retained
+an outdated fixed log count and incorrectly described
+explicit document version metadata.
+
+Verification: Corrected both statements and added
+nine permanent offline regression tests.
+
+Results: 10 documents, 40 chunks, 296 passing product
+tests and 10/10 passing original golden cases.
+
+Evidence: docs/evidence/lab4-corpus/verification.md.
+
+No external model requests were made. The original
+historical milestone tags remain unchanged.

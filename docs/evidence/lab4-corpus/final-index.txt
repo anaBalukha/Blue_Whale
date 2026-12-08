@@ -1,0 +1,1 @@
+indexed 40 chunks from data\corpus with offline/trigram-hash -> data\index
