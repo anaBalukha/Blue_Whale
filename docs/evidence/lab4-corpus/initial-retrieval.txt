@@ -1,0 +1,50 @@
+
+Question: What is the maximum image size before preprocessing?
+Expected: reference/multimodal-input
+Retrieved: ['reference/multimodal-input', 'reference/confidence-routing', 'project/blue-whale-spec', 'reference/multimodal-input', 'project/blue-whale-spec']
+Result: PASS
+
+Question: How does the confidence routing policy handle unrelated documents?
+Expected: reference/confidence-routing
+Retrieved: ['reference/confidence-routing', 'reference/confidence-routing', 'project/blue-whale-spec', 'project/blue-whale-spec', 'project/blue-whale-spec']
+Result: PASS
+
+Question: What is the document chunk target in characters?
+Expected: reference/document-chunking
+Retrieved: ['reference/document-chunking', 'reference/document-chunking', 'reference/confidence-routing', 'project/blue-whale-spec', 'project/blue-whale-spec']
+Result: PASS
+
+Question: Do shared tool schemas reject Unicode line separators?
+Expected: reference/tool-validation
+Retrieved: ['reference/tool-validation', 'reference/tool-validation', 'reference/citation-validation', 'reference/operational-retention', 'reference/citation-validation']
+Result: PASS
+
+Question: What SSE events does the streaming interface emit?
+Expected: reference/streaming-events
+Retrieved: ['reference/streaming-events', 'reference/streaming-events', 'project/blue-whale-spec', 'project/terminal-first', 'project/terminal-first']
+Result: PASS
+
+Question: What is the retention period for operational logs?
+Expected: reference/operational-retention
+Retrieved: ['reference/operational-retention', 'reference/operational-retention', 'reference/operational-retention', 'project/blue-whale-spec', 'project/blue-whale-spec']
+Result: PASS
+
+Question: Does citation validation establish semantic entailment?
+Expected: reference/citation-validation
+Retrieved: ['reference/citation-validation', 'reference/citation-validation', 'reference/citation-validation', 'reference/tool-validation', 'reference/tool-validation']
+Result: PASS
+
+New-source retrieval: 7 / 7
+
+========== SOURCE SCREENING ==========
+PASS: data\corpus\reference\citation-validation.md
+PASS: data\corpus\reference\confidence-routing.md
+PASS: data\corpus\reference\document-chunking.md
+PASS: data\corpus\reference\multimodal-input.md
+PASS: data\corpus\reference\operational-retention.md
+PASS: data\corpus\reference\streaming-events.md
+PASS: data\corpus\reference\tool-validation.md
+
+========== DOCUMENT COUNT ==========
+Documents: 10
+Chunks: 40

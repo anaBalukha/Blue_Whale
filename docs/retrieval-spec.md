@@ -5,11 +5,16 @@
 | Folder in data/corpus/ | Contents | Owner | Updates |
 |---|---|---|---|
 | project/ | Approved project specifications and decisions | Spec keeper | When decisions change |
+| reference/ | Reviewed, non-sensitive project documentation excerpts | Eval keeper | When source documentation changes |
 | checkpoints/ | Sanitized conversation-state checkpoints | Eval keeper | When a checkpoint is confirmed |
 
-Initial sources will include docs/spec.md and the two
-approved decision records. Additional non-sensitive
-checkpoint examples will be prepared for testing.
+The original corpus contains three project documents.
+The retrospective Lab 4 expansion adds seven reference
+documents with source provenance, bringing the total to ten.
+
+Historical specifications are distinguished from verified
+implementation behavior. Reference excerpts must be reviewed
+when their source documentation changes.
 
 Do not index private conversations, API keys, or
 unverified AI assumptions.
@@ -20,7 +25,8 @@ by trusted documents.
 ## 2. Chunking
 
 - Split on Markdown headings or checkpoint boundaries.
-- Include document title, source path, and version.
+- Include document title, document ID derived from the relative source path, and section heading.
+- Explicit document version metadata is not implemented.
 - Chunk target: 1200 characters (src/chunk.py; an unsplittable long paragraph may exceed this target).
 - Overlap: one paragraph when splitting long sections.
 - Preserve document IDs for citation validation.
@@ -32,7 +38,7 @@ by trusted documents.
 - Provider: OpenRouter.
 - Retriever: hybrid vector similarity and BM25. The historical offline baseline used k=3. The current verified offline evaluation uses k=5.
 - Initial experimental threshold: 0.70 (offline baseline 1/5). Runtime default: 0.25; the recorded 4/5 run used BLUE_WHALE_MIN_SCORE=0.30.
-- Offline tuning: the historical k=3 run passed 4/5. The corrected multi-document generator passed 5/5 at k=5 with BLUE_WHALE_MIN_SCORE=0.30. See Decision 003 and the committed result files. Live full-RAG evaluation remains pending.
+- Offline tuning: the historical k=3 run passed 4/5. The corrected multi-document generator passed 5/5 at k=5 with BLUE_WHALE_MIN_SCORE=0.30. See Decision 003 and the committed result files. Three subsequent local live evaluations passed 9/10 cases on the earlier corpus. Successful remote live evaluation and live verification of the expanded corpus remain pending.
 - Record the embedding model used to build each index.
 
 ## 4. Answering
@@ -69,4 +75,4 @@ Next action: Ask the user to clarify or confirm the decision.
   a pass rate of at least 0.70.
 
 Status: Retrieval, citation checking and refusals are implemented and offline-tested.
-Live end-to-end RAG evaluation is not yet completed.
+Three completed local live evaluations are preserved under docs/evidence/lab9/. The expanded corpus has not yet been evaluated with real models.
