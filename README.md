@@ -13,6 +13,12 @@ suggestions contradict previously confirmed decisions.
 - Bounded tool-calling loop with a maximum of three model rounds.
 - Four read-only tools exposed through MCP and function calling.
 - Local HTTP interface and SSE streaming.
+- Temporary session-scoped conversation memory.
+- Versioned checkpoints with human confirmation.
+- Bounded four-step checkpoint planner.
+- Non-streaming fallback routing and public-help caching.
+- Ten-question golden evaluation and semantic judge.
+- Source-injection checks and request rate limiting.
 - Usage, latency, cost and tool audit logging.
 
 ## Architecture
@@ -27,6 +33,13 @@ Blue Whale remains terminal-first.
 - `src/mcp_server.py`: MCP interface.
 - `src/llm.py` and `src/chat.py`: model access and streaming.
 - `src/app.py`: local HTTP development interface.
+- `src/sessions.py`: temporary session management.
+- `src/memory.py`: trusted checkpoint storage.
+- `src/session_chat.py`: streaming memory integration.
+- `src/agent.py`: pending proposals and confirmation.
+- `src/planner.py`: bounded supervised planning.
+- `src/router.py`: fallback routing and public caching.
+- `src/privacy.py`: operational log retention and deletion.
 
 ## Read-only tools
 
@@ -46,12 +59,10 @@ See [tool contracts](docs/tool-contracts.md) and
 
 ## Not yet complete
 
-- Persistent conversation memory, retention and deletion.
-- Automatic trusted-state recovery.
-- Consequential checkpoint commits and human confirmation.
-- The complete supervised agent workflow.
-- Live end-to-end RAG golden evaluation.
-- Live model-driven tool and streaming verification.
+- Durable conversation persistence and production authentication.
+- Verified automatic natural-language state recovery.
+- Successful remote live golden evaluation.
+- Live model-driven planning, routing and streaming verification.
 - Natural-language drift, recovery and consistency evaluation.
 - Production authentication and deployment.
 
@@ -144,9 +155,16 @@ BLUE_WHALE_OFFLINE=1 python -m uvicorn src.app:app --host 127.0.0.1 --port 8000
 | GET /health | Service health |
 | POST /act | Bounded tool conversation |
 | POST /chat | SSE-streamed tool conversation |
+| POST /session | Create a temporary session |
+| GET /me/memory | Inspect session memory |
+| DELETE /me/memory | Delete session memory and pending proposals |
+| POST /plan | Prepare a checkpoint proposal |
+| POST /plan/confirm | Confirm a stored proposal by action ID |
 
-POST requests accept a JSON object containing a question
-of 3-500 characters. Unexpected fields are rejected.
+POST /act and POST /chat accept a question of 3-500 characters.
+POST /plan accepts a goal of 3-500 characters.
+POST /plan/confirm accepts a list containing one action ID.
+Unexpected fields are rejected.
 
 Example streaming request from another terminal:
 
@@ -159,6 +177,23 @@ The SSE interface emits token, tool and done events.
 X-Caller-Id is optional local development context,
 not production authentication.
 
+POST /session creates an application-issued bearer token.
+Supply it as X-Session-Token to continue a session,
+inspect memory, prepare a plan or confirm a proposal.
+
+Session memory retains at most two completed exchanges.
+Sessions expire after 3600 seconds. Pending proposals
+expire after 300 seconds.
+
+DELETE /me/memory clears conversation history, the confirmed
+checkpoint and outstanding proposals without calling a model.
+
+Checkpoint changes require a separately confirmed action ID.
+Model-generated proposals cannot directly write trusted state.
+
+In offline mode, planning tests use injected models.
+The default offline gateway does not provide general model planning.
+
 See [streaming interface](docs/streaming-interface.md)
 and [streaming evaluation](docs/streaming-eval.md).
 
@@ -166,18 +201,29 @@ and [streaming evaluation](docs/streaming-eval.md).
 
 ### Offline RAG
 
-- Current result: 5/5 golden cases passed.
+- Combined integration result: 10/10 golden cases passed.
+- Pass rate: 100%; configured threshold: 70%.
+- [Combined result](docs/evidence/lab678/offline-golden-results.json)
 - Configuration: k=5, BLUE_WHALE_MIN_SCORE=0.30.
-- [Latest recorded result](evals/results/2026-11-28-0419-offline-k5.json)
+- [Historical five-question result](evals/results/2026-11-28-0419-offline-k5.json)
 - [Earlier passing result](evals/results/2026-11-08-0522-offline-k5.json)
 - [Earlier failing comparison](evals/results/2026-11-08-0521-offline-k3.json)
 - [Retrieval tuning decision](docs/decisions/003-offline-multidoc-g3.md)
 
-Live end-to-end RAG evaluation remains pending.
+Three earlier local live evaluations recorded 9/10 passing cases.
+Subsequent remote live verification was interrupted by provider
+failures. See [Milestone 2 audit](docs/audit.md).
 
 ### Regression and streaming evidence
 
-Recorded verification on November 28, 2026:
+Combined offline verification on December 8, 2026:
+
+- Full product regression: 390/390 passed.
+- Retrieval golden evaluation: 10/10 passed.
+- Dependencies: no broken requirements.
+- [Combined verification](docs/evidence/lab678/verification.md)
+
+Historical verification on November 28, 2026:
 
 - Shared product suite: 185/185 passed.
 - Shared Lab 5 tool regression tests: 17/17 passed.
@@ -252,3 +298,19 @@ consistency.
 - Golden cases: evals/golden.yaml
 
 Never commit private conversations, credentials or API keys.
+
+
+## Additional implementation documentation
+
+- [Session state contract](docs/state-contract.md)
+- [Supervised agent contract](docs/agent-contract.md)
+- [Fallback plan](docs/fallback-plan.md)
+- [Optimization measurements](docs/measurements.md)
+- [Personal data handling](docs/privacy.md)
+- [Milestone 2 safety and evaluation audit](docs/audit.md)
+- [Lab 6 and 7 evidence](docs/evidence/lab67/verification.md)
+- [Combined Lab 6-8 evidence](docs/evidence/lab678/verification.md)
+
+The session and planner implementation is verified offline.
+The proposed combined integration still requires team
+approval before publication on main.

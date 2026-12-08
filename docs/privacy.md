@@ -142,8 +142,8 @@ Confirmed deletion removed all four synthetic log files.
 
 ## Lab 8 public response cache
 
-The bounded in-memory cache stores approved public-help
-responses for at most 300 seconds of reuse, with a
+The bounded in-memory cache stores responses to fixed public-help
+topics for at most 300 seconds of reuse, with a
 maximum of 128 entries.
 
 Private conversations and tool-enabled requests are

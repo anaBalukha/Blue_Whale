@@ -1,6 +1,6 @@
 # Pattern Journal - Mikheili Kakhniashvili
 
-Weeks 1–4 recorded retrospectively on 2026-10-19; Weeks 5–7 added on 2026-11-08.
+Retrospective entries and implementation follow-ups recorded between October 19 and December 8, 2026.
 
 ## Week 1 - Context as Budget
 
@@ -315,3 +315,47 @@ No external model calls were made during this work.
 
 Remote verification, final team review and merge
 remain outstanding.
+
+## Labs 6 and 7 — Application Integration Follow-up
+
+**December 8, 2026**
+
+I integrated the previously developed memory store and confirmation gate with Blue Whale's local HTTP and streaming application.
+
+The main challenge was ensuring that conversation history belongs to the correct session and that unfinished requests cannot restore information after deletion.
+
+I also implemented a bounded four-step planning loop. The model can propose checkpoint changes, but trusted state remains unchanged until the user separately confirms the proposed action.
+
+The offline tests verified session isolation, expiration, deletion, confirmation ownership and replay protection.
+
+I used ChatGPT at Autonomy Ladder rung 3 to prepare the implementation and tests, then executed the verification locally.
+
+Next time, I would define the session and confirmation contracts together before implementing their individual components.
+
+## Week 8 Follow-up — Combined Integration
+
+**December 8, 2026**
+
+I connected the supervised checkpoint planner to the fallback router and verified that private planning requests are never cached.
+
+The combined implementation passed 390 automated tests and all ten retrieval golden cases.
+
+The additional tests demonstrated that the planner can continue through a fallback provider while preserving model affinity and requiring human confirmation before changing trusted state.
+
+Next time, I would consider provider compatibility and integration requirements earlier rather than developing the components independently.
+
+These results were obtained offline using synthetic model responses. Live provider reliability and planning quality remain unverified.
+
+## Weeks 9 and 10 — Final Verification Follow-up
+
+**December 8, 2026**
+
+The evaluation and safety implementation was reviewed by Ana and merged through PR #76.
+
+The remote offline golden evaluation passed 10/10 cases. A deliberate prompt regression reduced the result to 6/10, causing the required CI check to fail. The experimental PR #77 was closed without merging.
+
+Additional live verification attempts encountered HTTP 404 and HTTP 429 errors. I decided to stop consuming model-provider requests and concentrate on completing the remaining offline requirements.
+
+This experience reinforced the importance of reproducible offline tests, honest reporting of limitations and separating application correctness from model quality.
+
+Independent human assessment, the complete team red-team exercise and final shared integration approval remain outstanding.
