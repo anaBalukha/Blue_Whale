@@ -908,3 +908,39 @@ and verification commands.
 No additional external model requests were made.
 
 Historical delegation entries remain unchanged.
+
+## December 9 retrospective review verification
+
+Historical entries above preserve the status observed
+when each entry was originally written.
+
+A subsequent GitHub audit verified the following
+reviewed and merged pull requests.
+
+| Task | PR | Reviewer | Merge commit | Successful CI |
+|---|---|---|---|---|
+| Structured drift benchmark | #32 | anaBalukha | 8eed816 | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/45418677260) |
+| Streaming application | #41 | mishakakhniashvili | 55969fc | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/45462895754) |
+| Streaming evaluation | #43 | anaBalukha | afe1787 | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/45465939184) |
+| Citation validation | #47 | anaBalukha | 698542b | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/46085941040) |
+| MCP validation boundary | #49 | anaBalukha | 7f2c96f | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/46087700291) |
+| README reproducibility | #55 | mishakakhniashvili | 0482d71 | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/46089748417) |
+| Shared Lab 5 tool | #58 | mishakakhniashvili | 2d65c7d | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/46091549438) |
+| HW2 schema hardening | #62 | anaBalukha | 7653ffe | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/46095960368) |
+| Milestone 2 evaluation and safety | #76 | anaBalukha | 4597e93 | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/47944381669) |
+| Combined Labs 6-8 | #83 | anaBalukha | c798969 | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48171369646) |
+| Lab 4 corpus expansion | #85 | anaBalukha | 3b6e9b2 | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48166958679) |
+
+All listed approvals and merge commits were checked
+against GitHub.
+
+This follow-up confirms repository review outcomes.
+It does not retrospectively certify that every
+original plan-review gate was completed.
+
+Independent human assessment, live-model verification
+and the remaining team security review are separate
+outstanding requirements.
+
+No historical entries, test expectations or milestone
+tags were modified.

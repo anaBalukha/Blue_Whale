@@ -36,3 +36,25 @@ on 20 October 2026.
 Each member should independently confirm their agreement through
 their GitHub account in the associated pull request.
 
+
+## Historical confirmation evidence
+
+Verified retrospectively on December 9, 2026.
+
+Original contract PR:
+
+https://github.com/anaBalukha/Blue_Whale/pull/19
+
+The contract was submitted by Ana and merged on
+October 20, 2026, at commit b8931a1.
+
+Misha's explicit confirmation:
+
+https://github.com/anaBalukha/Blue_Whale/pull/19#pullrequestreview-5590803084
+
+Leqso's explicit confirmation:
+
+https://github.com/anaBalukha/Blue_Whale/pull/19#issuecomment-6300165543
+
+These references preserve the original confirmation
+evidence without recreating historical approvals.
