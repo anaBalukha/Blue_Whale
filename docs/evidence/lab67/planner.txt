@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\misha\Blue_Whale\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\misha\Blue_Whale_Lab67_Integration
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 12 items
+
+tests/test_planner.py::test_no_change_before_confirmation_and_no_replay PASSED [  8%]
+tests/test_planner.py::test_other_session_cannot_confirm PASSED          [ 16%]
+tests/test_planner.py::test_delete_invalidates_pending_proposal PASSED   [ 25%]
+tests/test_planner.py::test_confirmation_rejects_new_arguments PASSED    [ 33%]
+tests/test_planner.py::test_planner_never_exposes_identity PASSED        [ 41%]
+tests/test_planner.py::test_never_finishing_model_stops_after_four_steps PASSED [ 50%]
+tests/test_planner.py::test_model_cannot_authorize_own_proposal PASSED   [ 58%]
+tests/test_planner.py::test_old_snapshot_cannot_park_after_deletion PASSED [ 66%]
+tests/test_planner.py::test_update_preserves_existing_confirmed_decisions PASSED [ 75%]
+tests/test_planner.py::test_same_decision_requires_no_new_proposal PASSED [ 83%]
+tests/test_planner.py::test_expired_proposal_cannot_be_confirmed PASSED  [ 91%]
+tests/test_planner.py::test_sensitive_checkpoint_is_rejected PASSED      [100%]
+
+============================= 12 passed in 0.64s ==============================

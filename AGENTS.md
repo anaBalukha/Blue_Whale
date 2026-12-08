@@ -8,11 +8,13 @@ Product specification: docs/spec.md
 - Test (CI runs this): BLUE_WHALE_OFFLINE=1 BLUE_WHALE_MIN_SCORE=0.30 python -m pytest -q tests
 - HW1 folders are not in CI; run them explicitly: python -m pytest -q hw1/<username>
 - Drift CLI: python -m src.drift_core '{"state":{"database":"PostgreSQL"},"candidate":{"database":"MongoDB"}}'
-- MCP server (stdio): python -m src.mcp_server
+- MCP server (stdio): BLUE_WHALE_OFFLINE=1 python -m src.mcp_server
 - Offline RAG goldens: BLUE_WHALE_OFFLINE=1 python -m src.index && BLUE_WHALE_OFFLINE=1 BLUE_WHALE_MIN_SCORE=0.30 python -m evals.run_golden --k 5
 - Drift benchmark: python -m evals.run_drift_benchmark
-- There is no end-user app entry point yet; the MVP interface is terminal-first (docs/decisions/001-terminal-first.md).
-- Running the evals rewrites files in evals/results/; commit a result only when it is intended evidence.
+- Local HTTP app: BLUE_WHALE_OFFLINE=1 python -m uvicorn src.app:app --host 127.0.0.1 --port 8000
+- The MVP remains terminal-first, with local HTTP and SSE development interfaces.
+- Evaluation runs generate result files in evals/results/; commit only intentionally selected evidence.
+- Configuration reference: docs/environment.md.
 
 ## Stack and conventions
 - Python 3.11+ and pytest.
@@ -35,7 +37,37 @@ Product specification: docs/spec.md
 - Every tool has golden cases in evals/tools/<github-username>.yaml (>=3 normal, 1 bad-input, 1 adversarial, each with a `why`).
 - Contracts and ownership are recorded in docs/tool-contracts.md; keep it in sync with the code.
 - Tool results are proposals or evidence, never user approval. Never accept a model-supplied flag (authorized, user_approved, commit) or identity as proof of anything.
-- A tool that changes trusted state must be writes=True and run only after a human confirmation recorded by the application. No such tool exists yet.
+- A model-callable tool that changes trusted state must be writes=True and require application-recorded human confirmation.
+- The planner-only request_checkpoint_commit capability has writes=False: it validates a proposal, never commits it.
+- Trusted checkpoint writes occur only through the separate application confirmation handler.
+
+## Session memory and supervised autonomy
+
+- Never trust a model-supplied session identity or approval.
+- Scope memory to the application-issued session token.
+- Retain at most two completed exchanges for at most one hour.
+- Never intentionally store credentials or full transcripts.
+- Memory deletion must also invalidate pending proposals.
+- Checkpoint writes require separate human confirmation.
+- Confirmation never calls a model.
+- Reject expired, replayed and stale proposals.
+- The planner has four outer rounds and at most one tool per round.
+- Preserve ordinary chat's existing three-round budget.
+
+## Fallback and optimization
+
+- Always route supported non-streaming conversation calls
+  through complete() in src/router.py.
+- Target architecture: every model call goes through the router;
+  never introduce new direct provider calls.
+- Existing streaming, embedding, grounded generation,
+  multimodal and judge gateways remain documented exceptions.
+  Universal routing is outstanding, not claimed complete.
+- Never cache private conversations or tool requests.
+- Only fixed public-help requests may enable public caching.
+- Never silently switch to paid models.
+- Preserve model affinity after tool interaction begins.
+- Do not represent simulated measurements as live performance.
 
 ## Always
 - A change to a prompt, a model name or the pipeline goes through a pull request, and the golden set gate must be green.

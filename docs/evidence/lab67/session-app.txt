@@ -1,0 +1,22 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\misha\Blue_Whale\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\misha\Blue_Whale_Lab67_Integration
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 12 items
+
+tests/test_session_app.py::test_next_turn_receives_previous_exchange PASSED [  8%]
+tests/test_session_app.py::test_other_session_history_never_enters_prompt PASSED [ 16%]
+tests/test_session_app.py::test_confirmed_checkpoint_enters_only_own_prompt PASSED [ 25%]
+tests/test_session_app.py::test_delete_memory_removes_history_from_next_prompt PASSED [ 33%]
+tests/test_session_app.py::test_unknown_session_is_rejected[GET-/me/memory] PASSED [ 41%]
+tests/test_session_app.py::test_unknown_session_is_rejected[DELETE-/me/memory] PASSED [ 50%]
+tests/test_session_app.py::test_unknown_session_is_rejected[POST-/chat] PASSED [ 58%]
+tests/test_session_app.py::test_missing_token_cannot_read_or_delete_memory PASSED [ 66%]
+tests/test_session_app.py::test_stateless_chat_remains_available PASSED  [ 75%]
+tests/test_session_app.py::test_sensitive_exchange_is_not_saved PASSED   [ 83%]
+tests/test_session_app.py::test_failed_stream_is_not_saved PASSED        [ 91%]
+tests/test_session_app.py::test_expired_session_cannot_access_http_memory PASSED [100%]
+
+============================= 12 passed in 0.67s ==============================

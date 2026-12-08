@@ -522,7 +522,9 @@ Teammate review and merge remain outstanding.
 #### Scope
 
 Blue Whale is currently a local development prototype.
-It does not provide authenticated multi-user session storage.
+It provides temporary isolation through application-issued
+bearer session tokens. Production account authentication
+is not implemented.
 
 #### Stored data
 
@@ -532,13 +534,14 @@ It does not provide authenticated multi-user session storage.
 | logs/usage.jsonl | Model names, token usage, cost information and latency |
 | logs/tools.jsonl | Tool name, execution status, error information, caller category and latency |
 | logs/drift.jsonl | Drift status and conflict count |
+| logs/router.jsonl | Router outcomes, model names, attempt position, latency and cost metadata |
 | data/corpus/ | Trusted project documents |
 | data/index/ | Retrieved document chunks and embeddings |
 | evals/results/ | Evaluation questions, answers, sources and scores |
 
-Conversation messages are held temporarily in memory during a
-model or tool conversation. Persistent user sessions are not
-implemented.
+Opted-in sessions retain bounded conversation history,
+confirmed checkpoints and pending proposals in process memory.
+Stateless requests do not retain conversation history.
 
 #### Data minimization
 
@@ -560,7 +563,7 @@ Before appending a new record, append_log calls prune_log.
 Expired records and records with invalid or missing timestamps
 are removed.
 
-This applies to answer, usage, tool and drift logs.
+This applies to answer, usage, tool, drift and router logs.
 
 Retention is enforced when the corresponding log is written or
 when the operator manually runs the pruning command.
@@ -589,7 +592,7 @@ Verify deletion:
 
     python -m src.privacy status
 
-All four logs should report "absent".
+All five configured logs should report "absent".
 
 Deletion without --confirm is rejected.
 
@@ -599,6 +602,7 @@ The default log locations can be overridden through:
 - BLUE_WHALE_ANSWER_LOG
 - BLUE_WHALE_TOOL_LOG
 - BLUE_WHALE_DRIFT_LOG
+- BLUE_WHALE_ROUTER_LOG
 
 The operator must verify that these variables point to the intended
 operational files before running deletion.
@@ -621,13 +625,15 @@ Local deletion does not delete externally processed data,
 Git history, backups, trusted documents, indexes or separate
 evaluation reports.
 
-Deletion is operator-level, not authenticated per-user deletion.
+Operational log deletion is operator-level.
+Session-memory deletion is available through DELETE /me/memory
+to holders of the corresponding application-issued token.
 
 The retention utility provides thread-level synchronization
 within one process. Cross-process synchronization is not implemented.
 
-Secure multi-user isolation and persistent session management
-remain future work.
+Production authentication, durable persistence and distributed
+session management remain future work.
 
 #### Verification
 
@@ -661,7 +667,97 @@ Confirmed deletion removed all four synthetic log files.
 - src/privacy.py:119 defines the confirmation argument.
 - src/privacy.py:127 rejects unconfirmed deletion.
 
-These references apply to the audited implementation.
+These historical references apply to the original Milestone 2 implementation at 4597e93.
+
+
+#### Lab 8 privacy follow-up
+
+The router introduces a fifth operational log:
+logs/router.jsonl.
+
+Router telemetry excludes raw questions, answers,
+credentials and private conversation state.
+
+Router logs follow the same seven-day retention
+and confirmed operator deletion policy.
+
+Two additional regression tests verify:
+
+- Expired router records are removed before new writes.
+- Unconfirmed deletion is rejected and confirmed deletion
+  removes the synthetic router log.
+
+Both tests passed. The complete privacy regression
+passed 20 tests, and the integrated product regression
+passed 319 tests.
+
+Evidence:
+[evidence/lab8/main-integration/router-privacy.txt](evidence/lab8/main-integration/router-privacy.txt).
+
+The original four-log demonstration remains historical
+evidence and has not been rewritten as a five-log test.
+
+The router also maintains a process-local cache containing
+only responses to fixed public-help topics.
+
+Cache capacity: 128 entries.
+Cache reuse lifetime: 300 seconds.
+
+Private conversations, tool-enabled requests and provider
+reasoning metadata are excluded.
+
+Expired entries are removed during subsequent eligible
+cache lookups. Stopping the process clears the cache.
+
+This is not persistent user memory.
+
+#### Lab 6 and 7 session-memory follow-up
+
+| Storage | Data | Lifetime |
+|---|---|---|
+| src/sessions.py | Hashed session key and recent exchanges | 3600 seconds from session creation |
+| src/memory.py | Confirmed decisions, version and generation | 3600 seconds after write, bounded by session expiry |
+| src/agent.py | Pending checkpoint proposal | 300 seconds, bounded by session expiry |
+
+Lifetime constants:
+
+- src/sessions.py: SESSION_TTL_SECONDS.
+- src/memory.py: SESSION_TTL_SECONDS.
+- src/agent.py: PROPOSAL_TTL_SECONDS.
+
+Expired data is removed during subsequent store operations.
+No background expiry scheduler is implemented.
+
+User deletion procedure:
+
+1. Supply the issued session token in X-Session-Token.
+2. Inspect the session using GET /me/memory.
+3. Send DELETE /me/memory.
+4. Verify deletion counts in the response.
+5. Repeat GET /me/memory and verify empty history
+   and no confirmed checkpoint.
+
+Deletion also invalidates pending proposals and outdated
+session snapshots.
+
+This operation does not call a model.
+
+Operational logs remain subject to the separate seven-day
+retention and confirmed operator deletion procedure above.
+
+Verified using synthetic session data and injected models.
+
+Evidence:
+
+- [Lab 6 and 7 verification](evidence/lab67/verification.md)
+- [Combined verification](evidence/lab678/verification.md)
+- [Personal data handling](privacy.md)
+
+The combined offline product passed 390 tests.
+
+This follow-up describes the proposed combined integration.
+Production authentication and live-model behavior remain
+unverified.
 
 ## December 8 provider verification follow-up
 

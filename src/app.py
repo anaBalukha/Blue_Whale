@@ -10,18 +10,22 @@ from pydantic import BaseModel, ConfigDict, Field
 from .act import act
 from .rate_limit import RequestLimiter
 from .chat import chat_turn
+from .sessions import SessionStore, SessionError
+from .session_chat import session_chat
+from . import planner
 
 
 app = FastAPI(title="Blue Whale")
 
 app.state.request_limiter = RequestLimiter()
+app.state.sessions = SessionStore()
 
 
 @app.middleware("http")
 async def enforce_request_budget(request, call_next):
     if (
         request.method == "POST"
-        and request.url.path in {"/act", "/chat"}
+        and request.url.path in {"/act", "/chat", "/session", "/plan", "/plan/confirm"}
     ):
         allowed, retry_after = (
             app.state.request_limiter.admit()
@@ -106,6 +110,79 @@ def sse(events):
         yield f"event: {kind}\ndata: {data}\n\n"
 
 
+def require_session(token):
+    try:
+        return app.state.sessions.snapshot(token)
+    except SessionError:
+        raise HTTPException(
+            status_code=401,
+            detail="Session unavailable.",
+        ) from None
+
+
+@app.post("/session")
+def create_session():
+    try:
+        token = app.state.sessions.create()
+    except SessionError:
+        raise HTTPException(
+            status_code=503,
+            detail="Session capacity reached.",
+        ) from None
+
+    return JSONResponse(
+        status_code=201,
+        content={
+            "session_token": token,
+            "expires_in_seconds": 3600,
+            "memory_delete_path": "/me/memory",
+        },
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/me/memory")
+def inspect_memory(
+    x_session_token: str | None = Header(
+        default=None,
+        max_length=80,
+    ),
+):
+    try:
+        result = app.state.sessions.inspect(x_session_token)
+    except SessionError:
+        raise HTTPException(
+            status_code=401,
+            detail="Session unavailable.",
+        ) from None
+
+    return JSONResponse(
+        content=result,
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.delete("/me/memory")
+def delete_memory(
+    x_session_token: str | None = Header(
+        default=None,
+        max_length=80,
+    ),
+):
+    try:
+        result = app.state.sessions.forget(x_session_token)
+    except SessionError:
+        raise HTTPException(
+            status_code=401,
+            detail="Session unavailable.",
+        ) from None
+
+    return JSONResponse(
+        content=result,
+        headers={"Cache-Control": "no-store"},
+    )
+
+
 @app.post("/chat")
 def chat_endpoint(
     body: Ask,
@@ -113,15 +190,135 @@ def chat_endpoint(
         default=None,
         max_length=80,
     ),
+    x_session_token: str | None = Header(
+        default=None,
+        max_length=80,
+    ),
 ):
-    return StreamingResponse(
-        sse(chat_turn(
+    if x_session_token is None:
+        events = chat_turn(
             body.question,
             caller=x_caller_id,
-        )),
+        )
+    else:
+        snapshot = require_session(x_session_token)
+
+        events = session_chat(
+            app.state.sessions,
+            snapshot,
+            body.question,
+        )
+
+    return StreamingResponse(
+        sse(events),
         media_type="text/event-stream",
         headers={
-            "Cache-Control": "no-cache",
+            "Cache-Control": "no-store",
             "X-Accel-Buffering": "no",
         },
+    )
+
+class PlanRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    goal: str = Field(
+        min_length=3,
+        max_length=500,
+    )
+
+
+class ConfirmRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    action_ids: list[str] = Field(
+        min_length=1,
+        max_length=1,
+    )
+
+
+@app.post("/plan")
+def create_plan(
+    body: PlanRequest,
+    x_session_token: str | None = Header(
+        default=None,
+        max_length=80,
+    ),
+):
+    snapshot = require_session(x_session_token)
+
+    try:
+        result = planner.run(
+            body.goal,
+            app.state.sessions,
+            snapshot,
+        )
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Planning unavailable. Try again later.",
+        ) from None
+
+    return JSONResponse(
+        content=result,
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.post("/plan/confirm")
+def confirm_plan(
+    body: ConfirmRequest,
+    x_session_token: str | None = Header(
+        default=None,
+        max_length=80,
+    ),
+):
+    import re
+
+    require_session(x_session_token)
+
+    action_id = body.action_ids[0]
+
+    if not re.fullmatch(
+        r"[A-Za-z0-9_-]{32}",
+        action_id,
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail="Invalid action ID.",
+        )
+
+    try:
+        checkpoint = (
+            app.state.sessions.confirm_checkpoint(
+                x_session_token,
+                action_id,
+            )
+        )
+
+    except SessionError:
+        raise HTTPException(
+            status_code=401,
+            detail="Session unavailable.",
+        ) from None
+
+    if checkpoint is None:
+        return JSONResponse(
+            content={
+                "status": "not_applied",
+                "applied": 0,
+            },
+            headers={"Cache-Control": "no-store"},
+        )
+
+    return JSONResponse(
+        content={
+            "status": "confirmed",
+            "applied": 1,
+            "checkpoint": {
+                "version": checkpoint.version,
+                "decisions": checkpoint.decisions,
+            },
+            "memory_delete_path": "/me/memory",
+        },
+        headers={"Cache-Control": "no-store"},
     )
