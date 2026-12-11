@@ -332,3 +332,27 @@ fallback tool compatibility are not established.
 Evidence: docs/evidence/live-features-2026-12-11/README.md and
 docs/recovery.md. The original acceptance criteria remain unchanged;
 full automatic state tracking and ordinary-chat recovery remain incomplete.
+
+## December 12 implementation update
+
+The earlier implementation tables are historical checkpoints.
+
+PR #106 corrected the identified offline multimodal validation,
+confidence-routing, preprocessing and offline-extraction defects.
+Real clean and degraded image demonstrations remain outstanding.
+
+PR #107 introduced the Lab 10 guard, startup secret validation
+and external-text fencing at the documented model boundaries.
+
+| Verification | Result |
+|---|---|
+| Full offline product regression | 502/502 |
+| Offline golden evaluation | 10/10 |
+| Post-guard live golden evaluation | 7/10 |
+
+[Offline CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48897177554).
+[Live CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48898875202).
+
+The original product acceptance criteria remain unchanged.
+Fencing is not a guarantee of model obedience.
+General automatic conversation recovery remains incomplete.

@@ -48,3 +48,13 @@ Local verification:
 
 Live-model behavior after guard prompt changes is not
 established by these offline checks.
+
+## Subsequent live evaluation
+
+The post-guard remote live evaluation passed 7/10 at
+the unchanged 0.70 threshold.
+
+[Run](https://github.com/anaBalukha/Blue_Whale/actions/runs/48898875202).
+
+This is ordinary evaluation evidence, not a new security
+assessment or a comprehensive live security result.

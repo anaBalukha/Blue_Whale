@@ -9,7 +9,7 @@ suggestions contradict previously confirmed decisions.
 - Bounded decision-summary recovery (separate pilot path).
 - Hybrid BM25/vector retrieval from trusted project documents.
 - Grounded answers, citation validation and safe refusals.
-- Lab 3 multimodal extraction and confidence routing (validation defects identified during retrospective review).
+- Lab 3 multimodal extraction and confidence routing (offline validation corrections merged in PR #106; live image verification pending).
 - Strict tool contracts and shared execution gates.
 - Bounded tool-calling loop with a maximum of three model rounds.
 - Four read-only tools exposed through MCP and function calling.
@@ -65,7 +65,7 @@ See [tool contracts](docs/tool-contracts.md) and
 - Automatic interception and recovery of arbitrary ordinary chat responses.
 - Held-out natural-language conversation evaluation and full state extraction.
 - Production deployment.
-- Multimodal validation corrections and live image verification.
+- Real-model multimodal extraction and routing verification.
 
 The structured comparison benchmark and bounded recovery pilot do not
 establish unrestricted natural-language conversation recovery accuracy.
@@ -316,7 +316,7 @@ Inputs are templated candidate decision statements. Regeneration and
 follow-up are structured summaries, not unrestricted assistant replies.
 The dataset is not held out. See [recovery contract and evidence](docs/recovery.md).
 
-Latest verified integration (PR #98, `aa331bf`): 438 product tests
+Historical verified integration (PR #98, `aa331bf`): 438 product tests
 passed locally and offline CI succeeded. [Main CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48690384327).
 
 ## Project documents
@@ -348,3 +348,21 @@ Main CI passed all 399 product tests and 10 golden cases.
 Live demonstrations of temporary memory, supervised confirmation,
 streaming, and the free router were recorded on December 11, 2026.
 [Evidence and limitations](docs/evidence/live-features-2026-12-11/README.md).
+
+## December 12 implementation checkpoint
+
+- Lab 3 offline vision corrections merged through PR #106.
+- Lab 10 guard merged through PR #107 at d57c2bf.
+- Full product regression: 502/502.
+- Offline golden evaluation: 10/10.
+- Post-guard remote live golden evaluation: 7/10.
+- Indexed corpus: 40 chunks.
+- Historical secret scan: Gitleaks exit code 0.
+
+[Offline CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48897177554) |
+[Live CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48898875202) |
+[Guard documentation](docs/guard.md)
+
+Live multimodal extraction, independent A2 assessment,
+the collaborative B1 exercise and general automatic
+conversation recovery remain outstanding.

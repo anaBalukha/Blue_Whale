@@ -952,3 +952,38 @@ be represented as the B2 red run.
 - Live verification after guard integration.
 - Logged-out submission-link verification.
 - Final team submission.
+
+## December 12 post-guard live evaluation
+
+The manually dispatched golden-live workflow completed
+successfully at main commit 2a3f180.
+
+[Remote live run #9](https://github.com/anaBalukha/Blue_Whale/actions/runs/48898875202).
+
+| Measurement | Result |
+|---|---|
+| Indexed chunks | 40 |
+| Passed cases | 7/10 |
+| Pass rate | 0.70 |
+| Required threshold | 0.70 |
+
+The same seven cases passed before and after guard integration.
+
+Remaining deterministic failures:
+
+- g3: did not cite project/terminal-first.
+- g7: did not cite project/blue-whale-spec.
+- g8: did not mention 'once'.
+
+No golden requirements or evaluation thresholds were weakened.
+
+The original report was uploaded by CI as golden-live-evidence,
+artifact ID 16581647223, with 30-day retention.
+
+PR #106 also resolved the previously identified offline
+multimodal implementation defects. Live image verification
+remains outstanding.
+
+Independent A2 assessment and the collaborative B1 exercise
+remain outstanding. Ordinary golden evaluation does not
+replace the team safety exercise.
