@@ -220,3 +220,34 @@ Next time, I would identify the application's trust boundaries before implementi
 The verification used synthetic inputs. Live-model security verification and the full three-person red-team exercise remain outstanding.
 
 Evidence: ../evidence/ana-defender-review.txt
+
+## Week 10 Follow-up - Guard and Repository Review
+
+**December 12, 2026**
+
+I reviewed and approved the Lab 10 guard implementation
+and subsequent repository security documentation.
+
+PR #107 introduced the required guard while retaining
+the existing request budget and separate confirmation gate.
+
+The final offline verification passed 502 product tests
+and all ten golden cases. The subsequent live evaluation
+passed seven of ten cases at the unchanged threshold.
+
+The repository verification also recorded a successful
+historical secret scan.
+
+These results illustrate the difference between passing
+application regression tests and establishing real-model
+security effectiveness.
+
+Next time, I would make external-data boundaries and
+authorization checks explicit earlier in the review process.
+
+Evidence:
+- https://github.com/anaBalukha/Blue_Whale/pull/107
+- https://github.com/anaBalukha/Blue_Whale/pull/108
+- https://github.com/anaBalukha/Blue_Whale/pull/109
+
+The full collaborative safety exercise remains outstanding.
