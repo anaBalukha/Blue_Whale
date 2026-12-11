@@ -1058,3 +1058,22 @@ not meet their thresholds. Subsequent results and limitations are preserved
 in the audit, recovery documentation and live feature evidence. These
 reviews do not establish independent judge assessment or a completed
 three-person safety exercise.
+
+## December 11 · Lab 3 vision correction (issue #105, Leqso)
+
+- **Task:** fix the Lab 3 validation, routing, offline and preprocessing defects found by the audits (AUD-005/006).
+- **Agent / model:** Claude Code (Claude Opus 5.5). **Rung:** 3.
+- **Context given:** root `AGENTS.md`, the team `docs/multimodal-spec.md` and `docs/confidence-policy.md`, the course Lab 3 templates, and the audit defect list.
+- **Plan:** three ACs, proposed before any code; Leqso approved them (Gate 1) on 2026-12-11. They are recorded in issue #105.
+- **Red first:** `tests/test_lab3_vision.py` was written before the fix. On `81f0b77` it gave **41 failed, 6 passed**. The 6 passes are positive controls: the 0.6 boundary, case-insensitive match, unrelated → rejected, confidence 0 and 1 allowed, fixtures unchanged.
+- **What the tests caught:**
+  - a high-confidence `null` value was accepted
+  - a `MongoDB` value with `PostgreSQL` evidence was accepted
+  - confidence NaN, -0.1 and 1.5 were accepted
+  - offline mode invented the same clean result for the grocery-list fixture
+  - a `_processed` file was written beside the input, and dotted directory names broke the path
+  - PNG bytes could be sent as `image/jpeg`
+- **Caught in the agent's own first fix:** validating the schema first sent an `unrelated` document with missing fields to `review`. The existing `test_decide_rejected` caught it. The code was changed so that not-applicable is checked first; the test was kept as it was.
+- **Tests changed, with reasons:** `tests/test_multimodal.py` asserted two of the defects (a derivative file on disk, and the invented offline result). It now asserts the specified behaviour instead. The tracked derivative `tests/images/clean_processed.jpg` was removed; the four original fixtures are unchanged.
+- **After:** targeted 55 passed; full offline suite 487 passed with the network disabled and no key.
+- **Limits:** no real image was sent to a model. Lab 3 Checkpoints 1–2 (a real clean/degraded extraction with a usage line) are still deferred.
