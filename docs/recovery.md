@@ -17,8 +17,8 @@ summary from that rendered response and compares it with the expected map.
 The model gateway is the existing specialized `complete_tools` structured-output
 path with explicit model configuration, timeout 45 seconds and max_tokens 512.
 It does not alter the free-only router or add a router-wide exception silently.
-The path is a separate prototype pending team review; streaming and ordinary
-chat are not automatically checked by it. Extraction can miss a contradiction,
+The path is a separate prototype reviewed and merged in PR #98; streaming
+and ordinary chat are not automatically checked by it. Extraction can miss a contradiction,
 and structured summaries cannot assess arbitrary advice, omitted goals or facts.
 The caller must authorize changes and must not send confidential input.
 
@@ -54,7 +54,7 @@ separate copy of expected values. Empty trusted state cannot contradict a
 tracked decision. Validation still requires exact corrected-state equality,
 rejects malformed replies, and permits only one regeneration. Fixed diagnostic
 codes distinguish schema failures without recording provider exception text.
-These changes are hypotheses to be checked on the unchanged pilot dataset.
+These changes were evaluated on the unchanged pilot dataset below.
 The pilot remains narrow; field extraction may still be incorrect.
 
 ## Measured pilot results - December 11, 2026

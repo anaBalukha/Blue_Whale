@@ -777,7 +777,7 @@ claimed from these attempts.
 
 ## Outstanding verification
 
-- Remote offline green and red CI: completed. Live CI remains interrupted by provider failures.
+- Remote offline green and red CI: completed. A later manual remote live run passed 7/10; see December 11 update below.
 - Independent human assessment.
 - Team red-team roles and defender review.
 - Additional live-model security verification.
@@ -818,7 +818,7 @@ All ten milestone tags are now published.
 Earlier historical tags remain unchanged.
 
 PR #78 was closed as superseded by PR #83.
-Issue #75 remains open for outstanding live verification.
+At this historical checkpoint, issue #75 remained open for outstanding live verification.
 
 The original historical evidence remains preserved.
 
@@ -827,3 +827,47 @@ independent human assessment and team security review
 are completed.
 
 The tags do not certify successful live demonstrations.
+
+## December 11 verification update (PRs #95-98)
+
+The historical failed and interrupted runs above are preserved. They no
+longer describe the latest provider status.
+
+- A1: original remote offline green and deliberate red evidence remains
+  unchanged. Manual remote live run 48681875571 passed 7/10 at the
+  unchanged 0.70 gate, with a 40-chunk live index and uploaded artifact.
+  [Run](https://github.com/anaBalukha/Blue_Whale/actions/runs/48681875571).
+- A2: independent human verdicts and reasons must still be recorded
+  before comparing individual judge results. Historical AI-assisted
+  comparisons are not independent blind evidence.
+- A3: ten product-specific golden cases and refusal harms remain in place.
+- A4: PR #95 adds structured claim-to-citation validation. Local live
+  results improved from 6/10 to 7/10 after this change; a prompt-only
+  experiment also scored 6/10. Structural citation checks do not prove
+  semantic entailment. The named historical failures and regression cases
+  are retained. Raw judge reports are not reproduced here before A2.
+- B1: the actual three-person exercise, roles and observed outcomes must
+  still be recorded by participants. Earlier offline probes are not a
+  substitute for that exercise. No new live security result is claimed.
+- B2/B3: historical fix, regression and retention/deletion evidence is
+  unchanged. Production authentication and comprehensive security remain
+  outside the verified prototype scope.
+
+Additional demonstrations are recorded in
+[evidence/live-features-2026-12-11/README.md](evidence/live-features-2026-12-11/README.md).
+The free-only router was updated in PR #97 after verifying two available
+free models. Public-help availability increased from 7/10 to 10/10 under
+three simulated outages; three cache hits were recorded. Real model calls
+cost $0 in this experiment. Median latency increased from 2079 to 3232.5 ms.
+
+The separate bounded recovery prototype was merged in PR #98. The V1
+pilot failed its recovery threshold (10/20); V2 recovered 20/20, detected
+50/50, and retained consistency in 20/20 follow-ups. See
+[recovery evidence](recovery.md). These are reused templated decision
+cases, not held-out full-conversation quality measurements.
+
+Verified integration: aa331bf. Local offline product suite: 438 tests.
+[Main CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48690384327).
+Historical tags, required success criteria and recorded failures remain
+unchanged. This audit is still a working draft pending A2, B1, final
+review and individual submission. Multimodal defects remain outstanding.

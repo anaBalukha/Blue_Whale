@@ -6,6 +6,7 @@ suggestions contradict previously confirmed decisions.
 ## Implemented
 
 - Structured drift detection with explicit user overrides.
+- Bounded decision-summary recovery (separate pilot path).
 - Hybrid BM25/vector retrieval from trusted project documents.
 - Grounded answers, citation validation and safe refusals.
 - Lab 3 multimodal extraction and confidence routing (validation defects identified during retrospective review).
@@ -26,6 +27,7 @@ suggestions contradict previously confirmed decisions.
 Blue Whale remains terminal-first.
 
 - `src/drift_core.py`: structured decision comparison.
+- `src/recovery.py`: bounded decision-summary recovery and follow-up verification.
 - `src/index.py` and `src/retrieve.py`: trusted-source retrieval.
 - `src/answer.py`: grounded answers and citation validation.
 - `src/tools.py` and `src/contracts.py`: tool registry and contracts.
@@ -60,13 +62,13 @@ See [tool contracts](docs/tool-contracts.md) and
 ## Not yet complete
 
 - Durable conversation persistence and production authentication.
-- Verified automatic natural-language state recovery.
-- Natural-language drift, recovery and consistency evaluation.
+- Automatic interception and recovery of arbitrary ordinary chat responses.
+- Held-out natural-language conversation evaluation and full state extraction.
 - Production deployment.
 - Multimodal validation corrections and live image verification.
 
-The current structured comparison benchmark does not establish
-end-to-end natural-language drift detection or recovery accuracy.
+The structured comparison benchmark and bounded recovery pilot do not
+establish unrestricted natural-language conversation recovery accuracy.
 
 ## Requirements
 
@@ -299,6 +301,23 @@ decisions. User changes are supplied as trusted application input.
 It does not establish natural-language extraction accuracy,
 authorization correctness, recovery success, or post-recovery
 consistency.
+
+### Bounded recovery pilot (December 11, 2026)
+
+| Metric | Target | V1 | V2 |
+|---|---:|---:|---:|
+| Detection | 85% | 46/50 | 50/50 |
+| Recovery | 80% | 10/20 | 20/20 |
+| Follow-up consistency | 90% | 9/10 | 20/20 |
+
+Both pilots used the same development dataset and real GPT-4o-mini
+requests. V1 failed the recovery target; V2 met all pilot targets.
+Inputs are templated candidate decision statements. Regeneration and
+follow-up are structured summaries, not unrestricted assistant replies.
+The dataset is not held out. See [recovery contract and evidence](docs/recovery.md).
+
+Latest verified integration (PR #98, `aa331bf`): 438 product tests
+passed locally and offline CI succeeded. [Main CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48690384327).
 
 ## Project documents
 

@@ -2,7 +2,7 @@
 
 Status: implemented, team-approved and verified offline.
 Merged into main through PR #83 at commit c7989698.
-Live demonstration remains outstanding.
+A scoped live demonstration was recorded on December 11, 2026.
 Decision: docs/decisions/004-lab678-integration.md.
 
 ## Contract
@@ -78,7 +78,7 @@ The complete memory, session and agent suite passed
 
 ## Limitations
 
-Live planning quality is unverified.
+General live planning quality remains unmeasured; one supervised proposal was demonstrated.
 Session tokens are local prototype bearer credentials,
 not production account authentication.
 A human must inspect proposed decisions before confirming.
@@ -87,5 +87,14 @@ The session and sensitive-value filters do not constitute
 a comprehensive confidentiality or injection defense.
 
 The team accepts this contract for the classroom prototype.
-Live verification and production-grade authentication
-remain outstanding.
+Production-grade authentication and full default-router planner
+verification remain outstanding.
+
+## December 11 live evidence
+
+With an explicitly injected real GPT-4o-mini gateway, a synthetic plan
+reached needs_confirmation in three planner rounds. Trusted state was
+empty before the operator separately confirmed PostgreSQL. The resulting
+checkpoint had version 1, and confirmation made zero model requests.
+This demonstrates the confirmation path, not default-router compatibility.
+See [planner evidence](evidence/live-features-2026-12-11/sessions/180b-live-supervised-planner.json).
