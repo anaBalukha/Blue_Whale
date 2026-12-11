@@ -395,3 +395,32 @@ def test_sensitive_checkpoint_is_rejected():
         )
 
     assert store.inspect(token)["checkpoint"] is None
+
+
+
+def test_planner_checkpoint_is_fenced(environment):
+    from src.guard import RULE, fence
+
+    client, store, prompts = environment
+    headers = session(client)
+
+    plan(client, headers)
+
+    messages = prompts[0]
+
+    assert RULE in messages[0]["content"]
+
+    expected = fence(json.dumps({
+        "version": 0,
+        "decisions": {},
+    }))
+
+    assert expected in messages[1]["content"]
+
+    assert messages[2]["content"] == (
+        "Use PostgreSQL for this project."
+    )
+
+    token = headers["X-Session-Token"]
+
+    assert store.inspect(token)["checkpoint"] is None

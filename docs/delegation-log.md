@@ -1077,3 +1077,27 @@ three-person safety exercise.
 - **Tests changed, with reasons:** `tests/test_multimodal.py` asserted two of the defects (a derivative file on disk, and the invented offline result). It now asserts the specified behaviour instead. The tracked derivative `tests/images/clean_processed.jpg` was removed; the four original fixtures are unchanged.
 - **After:** targeted 55 passed; full offline suite 487 passed with the network disabled and no key.
 - **Limits:** no real image was sent to a model. Lab 3 Checkpoints 1–2 (a real clean/degraded extraction with a usage line) are still deferred.
+
+## December 12 - Lab 10 guard integration
+
+- Driver: mishakakhniashvili.
+- Intended reviewer: anaBalukha.
+- AI assistance: ChatGPT prepared the implementation and test changes.
+- Context: existing HTTP limiter, model gateway, grounded generation,
+  session and confirmation contracts, and the course Lab 10 instructions.
+- Task: integrate the required guard without replacing working
+  authorization controls.
+- Verification: Misha executed the supplied changes and regression tests.
+- Initial result: 494 product tests and 10/10 offline golden cases passed.
+- What came back wrong: the first tool-observation fencing change
+  caused one existing streaming test to fail because it parsed the
+  complete fenced observation as raw JSON.
+- Correction: preserve the original semantic assertion, verify both
+  delimiters and RULE, then parse the enclosed JSON.
+- Verified intermediate result: 500 product tests, 25 individual HW1
+  tests and 10/10 offline golden cases passed.
+- Additional work: fence structured session, planning, recovery and
+  judge inputs while preserving the existing authorization rules.
+- Limitations: no paid model requests were made in these guard batches.
+  Live prompt behavior and the actual team exercise remain separate.
+- Review and CI evidence will be linked after the PR is completed.

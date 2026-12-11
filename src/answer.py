@@ -22,6 +22,7 @@ from .citation_text import sentence_units, has_end_citation
 from .index import Index
 from .privacy import append_log
 from .source_security import suspicious_source
+from .guard import RULE, fence
 from .llm import OFFLINE, complete_json, embed_model_name
 from .retrieve import Hit, hybrid
 
@@ -56,6 +57,20 @@ SOURCES:
 {sources}
 
 QUESTION: {question}"""
+
+
+def build_grounded_prompt(sources, question):
+    """Fence retrieved documents before real model generation.
+
+    Preserve the deterministic offline parser and its benchmark.
+    """
+    if OFFLINE:
+        return PROMPT.format(sources=sources, question=question)
+
+    return RULE + "\n\n" + PROMPT.format(
+        sources=fence(sources),
+        question=question,
+    )
 
 
 class Claim(BaseModel):
@@ -247,7 +262,7 @@ def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=generat
 
     try:
         raw = llm(
-            PROMPT.format(
+            build_grounded_prompt(
                 sources=format_sources(hits),
                 question=question,
             ),

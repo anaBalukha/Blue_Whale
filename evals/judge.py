@@ -8,6 +8,7 @@ import os
 import re
 
 from src.llm import CHAT_MODEL, complete_tools
+from src.guard import RULE, fence
 
 JUDGE_MODEL = os.environ.get(
     "BLUE_WHALE_JUDGE_MODEL",
@@ -105,10 +106,10 @@ def judge(
             "The judge must use a different model family."
         )
 
-    prompt = RUBRIC.format(
-        question=question,
-        sources=sources,
-        answer=answer,
+    prompt = RULE + "\n\n" + RUBRIC.format(
+        question=fence(question),
+        sources=fence(sources),
+        answer=fence(answer),
     )
 
     reply = complete_tools(

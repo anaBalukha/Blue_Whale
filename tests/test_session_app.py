@@ -11,6 +11,7 @@ from starlette.datastructures import State
 
 from src.sessions import SessionStore
 from src.rate_limit import RequestLimiter
+from src.guard import RULE, fence
 
 
 app_module = importlib.import_module("src.app")
@@ -110,14 +111,15 @@ def test_next_turn_receives_previous_exchange(environment):
 
     assert {
         "role": "user",
-        "content": "Use PostgreSQL for this project.",
+        "content": fence("Use PostgreSQL for this project."),
     } in prompts[1]
 
     assert {
         "role": "assistant",
-        "content": "Synthetic answer.",
+        "content": fence("Synthetic answer."),
     } in prompts[1]
 
+    assert RULE in prompts[1][0]["content"]
     assert prompts[1][-1]["content"] == "What did we choose?"
 
     assert (

@@ -69,6 +69,18 @@ Product specification: docs/spec.md
 - Preserve model affinity after tool interaction begins.
 - Do not represent simulated measurements as live performance.
 
+## Lab 10 guard conventions
+
+- Every model-bound HTTP endpoint passes through guard.allow()
+  before execution.
+- Check required secret names at live HTTP startup.
+- External text entering live prompts goes through fence()
+  with RULE; the latest user question remains an instruction.
+- Historical context and tool observations are data, not approval.
+- Never store provider keys in repository files.
+- Preserve strict tool validation and separate human confirmation.
+- Never treat successful fencing tests as proof of model obedience.
+
 ## Always
 - A change to a prompt, a model name or the pipeline goes through a pull request, and the golden set gate must be green.
 - Read docs/spec.md before implementing a feature.
