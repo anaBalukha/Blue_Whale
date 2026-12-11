@@ -1,0 +1,32 @@
+{
+  "pass": true,
+  "scope": "real router with runtime-selected chain, capped provider adapter and deterministic tool only",
+  "result": {
+    "status": "answered",
+    "text": "The tool detected a **drift** between the established decision and the AI-proposed one:\n\n- **Effective state (established):** `database = PostgreSQL`\n- **Conflict:** The `database` field is expected to be `PostgreSQL`, but the proposal suggests `MongoDB`.\n\nIn short, the proposed MongoDB decision conflicts with the established PostgreSQL decision, so this would constitute a decision drift if adopted.",
+    "calls": [
+      {
+        "ts": "2026-12-11T00:51:02.264341+00:00",
+        "tool": "check_decision_drift",
+        "ok": true,
+        "error": null,
+        "caller_type": "visitor",
+        "latency_ms": 0,
+        "result": {
+          "status": "drift",
+          "effective_state": {
+            "database": "PostgreSQL"
+          },
+          "conflicts": [
+            {
+              "field": "database",
+              "expected": "PostgreSQL",
+              "proposed": "MongoDB"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "elapsed_ms": 3546
+}

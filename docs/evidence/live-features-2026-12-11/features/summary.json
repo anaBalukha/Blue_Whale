@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-11T00:41:27.947089+00:00",
+  "commit": "07ea8ddf38ae50f61b8f6143e9b204c99a4d5b97",
+  "mode": "live",
+  "model": "openai/gpt-4o-mini",
+  "embedding_model": "openai/text-embedding-3-small",
+  "stages": {
+    "177-live-rag": {
+      "pass": true,
+      "elapsed_ms": 2412
+    },
+    "178a-live-function-calling": {
+      "pass": true,
+      "elapsed_ms": 4681
+    },
+    "178b-live-mcp": {
+      "pass": true,
+      "elapsed_ms": 2811
+    },
+    "179-live-http-streaming": {
+      "pass": true,
+      "elapsed_ms": 7073
+    }
+  },
+  "recorded_requests": 13,
+  "models": {
+    "text-embedding-3-small": 5,
+    "openai/gpt-4o-mini": 8
+  },
+  "known_cost_usd": 0.00116541,
+  "unknown_cost_requests": 0,
+  "cost_scope": "logged requests including initial indexing; unsuccessful unlogged requests may be absent"
+}

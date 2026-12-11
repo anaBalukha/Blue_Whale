@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "question": "What should Blue Whale do when the user explicitly changes an earlier technology decision?",
+  "result": {
+    "status": "answered",
+    "text": "When a user explicitly changes an earlier technology decision, that change supersedes the corresponding earlier decision [4]. The system must recognize the explicit user change and update the conflicting older value accordingly [2].",
+    "sources": [
+      {
+        "n": 2,
+        "chunk_id": "project/blue-whale-spec#6",
+        "doc_id": "project/blue-whale-spec",
+        "title": "Spec v0 · Blue Whale",
+        "section": "Acceptance criteria"
+      },
+      {
+        "n": 4,
+        "chunk_id": "project/explicit-user-changes#3",
+        "doc_id": "project/explicit-user-changes",
+        "title": "Decision 002 - Explicit User Changes Take Priority",
+        "section": "Decision"
+      }
+    ],
+    "reason": ""
+  },
+  "elapsed_ms": 2412
+}

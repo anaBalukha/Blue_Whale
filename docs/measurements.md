@@ -1,7 +1,6 @@
 # Blue Whale - Before and After the Router
 
-Status: Measurement script implemented.
-Live measurement pending provider availability.
+Status: live public-help measurement completed December 11, 2026.
 
 ## Configuration
 
@@ -13,8 +12,8 @@ Protected features:
 The recorded before/after experiment measures only
 the fixed public-help workload, not planner performance.
 
-Primary: baidu/ernie-5.5-flash-preview:free
-Fallback: nvidia/nemotron-3.5-super-vl:free
+Primary: nvidia/nemotron-3.5-super-vl:free
+Fallback: meta/muse-ember-1.1:free
 
 SDK timeout: 30 seconds per attempt.
 Cache lifetime: 300 seconds.
@@ -43,28 +42,33 @@ These are deliberate simulations, not observed provider failures.
 
 | Metric | Before | After |
 |---|---|---|
-| Requests | Not measured | Not measured |
-| Errors the user saw | Not measured | Not measured |
-| Provider attempts | Not measured | Not measured |
-| Successful provider calls | Not measured | Not measured |
-| Answered by fallback | N/A | Not measured |
-| Answered from cache | N/A | Not measured |
-| Sorry sentences | N/A | Not measured |
-| Median milliseconds | Not measured | Not measured |
-| Dollars spent | Not measured | Not measured |
+| Requests | 10 | 10 |
+| Answered requests | 7 | 10 |
+| Errors the user saw | 3 | 0 |
+| Provider attempts | 7 | 7 |
+| Successful provider calls | 7 | 7 |
+| Answered by fallback | N/A | 3 |
+| Answered from cache | N/A | 3 |
+| Sorry sentences | 0 | 0 |
+| Median milliseconds | 2079 | 3232.5 |
+| Dollars spent (recorded) | 0 | 0 |
 
 ## Raw router evidence
 
-Pending live measurement.
-
-Required evidence:
-- Successful primary model request.
-- Successful fallback model request.
-- Public response cache hit.
+- [Before report](evidence/live-features-2026-12-11/router/before/report.json)
+- [After report](evidence/live-features-2026-12-11/router/after/report.json)
+- [Router events](evidence/live-features-2026-12-11/router/after/router.jsonl)
+- [Cache demonstration](evidence/live-features-2026-12-11/router/181e-primary-cache.json)
+- [Fallback demonstration](evidence/live-features-2026-12-11/router/181f-real-fallback.json)
 
 ## Observations
 
-Pending actual measurement.
+Availability improved from 70% to 100% under three simulated
+primary outages. Three repeats used the public cache. Both workloads
+made seven actual provider calls; no dollar savings were observed
+with the free models. Median latency increased by about 55.5%;
+the baseline includes three immediately simulated failures.
+These measurements do not establish a production SLA.
 
 ## Limitations
 
@@ -76,8 +80,8 @@ explicitly approved fixed public-help requests.
 Private conversations and tool-enabled requests are
 not cached.
 
-The actual fallback model capabilities still require
-live verification.
+The fallback answered public help with real provider responses.
+Full fallback tool compatibility remains unverified.
 
 ## Controlled offline measurement
 
@@ -109,7 +113,8 @@ the process-local cache.
 
 Local synthetic timing is not provider latency.
 Zero external cost does not establish production cost.
-Actual live measurements remain outstanding.
+At the time of this historical offline measurement, live measurements
+were outstanding; the later live results are recorded above.
 
 Evidence:
 - [Before](evidence/lab8/main-integration/offline-before.json)

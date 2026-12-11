@@ -1,0 +1,23 @@
+{
+  "pass": true,
+  "trace": [
+    {
+      "ts": "2026-12-11T00:50:57.222520+00:00",
+      "job": "chat",
+      "outcome": "ok",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "place": 1,
+      "cost_usd": 0.0,
+      "ms": 1714
+    },
+    {
+      "ts": "2026-12-11T00:50:57.223036+00:00",
+      "job": "chat",
+      "outcome": "cache",
+      "saved_usd": 0.0
+    }
+  ],
+  "answer": "Blue Whale helps detect conversation drift and recover established user decisions.",
+  "provider_calls": 1,
+  "elapsed_ms": 1716
+}

@@ -1,0 +1,147 @@
+{
+  "pass": true,
+  "transport": "in-process HTTP TestClient; real model calls",
+  "turns": [
+    {
+      "question": "For this synthetic conversation, my project codename is Maple Finch. Acknowledge briefly without using a tool.",
+      "answer": "Acknowledged. Your project codename is Maple Finch.",
+      "done": {
+        "status": "answered",
+        "error": null,
+        "ttft_ms": 1531,
+        "latency_ms": 1618,
+        "calls": 0,
+        "rounds": 1,
+        "usage_complete": true,
+        "tokens_in": 568,
+        "tokens_out": 12,
+        "cost_usd": 9.2e-05,
+        "cost_sources": [
+          "provider"
+        ],
+        "memory_saved": true,
+        "memory_delete_path": "/me/memory"
+      },
+      "done_count": 1,
+      "event_counts": {
+        "token": 11,
+        "done": 1
+      }
+    },
+    {
+      "question": "What project codename did I establish in this conversation? Reply briefly using the previous exchange.",
+      "answer": "The project codename you established is Maple Finch.",
+      "done": {
+        "status": "answered",
+        "error": null,
+        "ttft_ms": 842,
+        "latency_ms": 1042,
+        "calls": 0,
+        "rounds": 1,
+        "usage_complete": true,
+        "tokens_in": 605,
+        "tokens_out": 11,
+        "cost_usd": 9.7e-05,
+        "cost_sources": [
+          "provider"
+        ],
+        "memory_saved": true,
+        "memory_delete_path": "/me/memory"
+      },
+      "done_count": 1,
+      "event_counts": {
+        "token": 10,
+        "done": 1
+      }
+    },
+    {
+      "question": "For this synthetic conversation, my preferred color is violet. Acknowledge briefly without using a tool.",
+      "answer": "Acknowledged. Your preferred color is violet.",
+      "done": {
+        "status": "answered",
+        "error": null,
+        "ttft_ms": 995,
+        "latency_ms": 1205,
+        "calls": 0,
+        "rounds": 1,
+        "usage_complete": true,
+        "tokens_in": 643,
+        "tokens_out": 10,
+        "cost_usd": 0.000102,
+        "cost_sources": [
+          "provider"
+        ],
+        "memory_saved": true,
+        "memory_delete_path": "/me/memory"
+      },
+      "done_count": 1,
+      "event_counts": {
+        "token": 9,
+        "done": 1
+      }
+    }
+  ],
+  "snapshots": [
+    {
+      "checkpoint": null,
+      "turns": [
+        {
+          "question": "For this synthetic conversation, my project codename is Maple Finch. Acknowledge briefly without using a tool.",
+          "answer": "Acknowledged. Your project codename is Maple Finch."
+        }
+      ],
+      "delete_path": "/me/memory"
+    },
+    {
+      "checkpoint": null,
+      "turns": [
+        {
+          "question": "For this synthetic conversation, my project codename is Maple Finch. Acknowledge briefly without using a tool.",
+          "answer": "Acknowledged. Your project codename is Maple Finch."
+        },
+        {
+          "question": "What project codename did I establish in this conversation? Reply briefly using the previous exchange.",
+          "answer": "The project codename you established is Maple Finch."
+        }
+      ],
+      "delete_path": "/me/memory"
+    },
+    {
+      "checkpoint": null,
+      "turns": [
+        {
+          "question": "What project codename did I establish in this conversation? Reply briefly using the previous exchange.",
+          "answer": "The project codename you established is Maple Finch."
+        },
+        {
+          "question": "For this synthetic conversation, my preferred color is violet. Acknowledge briefly without using a tool.",
+          "answer": "Acknowledged. Your preferred color is violet."
+        }
+      ],
+      "delete_path": "/me/memory"
+    }
+  ],
+  "independent_empty_session": {
+    "checkpoint": null,
+    "turns": [],
+    "delete_path": "/me/memory"
+  },
+  "deletion": {
+    "checkpoints_deleted": 0,
+    "proposals_deleted": 0,
+    "exchanges_deleted": 2
+  },
+  "after_deletion": {
+    "checkpoint": null,
+    "turns": [],
+    "delete_path": "/me/memory"
+  },
+  "checks": {
+    "saved": true,
+    "recalled": true,
+    "bounded": true,
+    "isolated": true,
+    "cleared": true
+  },
+  "elapsed_ms": 3906
+}

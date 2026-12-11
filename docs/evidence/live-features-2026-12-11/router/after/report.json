@@ -1,0 +1,161 @@
+{
+  "mode": "after",
+  "requests": 10,
+  "errors_the_user_saw": 0,
+  "answered": 10,
+  "sorry_sentences": 0,
+  "provider_attempts": 7,
+  "successful_provider_calls": 7,
+  "simulated_primary_failures": 3,
+  "median_ms": 3232.5,
+  "known_cost_usd": 0.0,
+  "total_cost_usd": 0.0,
+  "unknown_cost_attempts": 0,
+  "router": {
+    "requests": 10,
+    "answered_by_first_model": 4,
+    "answered_by_a_fallback": 3,
+    "answered_from_cache": 3,
+    "sorry_message": 0,
+    "failed_attempts": 3,
+    "rejected_requests": 0,
+    "median_ms": 5717,
+    "spent_usd": 0.0,
+    "saved_by_cache_usd": 0.0,
+    "failed_attempt_costs_unknown": 3
+  },
+  "items": [
+    {
+      "request": 1,
+      "topic": "overview",
+      "status": "answered",
+      "latency_ms": 2057
+    },
+    {
+      "request": 2,
+      "topic": "drift",
+      "status": "answered",
+      "latency_ms": 1984
+    },
+    {
+      "request": 3,
+      "topic": "recovery",
+      "status": "answered",
+      "latency_ms": 5717
+    },
+    {
+      "request": 4,
+      "topic": "explicit_change",
+      "status": "answered",
+      "latency_ms": 4408
+    },
+    {
+      "request": 5,
+      "topic": "state",
+      "status": "answered",
+      "latency_ms": 7092
+    },
+    {
+      "request": 6,
+      "topic": "priority",
+      "status": "answered",
+      "latency_ms": 8095
+    },
+    {
+      "request": 7,
+      "topic": "interface",
+      "status": "answered",
+      "latency_ms": 6365
+    },
+    {
+      "request": 8,
+      "topic": "overview",
+      "status": "answered",
+      "latency_ms": 0
+    },
+    {
+      "request": 9,
+      "topic": "drift",
+      "status": "answered",
+      "latency_ms": 0
+    },
+    {
+      "request": 10,
+      "topic": "recovery",
+      "status": "answered",
+      "latency_ms": 0
+    }
+  ],
+  "attempts": [
+    {
+      "request": 1,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "simulated": false,
+      "status": "returned",
+      "cost_usd": 0.0
+    },
+    {
+      "request": 2,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "simulated": false,
+      "status": "returned",
+      "cost_usd": 0.0
+    },
+    {
+      "request": 3,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "simulated": false,
+      "status": "returned",
+      "cost_usd": 0.0
+    },
+    {
+      "request": 4,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "simulated": true,
+      "status": "simulated_timeout",
+      "cost_usd": 0.0
+    },
+    {
+      "request": 4,
+      "model": "meta/muse-ember-1.1:free",
+      "simulated": false,
+      "status": "returned",
+      "cost_usd": 0.0
+    },
+    {
+      "request": 5,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "simulated": true,
+      "status": "simulated_timeout",
+      "cost_usd": 0.0
+    },
+    {
+      "request": 5,
+      "model": "meta/muse-ember-1.1:free",
+      "simulated": false,
+      "status": "returned",
+      "cost_usd": 0.0
+    },
+    {
+      "request": 6,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "simulated": true,
+      "status": "simulated_timeout",
+      "cost_usd": 0.0
+    },
+    {
+      "request": 6,
+      "model": "meta/muse-ember-1.1:free",
+      "simulated": false,
+      "status": "returned",
+      "cost_usd": 0.0
+    },
+    {
+      "request": 7,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "simulated": false,
+      "status": "returned",
+      "cost_usd": 0.0
+    }
+  ]
+}

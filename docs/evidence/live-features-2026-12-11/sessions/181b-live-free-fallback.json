@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "primary_failure": "simulated locally, no primary network request",
+  "fallback_response": "real provider request",
+  "answer": "Conversation drift occurs when an AI contradicts or changes a decision the user already made without the user's approval. A change that the user explicitly approves is not drift.",
+  "router_events": [
+    {
+      "ts": "2026-12-11T00:45:54.167371+00:00",
+      "job": "chat",
+      "outcome": "failed",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "place": 1,
+      "why": "TimeoutError"
+    },
+    {
+      "ts": "2026-12-11T00:45:57.074076+00:00",
+      "job": "chat",
+      "outcome": "ok",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "place": 2,
+      "cost_usd": 0.0,
+      "ms": 2906
+    }
+  ],
+  "elapsed_ms": 2908
+}

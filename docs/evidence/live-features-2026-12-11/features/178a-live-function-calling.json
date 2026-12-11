@@ -1,0 +1,48 @@
+{
+  "pass": true,
+  "mode": "explicit paid gateway",
+  "default_router_tested": false,
+  "question": "Use answer_from_trusted_sources to explain the planned Blue Whale MVP interface. Preserve the returned citations.",
+  "result": {
+    "status": "answered",
+    "text": "The planned Blue Whale MVP interface is a terminal application. A web interface for the MVP is deferred for future implementation. \n\nCitations:\n1. Spec v0 · Blue Whale, Lab 1 AI critique decisions [2].\n2. Decision 001 - Terminal-first MVP, Consequences [4].\n3. Decision 001 - Terminal-first MVP, Decision [5].",
+    "calls": [
+      {
+        "ts": "2026-12-11T00:41:16.441315+00:00",
+        "tool": "answer_from_trusted_sources",
+        "ok": true,
+        "error": null,
+        "caller_type": "visitor",
+        "latency_ms": 2025,
+        "result": {
+          "status": "answered",
+          "text": "The planned Blue Whale MVP interface is a terminal application [4][5]. A web interface for the MVP is deferred for future implementation [2][4].",
+          "sources": [
+            {
+              "n": 2,
+              "chunk_id": "project/blue-whale-spec#10",
+              "doc_id": "project/blue-whale-spec",
+              "title": "Spec v0 · Blue Whale",
+              "section": "Lab 1 AI critique decisions"
+            },
+            {
+              "n": 4,
+              "chunk_id": "project/terminal-first#5",
+              "doc_id": "project/terminal-first",
+              "title": "Decision 001 - Terminal-first MVP",
+              "section": "Consequences"
+            },
+            {
+              "n": 5,
+              "chunk_id": "project/terminal-first#3",
+              "doc_id": "project/terminal-first",
+              "title": "Decision 001 - Terminal-first MVP",
+              "section": "Decision"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "elapsed_ms": 4681
+}

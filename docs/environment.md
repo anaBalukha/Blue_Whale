@@ -38,8 +38,8 @@ into main through PR #83.
 
 | Variable | Purpose | Code default |
 |---|---|---|
-| BLUE_WHALE_ROUTER_PRIMARY | Primary router model | baidu/ernie-5.5-flash-preview:free |
-| BLUE_WHALE_ROUTER_FALLBACK | Fallback router model | nvidia/nemotron-3.5-super-vl:free |
+| BLUE_WHALE_ROUTER_PRIMARY | Primary router model | nvidia/nemotron-3.5-super-vl:free |
+| BLUE_WHALE_ROUTER_FALLBACK | Fallback router model | meta/muse-ember-1.1:free |
 | BLUE_WHALE_ROUTER_LOG | Router telemetry | logs/router.jsonl |
 
 The router variables do not configure the independent
@@ -96,8 +96,9 @@ Paid live evaluations are not triggered automatically.
 An authorized operator must explicitly initiate each
 live evaluation and monitor provider expenditure.
 
-Successful remote live evaluation under this configuration
-remains to be verified.
+Remote live evaluation on December 11, 2026 passed 7/10.
+[Run 48681875571](https://github.com/anaBalukha/Blue_Whale/actions/runs/48681875571).
+Provider availability can change; the free router remains separate.
 
 Live evaluation artifacts contain answers and judge
 results. Use only approved synthetic project inputs

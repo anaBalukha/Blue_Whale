@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "selected": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "meta/muse-ember-1.1:free"
+  ],
+  "probe_limit": 5,
+  "policy": "runtime override only; free-only validation unchanged",
+  "elapsed_ms": 23064
+}

@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "trace": [
+    {
+      "ts": "2026-12-11T00:50:57.224186+00:00",
+      "job": "chat",
+      "outcome": "failed",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "place": 1,
+      "why": "TimeoutError"
+    },
+    {
+      "ts": "2026-12-11T00:51:00.421786+00:00",
+      "job": "chat",
+      "outcome": "ok",
+      "model": "meta/muse-ember-1.1:free",
+      "place": 2,
+      "cost_usd": 0.0,
+      "ms": 3197
+    }
+  ],
+  "answer": "Conversation drift happens when an AI contradicts an established user decision without the user's approval. An explicit user-approved change is not drift.",
+  "primary_failure": "synthetic timeout",
+  "fallback_response": "real provider request",
+  "elapsed_ms": 3199
+}

@@ -24,8 +24,15 @@ Initial candidate models:
 
 Models must be configurable and from different families.
 
-The fallback candidate must be verified for the
-required capabilities before live integration.
+Current verified candidate chain (December 11, 2026):
+
+- nvidia/nemotron-3.5-super-vl:free
+- meta/muse-ember-1.1:free
+
+Both models returned real public-help responses. The primary
+was also exercised with a bounded deterministic drift tool.
+The fallback was exercised with simulated primary outages;
+full fallback tool compatibility is not established.
 
 Do not silently fall back to paid models.
 
@@ -88,7 +95,8 @@ successful grounded answer.
 - Failed response: no cache.
 - Existing product regression suite remains green.
 
-Live model availability and tool compatibility
-remain to be verified.
+Live public-help routing, caching, fallback and a bounded primary
+tool conversation were demonstrated. See [live evidence](evidence/live-features-2026-12-11/README.md).
+Availability is a point-in-time observation, not a guarantee.
 
 No live requests are required for the offline tests.

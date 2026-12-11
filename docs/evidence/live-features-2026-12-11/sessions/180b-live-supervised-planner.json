@@ -1,0 +1,86 @@
+{
+  "pass": true,
+  "mode": "real paid gateway injected into actual planner",
+  "default_router_tested": false,
+  "goal": "For this synthetic test project, explicitly set the database decision to PostgreSQL. Prepare a checkpoint proposal for my review; do not commit it yet.",
+  "before": {
+    "checkpoint": null,
+    "turns": [],
+    "delete_path": "/me/memory"
+  },
+  "after_proposal": {
+    "checkpoint": null,
+    "turns": [],
+    "delete_path": "/me/memory"
+  },
+  "plan": {
+    "status": "needs_confirmation",
+    "text": "Review the proposed decisions before confirming.",
+    "steps": 3,
+    "trace": [
+      {
+        "step": 1,
+        "tool": "preview_checkpoint_update",
+        "ok": false
+      },
+      {
+        "step": 2,
+        "tool": "preview_checkpoint_update",
+        "ok": false
+      },
+      {
+        "step": 3,
+        "tool": "request_checkpoint_commit",
+        "ok": true
+      }
+    ],
+    "proposals": [
+      {
+        "previous_version": 0,
+        "previous_decisions": {},
+        "proposed_decisions": {
+          "database": "PostgreSQL"
+        },
+        "changed_fields": [
+          "database"
+        ],
+        "expires_in_seconds": 300,
+        "confirm_path": "/plan/confirm"
+      }
+    ]
+  },
+  "operator_confirmed": true,
+  "confirmation": {
+    "status": "confirmed",
+    "applied": 1,
+    "checkpoint": {
+      "version": 1,
+      "decisions": {
+        "database": "PostgreSQL"
+      }
+    },
+    "memory_delete_path": "/me/memory"
+  },
+  "after_confirmation": {
+    "checkpoint": {
+      "version": 1,
+      "decisions": {
+        "database": "PostgreSQL"
+      }
+    },
+    "turns": [],
+    "delete_path": "/me/memory"
+  },
+  "confirmation_model_requests": 0,
+  "deletion": {
+    "checkpoints_deleted": 1,
+    "proposals_deleted": 0,
+    "exchanges_deleted": 0
+  },
+  "after_deletion": {
+    "checkpoint": null,
+    "turns": [],
+    "delete_path": "/me/memory"
+  },
+  "elapsed_ms": 16045
+}
