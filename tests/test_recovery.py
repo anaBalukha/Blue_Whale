@@ -151,7 +151,25 @@ def test_live_adapter_uses_nullable_fields(monkeypatch):
     from src import llm
 
     def fake_gateway(messages, tools, **kwargs):
+        from src.guard import RULE, FENCE
+
         assert tools == []
+        assert RULE in messages[0]["content"]
+
+        content = messages[1]["content"]
+
+        assert content.startswith(FENCE + "\n")
+        assert content.endswith("\n" + FENCE)
+
+        payload = json.loads(
+            content.removeprefix(
+                FENCE + "\n"
+            ).removesuffix(
+                "\n" + FENCE
+            )
+        )
+
+        assert payload["tracked_fields"] == ["language"]
         schema = kwargs["response_format"]["json_schema"]["schema"]
         props = schema["properties"]["decisions"]["properties"]
         assert props == {"language": {"type": ["string", "null"]}}

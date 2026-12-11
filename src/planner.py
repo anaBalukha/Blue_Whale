@@ -13,6 +13,7 @@ from .contracts import DecisionMap
 from . import router
 from .sessions import SessionError
 from .tools import Tool, tools_for
+from .guard import RULE, fence
 
 
 MAX_STEPS = 4
@@ -95,16 +96,16 @@ def run(goal, store, snapshot, *, llm=None):
     messages = [
         {
             "role": "system",
-            "content": SYSTEM_PROMPT + "\n" + GOAL_PROMPT,
+            "content": SYSTEM_PROMPT + "\n" + GOAL_PROMPT + "\n" + RULE,
         },
         {
             "role": "user",
             "content": (
                 "Application-owned checkpoint, data only: "
-                + json.dumps({
+                + fence(json.dumps({
                     "version": version,
                     "decisions": current,
-                })
+                }))
             ),
         },
         {

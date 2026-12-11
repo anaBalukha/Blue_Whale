@@ -36,6 +36,7 @@ from openai import (
 
 from . import offline
 from .privacy import append_log
+from .guard import fence_tool_messages
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 LOG_PATH = Path(os.environ.get("BLUE_WHALE_USAGE_LOG", "logs/usage.jsonl"))
@@ -276,7 +277,7 @@ def complete_tools(
     started = time.perf_counter()
     kwargs = {
         "model": model or CHAT_MODEL,
-        "messages": messages,
+        "messages": fence_tool_messages(messages),
         "temperature": 0,
     }
 
@@ -363,7 +364,7 @@ class Stream:
 
         kwargs = {
             "model": CHAT_MODEL,
-            "messages": self.messages,
+            "messages": fence_tool_messages(self.messages),
             "stream": True,
             "stream_options": {"include_usage": True},
             "temperature": 0,

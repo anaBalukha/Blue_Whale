@@ -1,6 +1,7 @@
 """Local development HTTP interface for Blue Whale."""
 
 import json
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.exceptions import RequestValidationError
@@ -9,13 +10,24 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .act import act
 from .rate_limit import RequestLimiter
+from .guard import allow, check_secrets
 from .chat import chat_turn
 from .sessions import SessionStore, SessionError
 from .session_chat import session_chat
 from . import planner
 
 
-app = FastAPI(title="Blue Whale")
+@asynccontextmanager
+async def lifespan(application):
+    try:
+        check_secrets()
+    except SystemExit as exc:
+        raise RuntimeError(str(exc)) from None
+
+    yield
+
+
+app = FastAPI(title="Blue Whale", lifespan=lifespan)
 
 app.state.request_limiter = RequestLimiter()
 app.state.sessions = SessionStore()
@@ -27,8 +39,10 @@ async def enforce_request_budget(request, call_next):
         request.method == "POST"
         and request.url.path in {"/act", "/chat", "/session", "/plan", "/plan/confirm"}
     ):
-        allowed, retry_after = (
-            app.state.request_limiter.admit()
+        allowed, retry_after = allow(
+            "local-http",
+            limiter=app.state.request_limiter,
+            return_retry=True,
         )
 
         if not allowed:

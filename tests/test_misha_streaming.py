@@ -252,9 +252,28 @@ def test_tool_only_stream_and_reasoning_metadata(provider):
         if m["role"] == "tool"
     )
 
-    assert json.loads(observation["content"])[
-        "status"
-    ] == "drift"
+    from src.guard import FENCE, RULE
+
+    content = observation["content"]
+
+    assert content.startswith(FENCE + "\n")
+    assert content.endswith("\n" + FENCE)
+    assert content.count(FENCE) == 2
+
+    system = next(
+        m for m in messages
+        if m["role"] == "system"
+    )
+
+    assert RULE in system["content"]
+
+    payload = content.removeprefix(
+        FENCE + "\n"
+    ).removesuffix(
+        "\n" + FENCE
+    )
+
+    assert json.loads(payload)["status"] == "drift"
 
     assert "synthetic-metadata" not in str(events)
 
