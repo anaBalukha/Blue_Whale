@@ -75,7 +75,7 @@ They do not establish live-model resistance to misleading input.
 - The offline extractive parser retains its existing input format.
 - Images are handled separately by the multimodal pipeline.
 - Fencing does not replace validation or user confirmation.
-- Live verification after these prompt changes remains outstanding.
+- Ordinary live RAG and judge compatibility has been verified; live security effectiveness remains unverified.
 - The actual team safety exercise must be recorded separately.
 
 ## Final offline verification
@@ -89,5 +89,25 @@ Verified locally on December 12, 2026:
 - Additional provider calls: zero.
 
 These checks cover the implemented guard boundaries.
-Live provider behavior after the prompt-format changes
-remains unverified.
+At this offline checkpoint, live provider behavior after the prompt-format changes remained unverified.
+
+## Post-guard live verification
+
+Remote golden-live run #9 completed successfully on
+December 12, 2026 (Tbilisi time).
+
+Tested main commit: 2a3f180.
+
+- Live index: 40 chunks.
+- Passed: 7/10.
+- Required gate: 0.70.
+- Observed pass rate: 0.70.
+- Failed cases: g3, g7 and g8.
+- Both refusal cases passed.
+
+[GitHub Actions evidence](https://github.com/anaBalukha/Blue_Whale/actions/runs/48898875202).
+
+The observed result matches the previous live evaluation.
+This verifies ordinary grounded generation and semantic
+judge compatibility after the guard changes, not general
+security effectiveness.
