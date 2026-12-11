@@ -19,3 +19,9 @@
 - **Also caught in the agent's own work:** none of the fixes above was taken on trust. Each one was re-run, and the new tests were run against the old code to prove they can fail.
 
 These are corrections made after HW1 was graded. They are not a new on-time submission.
+
+## 3 · AGENTS.md and cost criterion (2026-12-11, branch `docs-lexo-hw1-agents-cost`)
+
+- **What I delegated:** adding the missing `AGENTS.md` copy (Lab 1 HW1 brief) and a $0 cost/napkin-math section to `spec.md`, to Claude Code (Claude Opus 5.5). I approved the plan before any file changed.
+- **Rung:** 3. The agent drafted the text and re-ran the checks; I reviewed the diff.
+- **Verification:** the three golden commands re-run with no API key and no network matched the recorded outputs (exit 0, 0, 2); `pytest hw1/lexokodavs` → 14 passed. No code changed.
