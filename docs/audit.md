@@ -871,3 +871,13 @@ Verified integration: aa331bf. Local offline product suite: 438 tests.
 Historical tags, required success criteria and recorded failures remain
 unchanged. This audit is still a working draft pending A2, B1, final
 review and individual submission. Multimodal defects remain outstanding.
+
+## December 11 grounding evidence preservation
+
+The [grounding experiment summary](evidence/grounding-summary-2026-12-11.md)
+records the original, prompt-only and structured-grounding live results,
+the offline control and original report digests. Both Misha and Ana
+accepted AI-assisted assessment suggestions; their comparison records
+remain local. This is additional reviewed evidence, not independent A2
+completion. No individual judge outcomes are published by this update.
+The independent human assessment and actual B1 team exercise remain open.
