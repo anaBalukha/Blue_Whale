@@ -50,7 +50,17 @@ Error (exit code 2): `{"error": {"code": "INVALID_INPUT", "message": "..."}}`. N
 3. The version increments by exactly 1 if and only if at least one field changes (same tests).
 4. **Error case:** malformed JSON, a non-object payload, missing fields, a negative / boolean / string version, nested or non-string change values, or **any unknown field** return `INVALID_INPUT` with exit code 2 (`test_checkpoint_builder_invalid_input`, `test_malformed_payloads_are_refused`, `test_unknown_authorization_field_is_refused`, `test_unknown_field_inside_previous_is_refused`).
 
-## 5. Out of scope
+## 5. Cost and napkin math (added retrospectively 2026-12-11)
+
+The builder is deterministic and makes **no model call**: 0 requests and 0 tokens per run.
+1,000 executions × $0 model-provider cost = **$0**. Local compute is excluded, and no
+latency figure is claimed (none was measured).
+
+**Checkable condition:** with no model credentials set and no outbound network access,
+`python -m pytest -q hw1/lexokodavs` passes and the three commands in `golden.md` produce
+their documented outputs and exit codes.
+
+## 6. Out of scope
 
 - Deciding or verifying who authorized a change (identity, sessions, confirmation UI).
 - Storing checkpoints: the builder prints a result and saves nothing.

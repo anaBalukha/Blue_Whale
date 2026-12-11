@@ -30,3 +30,8 @@ The original HW1 submission (2026-10-20) recorded only Case 1, without the expec
 ## Automated
 
 `python -m pytest hw1/lexokodavs -v` → 14 passed (2026-11-24). The suite passes from the repository root and from any other folder.
+
+## Recheck (2026-12-11)
+
+Re-ran on `origin/main` `81f0b77` (Linux, Python 3.14.10), with `OPENROUTER_API_KEY` unset and the network disabled (`unshare -rn`).
+Cases 1–3 printed exactly the **Actual** output recorded above, with exit codes 0, 0 and 2. `python -m pytest -q hw1/lexokodavs` → 14 passed.
