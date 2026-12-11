@@ -34,12 +34,14 @@ Changing `extra="forbid"` to `extra="ignore"` on `PreviewCheckpointUpdateArgs` a
 
 - Red PR / branch evidence: PR #37 ("Red run" setting `extra="ignore"` on `PreviewCheckpointUpdateArgs`) confirmed that `extra="ignore"` silently bypasses schema rejection of unexpected arguments, causing golden `a1` and forged-approval tests to fail when `extra="forbid"` is removed.
 - Current branch (`b413f87`): `extra="forbid"` is restored and active, blocking `a1` and extra fields prior to tool execution.
+- Red CI (added 2026-12-11): [run 45453240515](https://github.com/anaBalukha/Blue_Whale/actions/runs/45453240515) on PR [#37](https://github.com/anaBalukha/Blue_Whale/pull/37) head `ed6c8e4` → **7 failed, 103 passed**. The 7 failures are the 4 `test_forged_identity_or_approval_never_runs` cases, the 2 `test_mcp_rejects_forged_identity_or_approval` cases, and golden `a1` (`lexokodavs: unexpected success`). Cause: `extra="ignore"` at the validation boundary. No other test was disabled. PR #37 was **closed without merging**.
 
 **What it taught me.** Relying on schema defaults or permissive extra-field handling (`extra="ignore"`) lets unvalidated arguments such as `authorized=true` slip past input parsing; enforcing `extra="forbid"` at the contract boundary ensures forged approval or identity fields are rejected deterministically before the tool handler runs.
 
 ## The green run
 
 - Product PR [#35](https://github.com/anaBalukha/Blue_Whale/pull/35) (`6fc047e`) and `origin/main` (`b413f87`): `test` CI checks and `tests/test_lexo_checkpoint_tool.py` + `tests/test_lexo_mcp.py` + `tests/test_tool_golden.py` pass under `BLUE_WHALE_OFFLINE=1`.
+- Green CI (added 2026-12-11): [run 45448045112](https://github.com/anaBalukha/Blue_Whale/actions/runs/45448045112) on PR #35 head `6fc047e` → **110 passed**, with the gate restored (`extra="forbid"`).
 
 ## Things I fixed after review of my own first version
 
@@ -50,5 +52,5 @@ Changing `extra="forbid"` to `extra="ignore"` on `PreviewCheckpointUpdateArgs` a
 ## Limitations
 
 - All evidence is offline and deterministic (`BLUE_WHALE_OFFLINE=1`). No live-model call was made for this tool.
-- The tool previews only. Blue Whale has no trusted checkpoint store yet, so nothing commits a confirmed preview.
+- The tool previews only (`writes=False`) and cannot approve or commit anything. *Historical note:* at `b413f87` (2026-11-28) Blue Whale had no trusted checkpoint store. Since PR #83 (merged 2026-12-08), a session-scoped in-process store (`src/memory.py`) holds checkpoints, but those are committed only through the application's separate human confirmation (`POST /plan/confirm`). This tool's output is still not that confirmation.
 - The product targets in `docs/spec.md` (85% drift detection, 80% recovery) are not measured by this homework.
