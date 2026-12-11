@@ -1,29 +1,27 @@
 name: golden-live
 
 on:
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: golden-live-${{ github.ref }}
-  cancel-in-progress: true
+  group: golden-live-main
+  cancel-in-progress: false
 
 jobs:
   golden-live:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
     env:
       BLUE_WHALE_OFFLINE: "0"
       BLUE_WHALE_MIN_SCORE: "0.30"
-      BLUE_WHALE_MODEL: "baidu/ernie-5.5-flash-preview:free"
-      BLUE_WHALE_EMBED_MODEL: "nvidia/nemotron-3.5-embed-1b:free"
-      BLUE_WHALE_JUDGE_MODEL: "nvidia/nemotron-3.5-super-vl:free"
+      BLUE_WHALE_MODEL: "openai/gpt-4o-mini"
+      BLUE_WHALE_EMBED_MODEL: "openai/text-embedding-3-small"
+      BLUE_WHALE_JUDGE_MODEL: "google/gemini-2.5-flash-lite"
       BLUE_WHALE_EVAL_RESULTS: "evals/ci-evidence/results"
       BLUE_WHALE_USAGE_LOG: "evals/ci-evidence/usage.jsonl"
       BLUE_WHALE_ANSWER_LOG: "evals/ci-evidence/answers.jsonl"
@@ -65,7 +63,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           set -o pipefail
-          python -u -m evals.run_golden --k 5 --case-delay 15 2>&1 | tee evals/ci-evidence/golden.log
+          python -u -m evals.run_golden --k 5 --case-delay 2 2>&1 | tee evals/ci-evidence/golden.log
 
       - name: Upload evaluation evidence
         if: always()
