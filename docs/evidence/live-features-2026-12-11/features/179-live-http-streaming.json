@@ -1,0 +1,1142 @@
+{
+  "pass": true,
+  "question": "Use the trusted-source answer tool to explain the Blue Whale MVP interface.",
+  "content_type": "text/event-stream; charset=utf-8",
+  "event_counts": {
+    "tool": 1,
+    "token": 155,
+    "done": 1
+  },
+  "answer": "The Blue Whale MVP interface will be a terminal application, as the development of a web interface has been deferred. Key features of the interface include:\n\n- **Automatic Tracking**: The interface will automatically track conversation state in memory, allowing for a seamless user experience. Any explicit changes made by the user will override older decisions.\n- **Conversation Drift Detection**: If the system detects conversation drift, it will regenerate the conversation state once. If this recovery fails, the system will warn the user and request clarification.\n\nThese features are designed to enhance user interaction and maintain the integrity of the conversation flow.\n\n**Sources**:\n1. Spec v0 · Blue Whale, Lab 1 AI critique decisions [2]\n2. Decision 001 - Terminal-first MVP, Consequences [3]",
+  "events": [
+    {
+      "event": "tool",
+      "data": {
+        "tool": "answer_from_trusted_sources",
+        "ok": true,
+        "error": null
+      },
+      "received_ms": 3461
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "The"
+      },
+      "received_ms": 4216
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Blue"
+      },
+      "received_ms": 4217
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Whale"
+      },
+      "received_ms": 4217
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " MVP"
+      },
+      "received_ms": 4218
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " interface"
+      },
+      "received_ms": 4260
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " will"
+      },
+      "received_ms": 4261
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " be"
+      },
+      "received_ms": 4261
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " a"
+      },
+      "received_ms": 4262
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " terminal"
+      },
+      "received_ms": 4295
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " application"
+      },
+      "received_ms": 4295
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      },
+      "received_ms": 4296
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " as"
+      },
+      "received_ms": 4297
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the"
+      },
+      "received_ms": 4346
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " development"
+      },
+      "received_ms": 4347
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " of"
+      },
+      "received_ms": 4347
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " a"
+      },
+      "received_ms": 4348
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " web"
+      },
+      "received_ms": 4451
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " interface"
+      },
+      "received_ms": 4452
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " has"
+      },
+      "received_ms": 4453
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " been"
+      },
+      "received_ms": 4453
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " deferred"
+      },
+      "received_ms": 4472
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "."
+      },
+      "received_ms": 4472
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Key"
+      },
+      "received_ms": 4473
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " features"
+      },
+      "received_ms": 4473
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " of"
+      },
+      "received_ms": 4522
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the"
+      },
+      "received_ms": 4523
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " interface"
+      },
+      "received_ms": 4524
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " include"
+      },
+      "received_ms": 4524
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":\n\n"
+      },
+      "received_ms": 4632
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "-"
+      },
+      "received_ms": 4633
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " **"
+      },
+      "received_ms": 4633
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Automatic"
+      },
+      "received_ms": 4634
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Tracking"
+      },
+      "received_ms": 4634
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "**"
+      },
+      "received_ms": 4635
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":"
+      },
+      "received_ms": 4651
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " The"
+      },
+      "received_ms": 4652
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " interface"
+      },
+      "received_ms": 4653
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " will"
+      },
+      "received_ms": 4653
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " automatically"
+      },
+      "received_ms": 4654
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " track"
+      },
+      "received_ms": 4655
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " conversation"
+      },
+      "received_ms": 4655
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " state"
+      },
+      "received_ms": 4656
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " in"
+      },
+      "received_ms": 4694
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " memory"
+      },
+      "received_ms": 4695
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      },
+      "received_ms": 4696
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " allowing"
+      },
+      "received_ms": 4697
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " for"
+      },
+      "received_ms": 4717
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " a"
+      },
+      "received_ms": 4718
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " seamless"
+      },
+      "received_ms": 4719
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " user"
+      },
+      "received_ms": 4719
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " experience"
+      },
+      "received_ms": 4742
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "."
+      },
+      "received_ms": 4743
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Any"
+      },
+      "received_ms": 4744
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " explicit"
+      },
+      "received_ms": 4744
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " changes"
+      },
+      "received_ms": 4793
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " made"
+      },
+      "received_ms": 4793
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " by"
+      },
+      "received_ms": 4794
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the"
+      },
+      "received_ms": 4794
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " user"
+      },
+      "received_ms": 4818
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " will"
+      },
+      "received_ms": 4818
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " override"
+      },
+      "received_ms": 4819
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " older"
+      },
+      "received_ms": 4820
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " decisions"
+      },
+      "received_ms": 4862
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".\n"
+      },
+      "received_ms": 4863
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "-"
+      },
+      "received_ms": 4863
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " **"
+      },
+      "received_ms": 4864
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Conversation"
+      },
+      "received_ms": 4901
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Drift"
+      },
+      "received_ms": 4902
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Detection"
+      },
+      "received_ms": 4902
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "**"
+      },
+      "received_ms": 4903
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":"
+      },
+      "received_ms": 4933
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " If"
+      },
+      "received_ms": 4934
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the"
+      },
+      "received_ms": 4934
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " system"
+      },
+      "received_ms": 4935
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " detects"
+      },
+      "received_ms": 4978
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " conversation"
+      },
+      "received_ms": 4978
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " drift"
+      },
+      "received_ms": 4979
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      },
+      "received_ms": 4979
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " it"
+      },
+      "received_ms": 5042
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " will"
+      },
+      "received_ms": 5043
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " regenerate"
+      },
+      "received_ms": 5043
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the"
+      },
+      "received_ms": 5044
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " conversation"
+      },
+      "received_ms": 5073
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " state"
+      },
+      "received_ms": 5074
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " once"
+      },
+      "received_ms": 5074
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "."
+      },
+      "received_ms": 5075
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " If"
+      },
+      "received_ms": 5110
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " this"
+      },
+      "received_ms": 5110
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " recovery"
+      },
+      "received_ms": 5111
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " fails"
+      },
+      "received_ms": 5111
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      },
+      "received_ms": 5141
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the"
+      },
+      "received_ms": 5141
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " system"
+      },
+      "received_ms": 5142
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " will"
+      },
+      "received_ms": 5142
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " warn"
+      },
+      "received_ms": 5175
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the"
+      },
+      "received_ms": 5175
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " user"
+      },
+      "received_ms": 5176
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " and"
+      },
+      "received_ms": 5177
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " request"
+      },
+      "received_ms": 5220
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " clarification"
+      },
+      "received_ms": 5220
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".\n\n"
+      },
+      "received_ms": 5221
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "These"
+      },
+      "received_ms": 5221
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " features"
+      },
+      "received_ms": 5253
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " are"
+      },
+      "received_ms": 5254
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " designed"
+      },
+      "received_ms": 5255
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " to"
+      },
+      "received_ms": 5255
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " enhance"
+      },
+      "received_ms": 5308
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " user"
+      },
+      "received_ms": 5309
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " interaction"
+      },
+      "received_ms": 5310
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " and"
+      },
+      "received_ms": 5310
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " maintain"
+      },
+      "received_ms": 5323
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the"
+      },
+      "received_ms": 5324
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " integrity"
+      },
+      "received_ms": 5324
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " of"
+      },
+      "received_ms": 5325
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " the"
+      },
+      "received_ms": 5355
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " conversation"
+      },
+      "received_ms": 5355
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " flow"
+      },
+      "received_ms": 5356
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ".\n\n"
+      },
+      "received_ms": 5357
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "**"
+      },
+      "received_ms": 5388
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "Sources"
+      },
+      "received_ms": 5389
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "**"
+      },
+      "received_ms": 5390
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ":\n"
+      },
+      "received_ms": 5391
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      },
+      "received_ms": 5433
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "."
+      },
+      "received_ms": 5434
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Spec"
+      },
+      "received_ms": 5434
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " v"
+      },
+      "received_ms": 5435
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "0"
+      },
+      "received_ms": 5462
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ·"
+      },
+      "received_ms": 5463
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Blue"
+      },
+      "received_ms": 5463
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Whale"
+      },
+      "received_ms": 5464
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      },
+      "received_ms": 5493
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Lab"
+      },
+      "received_ms": 5493
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      },
+      "received_ms": 5494
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "1"
+      },
+      "received_ms": 5495
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " AI"
+      },
+      "received_ms": 5518
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " critique"
+      },
+      "received_ms": 5519
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " decisions"
+      },
+      "received_ms": 5519
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ["
+      },
+      "received_ms": 5520
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "2"
+      },
+      "received_ms": 5562
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]\n"
+      },
+      "received_ms": 5563
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "2"
+      },
+      "received_ms": 5564
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "."
+      },
+      "received_ms": 5565
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Decision"
+      },
+      "received_ms": 5595
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " "
+      },
+      "received_ms": 5596
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "001"
+      },
+      "received_ms": 5596
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " -"
+      },
+      "received_ms": 5597
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Terminal"
+      },
+      "received_ms": 5638
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "-first"
+      },
+      "received_ms": 5639
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " MVP"
+      },
+      "received_ms": 5640
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": ","
+      },
+      "received_ms": 5640
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " Conse"
+      },
+      "received_ms": 5747
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "quences"
+      },
+      "received_ms": 5748
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": " ["
+      },
+      "received_ms": 5748
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "3"
+      },
+      "received_ms": 5749
+    },
+    {
+      "event": "token",
+      "data": {
+        "text": "]"
+      },
+      "received_ms": 5776
+    },
+    {
+      "event": "done",
+      "data": {
+        "status": "answered",
+        "error": null,
+        "ttft_ms": 4202,
+        "latency_ms": 5779,
+        "calls": 1,
+        "rounds": 2,
+        "usage_complete": true,
+        "tokens_in": 1282,
+        "tokens_out": 182,
+        "cost_usd": 0.000302,
+        "cost_sources": [
+          "provider"
+        ]
+      },
+      "received_ms": 5793
+    }
+  ],
+  "final_metrics": {
+    "status": "answered",
+    "error": null,
+    "ttft_ms": 4202,
+    "latency_ms": 5779,
+    "calls": 1,
+    "rounds": 2,
+    "usage_complete": true,
+    "tokens_in": 1282,
+    "tokens_out": 182,
+    "cost_usd": 0.000302,
+    "cost_sources": [
+      "provider"
+    ]
+  },
+  "elapsed_ms": 7073
+}

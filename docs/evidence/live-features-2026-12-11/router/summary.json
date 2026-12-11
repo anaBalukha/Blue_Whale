@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-12-11T00:52:44.546047+00:00",
+  "commit": "07ea8ddf38ae50f61b8f6143e9b204c99a4d5b97",
+  "selected_chain": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "meta/muse-ember-1.1:free"
+  ],
+  "stages": {
+    "181d-free-chain-discovery": {
+      "pass": true,
+      "elapsed_ms": 23064
+    },
+    "181e-primary-cache": {
+      "pass": true,
+      "elapsed_ms": 1716
+    },
+    "181f-real-fallback": {
+      "pass": true,
+      "elapsed_ms": 3199
+    },
+    "181g-routed-tool": {
+      "pass": true,
+      "elapsed_ms": 3546
+    },
+    "181h-live-before-after": {
+      "pass": true,
+      "elapsed_ms": 100576
+    }
+  },
+  "probe_limit": 5,
+  "bounded_provider_attempts": 22,
+  "provider_attempt_limit": 40,
+  "logged_requests": 20,
+  "models": {
+    "nvidia/nemotron-3.5-super-vl:free": 15,
+    "meta/muse-ember-1.1:free": 5
+  },
+  "known_cost_usd": 0.0,
+  "unknown_logged_costs": 0,
+  "cost_scope": "logged requests only; unsuccessful unlogged attempts may be absent",
+  "router_policy": "free-only unchanged; candidate chain is not committed"
+}

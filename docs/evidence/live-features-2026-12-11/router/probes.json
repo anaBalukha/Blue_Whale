@@ -1,0 +1,24 @@
+[
+  {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "pass": true,
+    "cost_usd": 0.0
+  },
+  {
+    "model": "google/gemma-4-26b-a4b-it:free",
+    "pass": false,
+    "error_type": "ProviderUnavailable",
+    "retryable": true
+  },
+  {
+    "model": "liquid/lfm-3-1.7b:free",
+    "pass": false,
+    "error_type": "ProviderUnavailable",
+    "retryable": true
+  },
+  {
+    "model": "meta/muse-ember-1.1:free",
+    "pass": true,
+    "cost_usd": 0.0
+  }
+]

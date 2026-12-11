@@ -22,11 +22,11 @@ CHAINS = {
     "chat": [
         os.environ.get(
             "BLUE_WHALE_ROUTER_PRIMARY",
-            "baidu/ernie-5.5-flash-preview:free",
+            "nvidia/nemotron-3.5-super-vl:free",
         ),
         os.environ.get(
             "BLUE_WHALE_ROUTER_FALLBACK",
-            "nvidia/nemotron-3.5-super-vl:free",
+            "meta/muse-ember-1.1:free",
         ),
     ],
 }

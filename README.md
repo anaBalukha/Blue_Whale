@@ -61,8 +61,6 @@ See [tool contracts](docs/tool-contracts.md) and
 
 - Durable conversation persistence and production authentication.
 - Verified automatic natural-language state recovery.
-- Successful remote live golden evaluation.
-- Live model-driven planning, routing and streaming verification.
 - Natural-language drift, recovery and consistency evaluation.
 - Production deployment.
 - Multimodal validation corrections and live image verification.
@@ -215,8 +213,11 @@ and [streaming evaluation](docs/streaming-eval.md).
 - [Retrieval tuning decision](docs/decisions/003-offline-multidoc-g3.md)
 
 Three earlier local live evaluations recorded 9/10 passing cases.
-Subsequent remote live verification was interrupted by provider
-failures. See [Milestone 2 audit](docs/audit.md).
+Subsequent remote live verification was initially interrupted by provider
+failures. After PRs #95 and #96, the local and remote live golden runs
+each passed 7/10 on December 11, 2026.
+[Remote run](https://github.com/anaBalukha/Blue_Whale/actions/runs/48681875571).
+See [Milestone 2 audit](docs/audit.md).
 
 ### Regression and streaming evidence
 
@@ -267,8 +268,10 @@ individual HW2 tools.
 - [Golden cases](evals/tools/lab5-team.yaml)
 - [Verification evidence](docs/lab5-team-tool-evidence.md)
 
-Offline verification passed. External MCP host and live
-model-driven verification of this new tool remain pending.
+Offline verification passed. A local stdio MCP client and live
+model-driven tool conversation were demonstrated on December 11, 2026.
+[Evidence](docs/evidence/live-features-2026-12-11/README.md).
+Third-party MCP host integration remains unverified.
 
 The tool may perform an additional model generation call
 in live mode. Citation checks validate citation structure
@@ -323,4 +326,6 @@ The session and planner implementation is verified offline.
 The team approved the combined integration, which was
 merged into main through PR #83 at commit c7989698.
 Main CI passed all 399 product tests and 10 golden cases.
-Live-model verification remains outstanding.
+Live demonstrations of temporary memory, supervised confirmation,
+streaming, and the free router were recorded on December 11, 2026.
+[Evidence and limitations](docs/evidence/live-features-2026-12-11/README.md).
