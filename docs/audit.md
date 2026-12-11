@@ -898,3 +898,57 @@ See [complete reviewed comparison](evidence/a2-reviewed-2026-12-11/README.md).
 
 This evidence is AI-assisted and does not replace the
 outstanding independent human assessment.
+
+## December 12 Lab 10 guard and repository verification
+
+The required Lab 10 guard and its tests were merged through
+[PR #107](https://github.com/anaBalukha/Blue_Whale/pull/107)
+at commit d57c2bf, following Ana's approval.
+
+- Targeted integration tests: 88/88.
+- Full offline product regression: 502/502.
+- Offline golden evaluation: 10/10.
+- [Successful main CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48897177554).
+- [Guard implementation and limitations](guard.md).
+
+The guard checks required secrets at live HTTP startup,
+preserves the existing shared request budget, and fences
+external textual data at the documented model boundaries.
+
+Existing tool validation, session isolation and human
+confirmation remain authoritative.
+
+### Repository security
+
+Gitleaks 8.30.1 returned exit code 0 when scanning Git
+history reachable from local references.
+
+Only .env.example appeared in the historical environment-file
+inventory. The repository is non-shallow and .env is ignored.
+
+See [repository security verification](evidence/repository-security-2026-12-12.md).
+
+### B2 evidence clarification
+
+The existing finding regression remains documented in
+tests/test_indirect_injection.py.
+
+The historical red commit 02fdbd4 and corrected commit
+a382751 have recorded local regression results.
+No remote workflow run was found for those exact commits.
+
+The corrected implementation subsequently passed remote CI
+and was merged through PR #76.
+
+The A1 failed CI run is separate evidence and must not
+be represented as the B2 red run.
+
+### Remaining requirements
+
+- Independent A2 human assessment.
+- Actual B1 collaborative exercise and its red-team sheet.
+- Final B2 selection and evidence following that exercise.
+- Lab 10 milestone tag.
+- Live verification after guard integration.
+- Logged-out submission-link verification.
+- Final team submission.
