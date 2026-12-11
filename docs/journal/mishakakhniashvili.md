@@ -359,3 +359,44 @@ Additional live verification attempts encountered HTTP 404 and HTTP 429 errors. 
 This experience reinforced the importance of reproducible offline tests, honest reporting of limitations and separating application correctness from model quality.
 
 Independent human assessment, the complete team red-team exercise and final shared integration approval remain outstanding.
+
+## Week 10 Follow-up - Least-Privilege Guard
+
+**December 12, 2026**
+
+I used ChatGPT to prepare the Lab 10 guard integration
+and executed the implementation and regression tests locally.
+
+Instead of replacing the existing request limiter, we
+preserved it and integrated the required guard interface.
+
+The initial tool-result fencing change caused an existing
+streaming test to fail because it expected raw JSON.
+We updated the test to check the fenced format while
+retaining the original drift-result assertion.
+
+The final implementation passed 502 product tests and
+all ten offline golden cases. Ana approved PR #107.
+
+The subsequent remote live evaluation passed 7/10,
+matching the previous live result without weakening
+the golden requirements.
+
+I also checked the repository history using Gitleaks
+8.30.1. The scanner returned exit code zero.
+
+The important distinction is that prompt fencing is
+a precaution, not an authorization guarantee.
+Application-level validation and human confirmation
+remain necessary.
+
+Next time, I would define the provider-message contract
+before introducing changes to prompt boundaries.
+
+Evidence:
+- https://github.com/anaBalukha/Blue_Whale/pull/107
+- https://github.com/anaBalukha/Blue_Whale/pull/108
+- https://github.com/anaBalukha/Blue_Whale/actions/runs/48898875202
+
+The independent A2 assessment and actual collaborative
+safety exercise remain outstanding.
