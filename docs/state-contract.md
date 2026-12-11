@@ -2,7 +2,7 @@
 
 Status: Lab 6 integration agreed by the team and verified offline.
 Merged into main through PR #83 at commit c7989698.
-Live demonstration remains outstanding.
+A scoped live demonstration was recorded on December 11, 2026.
 Decision: docs/decisions/004-lab678-integration.md.
 
 | What we remember | Why | Scope | Lifetime | Written when | Deleted by | Where it lives |
@@ -117,8 +117,8 @@ The Lab 7 planner and confirmation endpoint have now
 been implemented and verified offline. Checkpoint writes
 require a pending proposal and a separate confirmation.
 
-Live streaming verification and terminal memory controls
-remain outstanding. HTTP memory controls are implemented.
+Live HTTP streaming and session-memory recall, bounded retention and
+deletion were demonstrated. Terminal memory controls remain outstanding.
 
 ## Lab 7 integration follow-up
 
@@ -137,3 +137,10 @@ The application revision check prevents a planning request
 started before deletion from parking an outdated proposal.
 
 See docs/agent-contract.md and tests/test_planner.py.
+
+## December 11 live evidence
+
+A local in-process HTTP client using real model calls recalled a synthetic
+project codename, retained exchange counts 1/2/2, and cleared memory.
+This is a scoped demonstration, not a production privacy guarantee.
+See [session evidence](evidence/live-features-2026-12-11/sessions/180a-live-session-memory.json).

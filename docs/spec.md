@@ -1,6 +1,6 @@
 # Spec · Blue Whale
 
-*Living specification. Spec Keeper: @lexokodavs. Backup: @mishakakhniashvili. Updated 2026-12-09. Original product requirements and success criteria remain unchanged.*
+*Living specification. Spec Keeper: @lexokodavs. Backup: @mishakakhniashvili. Updated 2026-12-11. Original product requirements and success criteria remain unchanged.*
 
 ## Problem
 
@@ -236,8 +236,9 @@ Streaming, embeddings, grounded generation, multimodal
 extraction and the independent judge retain their existing
 specialized gateways.
 
-Universal routing and live provider verification remain
-outstanding. Paid fallback must not be introduced silently.
+Selected free-router demonstrations and measurements passed on December 11.
+Universal routing and full fallback tool compatibility remain outstanding.
+Paid fallback must not be introduced silently.
 
 See docs/fallback-plan.md and docs/measurements.md.
 
@@ -294,13 +295,39 @@ The structured benchmark passed 50/50 synthetic decision
 comparison cases. It does not establish end-to-end
 natural-language conversation drift accuracy.
 
-Recovery and post-recovery consistency remain unverified.
+The separate bounded decision-summary recovery path was merged in PR #98.
+The first real-model pilot measured 46/50 detection, 10/20 recovery,
+and 9/10 follow-up consistency. The second measured 50/50, 20/20,
+and 20/20, respectively, on the same development cases.
+These are templated decision-extraction and structured-summary results,
+not a held-out conversation evaluation or proof of automatic ordinary
+chat recovery. See docs/recovery.md. Original targets are unchanged.
 
 Three earlier local live evaluations passed 9/10 cases.
-Successful remote live evaluation and live verification
-of the expanded corpus remain outstanding.
+After PRs #95 and #96, local and remote live golden runs each passed
+7/10 against the unchanged 0.70 threshold on December 11, 2026.
+Remote run: https://github.com/anaBalukha/Blue_Whale/actions/runs/48681875571.
 
 Independent human assessment and final team security
 verification remain outstanding.
 
 No offline result is represented as real-model quality.
+
+## December 11 verification update
+
+The December 9 status table above remains a historical checkpoint.
+PRs #95-98 add structured grounding, controlled live CI, free-router
+defaults and a bounded recovery pilot. At main commit aa331bf, 438
+product tests passed locally and main offline CI succeeded. The latest
+local offline golden control passed 10/10 with 40 indexed chunks.
+
+Live execution was demonstrated for RAG, local stdio MCP, function
+calling, HTTP SSE, temporary session memory and supervised planning.
+The planner used an injected paid gateway with genuine separate human
+confirmation. Free-router public help, caching and a restricted routed
+tool call were demonstrated separately. Full semantic grounding and
+fallback tool compatibility are not established.
+
+Evidence: docs/evidence/live-features-2026-12-11/README.md and
+docs/recovery.md. The original acceptance criteria remain unchanged;
+full automatic state tracking and ordinary-chat recovery remain incomplete.

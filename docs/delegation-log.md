@@ -1037,3 +1037,24 @@ delegation experiences have been fabricated.
 
 This entry was added during the December 9 audit,
 not during the original labs.
+
+## December 11 repository review follow-up
+
+This records verified repository outcomes, not reconstructed pre-code
+plan approvals or private reviewer activity. AI assistance was used in
+preparing changes, tests and experiment instructions. The actual human
+operator ran the local experiments; human checkpoint confirmation was
+recorded separately from model output.
+
+| Work | PR | Approval | Merge | Main CI |
+|---|---|---|---|---|
+| Structured claim grounding | #95 | anaBalukha | 4ba9af1 | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48681155770) |
+| Controlled manual live evaluation | #96 | anaBalukha | 07ea8dd | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48681779217) |
+| Free router and live feature evidence | #97 | anaBalukha | 8117efe | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48687080862) |
+| Bounded recovery pilot | #98 | anaBalukha | aa331bf | [CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48690384327) |
+
+The first prompt-only grounding experiment and first recovery pilot did
+not meet their thresholds. Subsequent results and limitations are preserved
+in the audit, recovery documentation and live feature evidence. These
+reviews do not establish independent judge assessment or a completed
+three-person safety exercise.
