@@ -130,6 +130,7 @@ The core team drift-recovery function (`src/drift_core.py`) accepts `state`, `ca
   1. Contradictions between candidate output and established state are successfully flagged.
   2. Explicit user changes override established state and candidate suggestions.
   3. Malformed inputs return structured error handling.
+- **Cost verification (shared by criteria 1–3; added 2026-12-11):** the first slice is a deterministic comparison that imports only the Python standard library and makes **no model call**: 0 requests, 0 tokens, so 1,000 comparisons × $0 = **$0** model-provider cost (local compute excluded). Checkable: with `OPENROUTER_API_KEY` unset and outbound network disabled, `python -m pytest -q tests/test_drift_core.py` passes and the `python -m src.drift_core` example in `AGENTS.md` returns `"status": "drift"`. This covers only the first slice. Recovery and other model-backed paths are estimated separately under "Napkin math" (a planning estimate, not a measurement). No latency target is set for the first slice, and none was measured.
 - **Authority Order:** Latest explicit user change > confirmed checkpoint > older unsuperseded user decision > AI assumptions. AI summaries must never override explicit user changes.
 
 ## Tool layer (Lab 5 / HW2)
