@@ -51,11 +51,57 @@ Model identifiers above document code defaults.
 They do not establish current provider availability,
 model capabilities or pricing.
 
-Successful remote live evaluation remains outstanding.
-The golden-live workflow is temporarily disabled to
-avoid further unsuccessful API requests.
+### Approved live configuration
 
-Do not enable live execution without operator approval.
+The team uses the following explicit model overrides
+for controlled live verification:
+
+| Purpose | Model |
+|---|---|
+| Generation | openai/gpt-4o-mini |
+| Embeddings | openai/text-embedding-3-small |
+| Independent judge | google/gemini-2.5-flash-lite |
+
+All three models were exercised in local live evaluations
+on December 11, 2026.
+
+The structured grounding implementation achieved 7/10
+against the unchanged 0.70 golden threshold in one
+local live run.
+
+For an authorized local live evaluation:
+
+    export BLUE_WHALE_OFFLINE=0
+    export BLUE_WHALE_MIN_SCORE=0.30
+    export BLUE_WHALE_MODEL=openai/gpt-4o-mini
+    export BLUE_WHALE_EMBED_MODEL=openai/text-embedding-3-small
+    export BLUE_WHALE_JUDGE_MODEL=google/gemini-2.5-flash-lite
+    unset BLUE_WHALE_ROUTER_PRIMARY
+    unset BLUE_WHALE_ROUTER_FALLBACK
+
+Configure OPENROUTER_API_KEY securely in the process
+environment before making live requests.
+
+These overrides do not change the existing free-only
+Lab 8 router policy.
+
+### Remote live execution
+
+The golden-live workflow uses manual workflow_dispatch
+only and executes its job on main only.
+
+Ordinary push and pull-request CI remains offline.
+Paid live evaluations are not triggered automatically.
+
+An authorized operator must explicitly initiate each
+live evaluation and monitor provider expenditure.
+
+Successful remote live evaluation under this configuration
+remains to be verified.
+
+Live evaluation artifacts contain answers and judge
+results. Use only approved synthetic project inputs
+and preserve independent human-review blindness.
 
 ## Credential and data safety
 
