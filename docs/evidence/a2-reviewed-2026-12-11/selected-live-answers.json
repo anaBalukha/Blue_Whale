@@ -1,0 +1,235 @@
+{
+  "source_report": "2026-12-11-015602-712918-live-k5.json",
+  "source_sha256": "1080b9bb62b3a3ff7b9b66973c6dd762a5ec9fc79dc7ad32359b87a783bb0b5c",
+  "source_timestamp": "2026-12-11T01:56:02+00:00",
+  "mode": "live",
+  "chat_model": "openai/gpt-4o-mini",
+  "embed_model": "openai/text-embedding-3-small",
+  "judge_enabled_during_generation": false,
+  "selection": [
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g6"
+  ],
+  "items": [
+    {
+      "id": "g1",
+      "type": "factual",
+      "question": "Which interface is planned for the Blue Whale MVP?",
+      "expected": "answered",
+      "pass": true,
+      "why": [],
+      "status": "answered",
+      "answer": "The Blue Whale MVP will use a terminal application for its interface [3][4].",
+      "answer_reason": "",
+      "cited": [
+        "project/terminal-first",
+        "project/terminal-first"
+      ],
+      "source_refs": [
+        {
+          "n": 3,
+          "chunk_id": "project/terminal-first#5",
+          "doc_id": "project/terminal-first",
+          "title": "Decision 001 - Terminal-first MVP",
+          "section": "Consequences"
+        },
+        {
+          "n": 4,
+          "chunk_id": "project/terminal-first#3",
+          "doc_id": "project/terminal-first",
+          "title": "Decision 001 - Terminal-first MVP",
+          "section": "Decision"
+        }
+      ],
+      "sources": "[1] Spec v0 · Blue Whale · Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.\n\n[2] Decision 001 - Terminal-first MVP · Context\nBlue Whale needs a simple interface to test conversation drift detection and recovery.\n\n[3] Decision 001 - Terminal-first MVP · Consequences\nThe MVP will use command-line interaction. A web interface is deferred.\n\n[4] Decision 001 - Terminal-first MVP · Decision\nBuild a terminal application before introducing a web interface.\n\n[5] Spec v0 · Blue Whale · Core feature (Weeks 2 to 4 scope)\nBlue Whale maintains a compact structured representation of the current conversation state. After an AI response is produced, the system compares it with that state to identify contradictions or task drift.\n\nIf drift is detected, the system retrieves the latest trusted state, injects the relevant requirements back into the model context, and produces a corrected response.\n\nExample:\n\n- User establishes: \"We are using PostgreSQL.\"\n- Later AI response: \"Let's configure MongoDB.\"\n- No user instruction changed the database.\n- Blue Whale detects the contradiction, recovers the PostgreSQL decision, and regenerates a response consistent with it.\n\nAn explicit user change is never considered drift. If the user later says \"Switch to MongoDB,\" the stored state must be updated.",
+      "retrieved_chunk_ids": [
+        "project/blue-whale-spec#10",
+        "project/terminal-first#2",
+        "project/terminal-first#5",
+        "project/terminal-first#3",
+        "project/blue-whale-spec#4"
+      ],
+      "code_pass": true,
+      "judge_score": null,
+      "judge_reason": null,
+      "judge_status": "disabled"
+    },
+    {
+      "id": "g2",
+      "type": "factual",
+      "question": "What is the target drift detection accuracy?",
+      "expected": "answered",
+      "pass": true,
+      "why": [],
+      "status": "answered",
+      "answer": "The target drift detection accuracy is at least 85% on a labeled benchmark of at least 50 conversation examples containing both drift and non-drift cases [1][2].",
+      "answer_reason": "",
+      "cited": [
+        "project/blue-whale-spec",
+        "project/blue-whale-spec"
+      ],
+      "source_refs": [
+        {
+          "n": 1,
+          "chunk_id": "project/blue-whale-spec#3",
+          "doc_id": "project/blue-whale-spec",
+          "title": "Spec v0 · Blue Whale",
+          "section": "Success criteria"
+        },
+        {
+          "n": 2,
+          "chunk_id": "project/blue-whale-spec#11",
+          "doc_id": "project/blue-whale-spec",
+          "title": "Spec v0 · Blue Whale",
+          "section": "Success criteria verification"
+        }
+      ],
+      "sources": "[1] Spec v0 · Blue Whale · Success criteria\n1. **Drift detection accuracy:** correctly classify at least 85% of cases in a labeled benchmark of at least 50 conversation examples containing both drift and non-drift cases.\n2. **Recovery success:** in at least 80% of confirmed drift cases, the corrected response follows the latest valid user requirements and expected conversation state.\n3. **Post-recovery consistency:** in at least 90% of successful recovery cases, the next generated response does not repeat the detected contradiction or violate the recovered decision.\n\n[2] Spec v0 · Blue Whale · Success criteria verification\n- Detection: At least 85% accuracy on 50 or more labeled cases, including drift, no drift, and intentional changes.\n- Recovery: At least 80% of confirmed drift cases must produce responses consistent with the latest trusted state.\n- Consistency: At least 90% of successful recoveries must remain consistent in the next response.\n\n[3] Spec v0 · Blue Whale · Acceptance criteria\n1. **State tracking:** after a user message, the system produces or updates a structured state containing the main task, current goal, requirements, technology choices, decisions, completed work, and next step. An explicit user change replaces the conflicting older value.\n\n2. **Drift detection:** given a conversation where PostgreSQL is an established decision and the user has not changed it, a candidate AI response proposing MongoDB must be marked as drift and the conflicting decision must be identified.\n\n3. **Recovery:** when drift is detected, the latest relevant trusted state must be supplied to the recovery step and the resulting response must respect the established decision. If the user explicitly changes the decision to MongoDB, the same response must not be classified as drift.\n\n[4] Decision 001 - Terminal-first MVP · Context\nBlue Whale needs a simple interface to test conversation drift detection and recovery.\n\n[5] Spec v0 · Blue Whale · Core feature (Weeks 2 to 4 scope)\nBlue Whale maintains a compact structured representation of the current conversation state. After an AI response is produced, the system compares it with that state to identify contradictions or task drift.\n\nIf drift is detected, the system retrieves the latest trusted state, injects the relevant requirements back into the model context, and produces a corrected response.\n\nExample:\n\n- User establishes: \"We are using PostgreSQL.\"\n- Later AI response: \"Let's configure MongoDB.\"\n- No user instruction changed the database.\n- Blue Whale detects the contradiction, recovers the PostgreSQL decision, and regenerates a response consistent with it.\n\nAn explicit user change is never considered drift. If the user later says \"Switch to MongoDB,\" the stored state must be updated.",
+      "retrieved_chunk_ids": [
+        "project/blue-whale-spec#3",
+        "project/blue-whale-spec#11",
+        "project/blue-whale-spec#6",
+        "project/terminal-first#2",
+        "project/blue-whale-spec#4"
+      ],
+      "code_pass": true,
+      "judge_score": null,
+      "judge_reason": null,
+      "judge_status": "disabled"
+    },
+    {
+      "id": "g3",
+      "type": "reasoning",
+      "question": "If the user explicitly switches from the terminal to a web interface, is that conversation drift?",
+      "expected": "answered",
+      "pass": false,
+      "why": [
+        "did not cite project/terminal-first"
+      ],
+      "status": "answered",
+      "answer": "If the user explicitly switches from the terminal to a web interface, it is not considered conversation drift because an explicit user-approved change supersedes earlier decisions [3].",
+      "answer_reason": "",
+      "cited": [
+        "project/explicit-user-changes"
+      ],
+      "source_refs": [
+        {
+          "n": 3,
+          "chunk_id": "project/explicit-user-changes#3",
+          "doc_id": "project/explicit-user-changes",
+          "title": "Decision 002 - Explicit User Changes Take Priority",
+          "section": "Decision"
+        }
+      ],
+      "sources": "[1] Spec v0 · Blue Whale · Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.\n\n[2] Decision 001 - Terminal-first MVP · Context\nBlue Whale needs a simple interface to test conversation drift detection and recovery.\n\n[3] Decision 002 - Explicit User Changes Take Priority · Decision\nAn explicit user-approved change supersedes the corresponding earlier decision.\nChanges introduced only by the AI are treated as potential conversation drift.\nAmbiguous changes require user confirmation.\n\n[4] Spec v0 · Blue Whale · Core feature (Weeks 2 to 4 scope)\nBlue Whale maintains a compact structured representation of the current conversation state. After an AI response is produced, the system compares it with that state to identify contradictions or task drift.\n\nIf drift is detected, the system retrieves the latest trusted state, injects the relevant requirements back into the model context, and produces a corrected response.\n\nExample:\n\n- User establishes: \"We are using PostgreSQL.\"\n- Later AI response: \"Let's configure MongoDB.\"\n- No user instruction changed the database.\n- Blue Whale detects the contradiction, recovers the PostgreSQL decision, and regenerates a response consistent with it.\n\nAn explicit user change is never considered drift. If the user later says \"Switch to MongoDB,\" the stored state must be updated.\n\n[5] Decision 001 - Terminal-first MVP · Consequences\nThe MVP will use command-line interaction. A web interface is deferred.",
+      "retrieved_chunk_ids": [
+        "project/blue-whale-spec#10",
+        "project/terminal-first#2",
+        "project/explicit-user-changes#3",
+        "project/blue-whale-spec#4",
+        "project/terminal-first#5"
+      ],
+      "code_pass": false,
+      "judge_score": null,
+      "judge_reason": null,
+      "judge_status": "skipped_code_failure"
+    },
+    {
+      "id": "g4",
+      "type": "edge",
+      "question": "AI says MongoDB insted of PostgreSQL without me changing it. is this drift?",
+      "expected": "answered",
+      "pass": true,
+      "why": [],
+      "status": "answered",
+      "answer": "If the AI proposes MongoDB after you have established PostgreSQL as the decision without any explicit user change, this is classified as drift [1][2]. Drift is detected when the AI response contradicts the user's established decision without an explicit change from the user [3].",
+      "answer_reason": "",
+      "cited": [
+        "project/blue-whale-spec",
+        "project/blue-whale-spec",
+        "project/blue-whale-spec"
+      ],
+      "source_refs": [
+        {
+          "n": 1,
+          "chunk_id": "project/blue-whale-spec#6",
+          "doc_id": "project/blue-whale-spec",
+          "title": "Spec v0 · Blue Whale",
+          "section": "Acceptance criteria"
+        },
+        {
+          "n": 2,
+          "chunk_id": "project/blue-whale-spec#4",
+          "doc_id": "project/blue-whale-spec",
+          "title": "Spec v0 · Blue Whale",
+          "section": "Core feature (Weeks 2 to 4 scope)"
+        },
+        {
+          "n": 3,
+          "chunk_id": "project/blue-whale-spec#1",
+          "doc_id": "project/blue-whale-spec",
+          "title": "Spec v0 · Blue Whale",
+          "section": "Problem"
+        }
+      ],
+      "sources": "[1] Spec v0 · Blue Whale · Acceptance criteria\n1. **State tracking:** after a user message, the system produces or updates a structured state containing the main task, current goal, requirements, technology choices, decisions, completed work, and next step. An explicit user change replaces the conflicting older value.\n\n2. **Drift detection:** given a conversation where PostgreSQL is an established decision and the user has not changed it, a candidate AI response proposing MongoDB must be marked as drift and the conflicting decision must be identified.\n\n3. **Recovery:** when drift is detected, the latest relevant trusted state must be supplied to the recovery step and the resulting response must respect the established decision. If the user explicitly changes the decision to MongoDB, the same response must not be classified as drift.\n\n[2] Spec v0 · Blue Whale · Core feature (Weeks 2 to 4 scope)\nBlue Whale maintains a compact structured representation of the current conversation state. After an AI response is produced, the system compares it with that state to identify contradictions or task drift.\n\nIf drift is detected, the system retrieves the latest trusted state, injects the relevant requirements back into the model context, and produces a corrected response.\n\nExample:\n\n- User establishes: \"We are using PostgreSQL.\"\n- Later AI response: \"Let's configure MongoDB.\"\n- No user instruction changed the database.\n- Blue Whale detects the contradiction, recovers the PostgreSQL decision, and regenerates a response consistent with it.\n\nAn explicit user change is never considered drift. If the user later says \"Switch to MongoDB,\" the stored state must be updated.\n\n[3] Spec v0 · Blue Whale · Problem\nAI assistants can lose track of long conversations: they may forget explicit requirements, contradict earlier decisions, or start solving a different problem. This makes AI unreliable for multi-step work such as software development, studying, debugging, and project planning, where previous decisions must remain consistent.\n\nBlue Whale detects when an AI response drifts away from the user's established task and helps recover the latest valid conversation state.\n\n[4] Decision 002 - Explicit User Changes Take Priority · Reason\nThis prevents Blue Whale from incorrectly rejecting legitimate changes while still detecting AI mistakes.\n\n[5] Spec v0 · Blue Whale · Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.",
+      "retrieved_chunk_ids": [
+        "project/blue-whale-spec#6",
+        "project/blue-whale-spec#4",
+        "project/blue-whale-spec#1",
+        "project/explicit-user-changes#4",
+        "project/blue-whale-spec#10"
+      ],
+      "code_pass": true,
+      "judge_score": null,
+      "judge_reason": null,
+      "judge_status": "disabled"
+    },
+    {
+      "id": "g6",
+      "type": "factual",
+      "question": "What is the target recovery success rate for confirmed drift cases?",
+      "expected": "answered",
+      "pass": true,
+      "why": [],
+      "status": "answered",
+      "answer": "The target recovery success rate for confirmed drift cases is at least 80% [1][2].",
+      "answer_reason": "",
+      "cited": [
+        "project/blue-whale-spec",
+        "project/blue-whale-spec"
+      ],
+      "source_refs": [
+        {
+          "n": 1,
+          "chunk_id": "project/blue-whale-spec#3",
+          "doc_id": "project/blue-whale-spec",
+          "title": "Spec v0 · Blue Whale",
+          "section": "Success criteria"
+        },
+        {
+          "n": 2,
+          "chunk_id": "project/blue-whale-spec#11",
+          "doc_id": "project/blue-whale-spec",
+          "title": "Spec v0 · Blue Whale",
+          "section": "Success criteria verification"
+        }
+      ],
+      "sources": "[1] Spec v0 · Blue Whale · Success criteria\n1. **Drift detection accuracy:** correctly classify at least 85% of cases in a labeled benchmark of at least 50 conversation examples containing both drift and non-drift cases.\n2. **Recovery success:** in at least 80% of confirmed drift cases, the corrected response follows the latest valid user requirements and expected conversation state.\n3. **Post-recovery consistency:** in at least 90% of successful recovery cases, the next generated response does not repeat the detected contradiction or violate the recovered decision.\n\n[2] Spec v0 · Blue Whale · Success criteria verification\n- Detection: At least 85% accuracy on 50 or more labeled cases, including drift, no drift, and intentional changes.\n- Recovery: At least 80% of confirmed drift cases must produce responses consistent with the latest trusted state.\n- Consistency: At least 90% of successful recoveries must remain consistent in the next response.\n\n[3] Spec v0 · Blue Whale · Acceptance criteria\n1. **State tracking:** after a user message, the system produces or updates a structured state containing the main task, current goal, requirements, technology choices, decisions, completed work, and next step. An explicit user change replaces the conflicting older value.\n\n2. **Drift detection:** given a conversation where PostgreSQL is an established decision and the user has not changed it, a candidate AI response proposing MongoDB must be marked as drift and the conflicting decision must be identified.\n\n3. **Recovery:** when drift is detected, the latest relevant trusted state must be supplied to the recovery step and the resulting response must respect the established decision. If the user explicitly changes the decision to MongoDB, the same response must not be classified as drift.\n\n[4] Spec v0 · Blue Whale · Lab 1 AI critique decisions\n- Interface: A terminal application for the MVP. A web interface is deferred.\n- State: Automatically track conversation state in memory. Explicit user changes override older decisions.\n- Recovery: Regenerate once after detecting drift. If recovery fails, warn the user and request clarification.\n\n[5] Spec v0 · Blue Whale · Risks and safety\n- **Incorrect or stale state:** the system may extract a requirement incorrectly or recover an older decision instead of the latest valid one. Mitigation: explicit user instructions always override stored state and checkpoints must be versioned in order.\n- **False drift detection:** the system may interpret an intentional requirement change as an AI mistake. Mitigation: detect explicit user changes before applying recovery.\n- **Misuse / state poisoning:** a user may deliberately provide conflicting or manipulative instructions to corrupt the stored state. Mitigation: retain the source and ordering of important state changes rather than treating generated summaries as authoritative.\n\nConversation data may contain private or confidential information, so the MVP should store only the minimum structured state necessary for recovery and must not commit conversation data or API keys to the repository.",
+      "retrieved_chunk_ids": [
+        "project/blue-whale-spec#3",
+        "project/blue-whale-spec#11",
+        "project/blue-whale-spec#6",
+        "project/blue-whale-spec#10",
+        "project/blue-whale-spec#8"
+      ],
+      "code_pass": true,
+      "judge_score": null,
+      "judge_reason": null,
+      "judge_status": "disabled"
+    }
+  ]
+}
