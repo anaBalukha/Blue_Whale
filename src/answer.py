@@ -16,13 +16,13 @@ from dataclasses import dataclass, field, asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from .citation_text import sentence_units, has_end_citation
 from .index import Index
 from .privacy import append_log
 from .source_security import suspicious_source
-from .llm import complete_json, embed_model_name
+from .llm import OFFLINE, complete_json, embed_model_name
 from .retrieve import Hit, hybrid
 
 # Below this cosine score nothing retrieved is about the question. Tune it on your golden set.
@@ -56,6 +56,129 @@ SOURCES:
 {sources}
 
 QUESTION: {question}"""
+
+
+class Claim(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    text: str
+    source_numbers: list[int]
+
+
+class StructuredReply(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+    grounded: bool
+    claims: list[Claim]
+
+
+class InvalidGroundedReply(ValueError):
+    """The model returned an invalid grounding structure."""
+
+
+STRUCTURED_INSTRUCTIONS = """Return structured claims.
+Each claim must contain exactly one complete sentence.
+Each claim must have at least one supporting source number.
+Do not put citation markers inside the claim text.
+Use the source_numbers field instead.
+
+Answer the question directly and completely.
+Do not add unsupported introductions or conclusions.
+When combining relevant rules or decisions, reference
+each retrieved document that actually supports the claim.
+
+Preserve relevant numerical limits, conditions,
+exceptions and required follow-up actions.
+Do not cite unrelated documents.
+
+If the sources are insufficient, return grounded=false
+and an empty claims list."""
+
+
+def render_structured_reply(raw: dict) -> Reply:
+    try:
+        result = StructuredReply.model_validate(raw)
+    except ValidationError:
+        raise InvalidGroundedReply(
+            "invalid structured reply schema"
+        ) from None
+
+    if not result.grounded:
+        return Reply(
+            answer="",
+            citations=[],
+            grounded=False,
+        )
+
+    if not result.claims:
+        raise InvalidGroundedReply("no grounded claims")
+
+    sentences = []
+    citations = set()
+
+    for claim in result.claims:
+        text = claim.text.strip()
+
+        if (
+            not text
+            or not re.search(r"\w", text)
+            or "[" in text
+            or "]" in text
+            or "\n" in text
+            or len(list(sentence_units(text))) != 1
+        ):
+            raise InvalidGroundedReply(
+                "claim must contain one plain-text sentence"
+            )
+
+        if not claim.source_numbers:
+            raise InvalidGroundedReply(
+                "claim has no supporting sources"
+            )
+
+        if any(n < 1 for n in claim.source_numbers):
+            raise InvalidGroundedReply(
+                "invalid supporting source number"
+            )
+
+        numbers = sorted(set(claim.source_numbers))
+        markers = "".join(f"[{n}]" for n in numbers)
+
+        sentences.append(
+            f"{text.rstrip('.!?')} {markers}."
+        )
+
+        citations.update(numbers)
+
+    return Reply(
+        answer=" ".join(sentences),
+        citations=sorted(citations),
+        grounded=True,
+    )
+
+
+def generate_grounded_reply(prompt, *, schema):
+    # Preserve the established deterministic offline path.
+    if OFFLINE:
+        return complete_json(prompt, schema=schema)
+
+    old = (
+        "End every sentence with the number of the "
+        "source it came from, like [2]."
+    )
+
+    live_prompt = prompt.replace(
+        old,
+        STRUCTURED_INSTRUCTIONS,
+        1,
+    )
+
+    raw = complete_json(
+        live_prompt,
+        schema=StructuredReply.model_json_schema(),
+    )
+
+    return render_structured_reply(raw).model_dump()
 
 
 @dataclass
@@ -106,7 +229,7 @@ def cite(hits: list[Hit], citations: list[int]) -> list[dict]:
             for n in sorted(set(citations)) if 1 <= n <= len(hits)]
 
 
-def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=complete_json,
+def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=generate_grounded_reply,
            check: bool = True) -> Answer:
     hits = retrieve(index, question, k=k)
     def done(result: Answer) -> Answer:
@@ -122,8 +245,16 @@ def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=complet
     ):
         return done(refuse("suspicious instructions in retrieved source"))
 
-    raw = llm(PROMPT.format(sources=format_sources(hits), question=question),
-              schema=Reply.model_json_schema())
+    try:
+        raw = llm(
+            PROMPT.format(
+                sources=format_sources(hits),
+                question=question,
+            ),
+            schema=Reply.model_json_schema(),
+        )
+    except InvalidGroundedReply as exc:
+        return done(refuse(str(exc)))
     reply = Reply.model_validate(raw)                          # the shape, checked
     if not reply.grounded:                                     # 2 · the model says no
         return done(refuse("model: sources do not answer it"))
