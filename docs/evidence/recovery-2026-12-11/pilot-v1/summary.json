@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-12-11T01:13:29.064832+00:00",
+  "base_commit": "8117efec7ec186dd64c461752e8196488bc76093",
+  "scope": "Templated natural-language decision extraction; structured regeneration and structured follow-up. Not unrestricted natural-language chat or a production reliability measurement.",
+  "implementation_sha256": "fb6fad9a112a79548d6e954c4abcd1d0e968d0c2ff52c06aee7727eaac2b75fc",
+  "dataset_sha256": "45264680c9fd45db747f26000e67df5bb952773bd9461df0b7e33b0b33d5a9b7",
+  "model": "openai/gpt-4o-mini",
+  "complete": true,
+  "aborted": null,
+  "total": 50,
+  "detection_correct": 46,
+  "exact_detection_and_conflicts": 46,
+  "labeled_drift_cases": 20,
+  "recovered": 10,
+  "consistent_follow_up": 9,
+  "metrics": {
+    "detection": 0.92,
+    "recovery": 0.5,
+    "consistency": 0.9
+  },
+  "targets": {
+    "detection": 0.85,
+    "recovery": 0.8,
+    "consistency": 0.9
+  },
+  "provider_attempts": 82,
+  "logged_requests": 82,
+  "known_cost_usd": 0.00388575,
+  "unknown_logged_costs": 0,
+  "models": {
+    "openai/gpt-4o-mini": 82
+  },
+  "pilot_targets_met": false
+}
