@@ -881,3 +881,20 @@ accepted AI-assisted assessment suggestions; their comparison records
 remain local. This is additional reviewed evidence, not independent A2
 completion. No individual judge outcomes are published by this update.
 The independent human assessment and actual B1 team exercise remain open.
+
+## December 11 additional A2 reviewed comparison
+
+Five fresh live answers were collected without the automated
+judge. Misha reviewed and accepted AI-assisted assessments
+before the subsequent judge calls.
+
+The comparison achieved 5/5 agreement at the 0.70 semantic
+judge threshold. All five judge scores were 1.0.
+
+The g3 result illustrates the difference between semantic
+grounding and deterministic citation coverage.
+
+See [complete reviewed comparison](evidence/a2-reviewed-2026-12-11/README.md).
+
+This evidence is AI-assisted and does not replace the
+outstanding independent human assessment.
