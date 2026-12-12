@@ -1118,3 +1118,23 @@ three-person safety exercise.
 - Combined measured provider cost: $0.0313284.
 - Limitation: the same examples were used for prompt correction.
 - Evidence: docs/evidence/multimodal-2026-12-12/README.md.
+
+## December 12 - A2 human and semantic judge comparison
+
+- Driver: mishakakhniashvili.
+- Human assessor: Ana Balukhashvili.
+- AI assistance: ChatGPT prepared the evidence collection,
+  validation and comparison scripts and supplied comparison suggestions.
+- Task: preserve five fresh live answers and compare the
+  human-reviewed verdicts with the semantic judge.
+- Verification: original answers, retrieved sources and
+  completed review matched the preserved evidence hashes.
+- Result: 5/5 agreement; all semantic judge scores were 1.00.
+- Deterministic checks: 2/5 passed.
+- Decision: retain all existing golden requirements and
+  preserve the three deterministic failures.
+- Limitation: the reviewer reported making her own judgments
+  before consulting suggestions; initial unaided notes were
+  not separately preserved.
+- Evidence: docs/evidence/a2-human-judge-2026-12-12/README.md.
+- Repository review: pending.
