@@ -987,3 +987,24 @@ remains outstanding.
 Independent A2 assessment and the collaborative B1 exercise
 remain outstanding. Ordinary golden evaluation does not
 replace the team safety exercise.
+
+## December 12 live multimodal completion
+
+Misha completed the shared live multimodal demonstrations
+using four staged phone photographs.
+
+The baseline matched 1/4 expected routes because the model
+misclassified three project decision sheets as unrelated.
+
+A prompt-only classification correction improved the
+result to 4/4 on identical images and preprocessing.
+
+No confidence threshold or routing logic was changed.
+
+Eight real requests cost $0.0313284 in total.
+
+See [multimodal evidence](evidence/multimodal-2026-12-12/README.md).
+
+This evidence satisfies the observed clean and degraded
+demonstrations. It is separate from the Milestone 2 A2
+assessment and collaborative B1 exercise.

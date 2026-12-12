@@ -78,3 +78,30 @@ The offline tests use hand-written extractions that mirror these rows. They test
 - **Not yet verified:** a real clean and degraded extraction with a logged usage line (Lab 3 Checkpoints 1–2). This is deferred until provider calls are authorised again. The offline tests prove routing and validation only.
 - The schema and the evidence check do **not** prove the evidence text is really on the image. A model can still misread or invent text that matches its own value.
 - Out of scope: OCR services, multiple pages, handwriting, UI.
+
+## 8 · December 12 live verification
+
+Sections 5–7 describe the earlier offline checkpoint.
+
+The four staged phone photographs are now in tests/images/.
+Historical synthetic images are in tests/images/synthetic/.
+
+The degraded photograph has an obscured database field,
+rather than the misspelled fields of the synthetic fixture.
+
+Live extraction initially matched 1/4 expected routes.
+Explicit document-classification rules improved this to
+4/4 on identical inputs using the same model.
+
+The clean image was accepted and the degraded image
+was routed to review with an empty database field.
+
+The ambiguous image required confirmation and the
+unrelated image was rejected.
+
+Total measured provider cost: $0.0313284 for eight calls.
+
+See [live evidence](evidence/multimodal-2026-12-12/README.md).
+
+The confidence threshold remains 0.6. These four examples
+do not establish general vision accuracy.

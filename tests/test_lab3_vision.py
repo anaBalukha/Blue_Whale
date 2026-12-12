@@ -82,7 +82,7 @@ def test_value_contradicting_its_evidence_is_not_accepted():
 
 
 def test_degraded_text_with_corrected_value_is_not_accepted():
-    # Mirrors tests/images/degraded.jpg ("Database: P0stgreSQl").
+    # Mirrors the historical synthetic degraded fixture ("Database: P0stgreSQl").
     res = conf.decide(clean(database=field("PostgreSQL", "Database: P0stgreSQl", 0.95)))
     assert res["route"] == "review"
     assert res["flags"] == {"database": ["evidence_mismatch"]}

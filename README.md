@@ -366,3 +366,19 @@ streaming, and the free router were recorded on December 11, 2026.
 Live multimodal extraction, independent A2 assessment,
 the collaborative B1 exercise and general automatic
 conversation recovery remain outstanding.
+
+## December 12 live multimodal update
+
+The previously outstanding live image demonstrations
+have now been executed.
+
+Four staged phone photographs produced 1/4 correct
+routes before the prompt correction and 4/4 afterward.
+
+See [the complete experiment](docs/evidence/multimodal-2026-12-12/README.md).
+
+Earlier statements about pending live image verification
+describe historical checkpoints.
+
+The result is a four-example demonstration, not a
+general vision-accuracy benchmark.
