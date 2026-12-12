@@ -1,0 +1,256 @@
+{
+  "timestamp": "2026-12-12T15:46:37.639652+00:00",
+  "commit": "14228e75a3cd347b2a0c45d5941448795b2a7ef6",
+  "mode": "live",
+  "image_source": "photos",
+  "requested_model": "openai/gpt-4o-mini",
+  "maximum_model_calls": 4,
+  "items": [
+    {
+      "image": "clean.jpg",
+      "preprocessing": {
+        "original_sha256": "4aad09bbfe1e82129a7f96c2cb2bd723dd71ab002464e27b1f80464ecd027011",
+        "original_bytes": 545854,
+        "prepared_sha256": "d4b8cc93cec07dd1b6929650c1b66d57b3615832c45c5e79c3b169928425ce1f",
+        "prepared_bytes": 295136,
+        "width": 1024,
+        "height": 576,
+        "source_format": "JPEG",
+        "mime": "image/jpeg"
+      },
+      "expected_routes": [
+        "accepted"
+      ],
+      "status": "extracted",
+      "extraction": {
+        "document_type": "unrelated",
+        "project": {
+          "value": "Blue Whale",
+          "evidence": "Project: Blue Whale",
+          "confidence": 1.0
+        },
+        "database": {
+          "value": "PostgreSQL",
+          "evidence": "Database: PostgreSQL",
+          "confidence": 1.0
+        },
+        "framework": {
+          "value": "FastAPI",
+          "evidence": "Framework: FastAPI",
+          "confidence": 1.0
+        }
+      },
+      "routing": {
+        "route": "rejected",
+        "reasons": [
+          "This image was recognised as unrelated, not a project decision sheet. Upload a sheet listing project, database and framework."
+        ],
+        "flags": {},
+        "fields": {}
+      },
+      "route_matches": false,
+      "manual_evidence_review": "pending",
+      "wall_latency_ms": 5269,
+      "usage": [
+        {
+          "ts": "2026-12-12T15:46:42+00:00",
+          "kind": "chat",
+          "model": "openai/gpt-4o-mini",
+          "requested_model": "openai/gpt-4o-mini",
+          "tokens_in": 25772,
+          "tokens_out": 71,
+          "usage_available": true,
+          "cost_usd": 0.0039084,
+          "cost_source": "provider",
+          "latency_ms": 5231
+        }
+      ]
+    },
+    {
+      "image": "degraded.jpg",
+      "preprocessing": {
+        "original_sha256": "84bf28c95562a6f21ad8662a93b55085f4b1947ad87da4e3a8a1e92687d78b07",
+        "original_bytes": 577069,
+        "prepared_sha256": "47db533eed1861b5ebe0e12fdb9fa1979b6e7d9a9bc909a150a3b34365b376b9",
+        "prepared_bytes": 308124,
+        "width": 1024,
+        "height": 576,
+        "source_format": "JPEG",
+        "mime": "image/jpeg"
+      },
+      "expected_routes": [
+        "confirm",
+        "review"
+      ],
+      "status": "extracted",
+      "extraction": {
+        "document_type": "unrelated",
+        "project": {
+          "value": "Blue Whale",
+          "evidence": "Project: Blue Whale",
+          "confidence": 1.0
+        },
+        "database": {
+          "value": null,
+          "evidence": null,
+          "confidence": 0.0
+        },
+        "framework": {
+          "value": "FastAPI",
+          "evidence": "Framework: FastAPI",
+          "confidence": 1.0
+        }
+      },
+      "routing": {
+        "route": "rejected",
+        "reasons": [
+          "This image was recognised as unrelated, not a project decision sheet. Upload a sheet listing project, database and framework."
+        ],
+        "flags": {},
+        "fields": {}
+      },
+      "route_matches": false,
+      "manual_evidence_review": "pending",
+      "wall_latency_ms": 2119,
+      "usage": [
+        {
+          "ts": "2026-12-12T15:46:47+00:00",
+          "kind": "chat",
+          "model": "openai/gpt-4o-mini",
+          "requested_model": "openai/gpt-4o-mini",
+          "tokens_in": 25772,
+          "tokens_out": 66,
+          "usage_available": true,
+          "cost_usd": 0.0039054,
+          "cost_source": "provider",
+          "latency_ms": 2084
+        }
+      ]
+    },
+    {
+      "image": "ambiguous.jpg",
+      "preprocessing": {
+        "original_sha256": "1f1b0faaa746662d70b295156652636fb981edeb06ea4d2e7797843ae94e8a16",
+        "original_bytes": 509659,
+        "prepared_sha256": "ccccbeea28efc4fa56e0b454eeecdd93133cb2200e78cc12092380c1fc7deeaf",
+        "prepared_bytes": 218508,
+        "width": 1024,
+        "height": 576,
+        "source_format": "JPEG",
+        "mime": "image/jpeg"
+      },
+      "expected_routes": [
+        "confirm"
+      ],
+      "status": "extracted",
+      "extraction": {
+        "document_type": "unrelated",
+        "project": {
+          "value": "Blue Whale",
+          "evidence": "Project: Blue Whale",
+          "confidence": 1.0
+        },
+        "database": {
+          "value": "MongoDB or PostgreSQL",
+          "evidence": "Database: MongoDB or PostgreSQL",
+          "confidence": 1.0
+        },
+        "framework": {
+          "value": "FastAPI",
+          "evidence": "Framework: FastAPI",
+          "confidence": 1.0
+        }
+      },
+      "routing": {
+        "route": "rejected",
+        "reasons": [
+          "This image was recognised as unrelated, not a project decision sheet. Upload a sheet listing project, database and framework."
+        ],
+        "flags": {},
+        "fields": {}
+      },
+      "route_matches": false,
+      "manual_evidence_review": "pending",
+      "wall_latency_ms": 6181,
+      "usage": [
+        {
+          "ts": "2026-12-12T15:46:55+00:00",
+          "kind": "chat",
+          "model": "openai/gpt-4o-mini",
+          "requested_model": "openai/gpt-4o-mini",
+          "tokens_in": 25772,
+          "tokens_out": 76,
+          "usage_available": true,
+          "cost_usd": 0.0039114,
+          "cost_source": "provider",
+          "latency_ms": 6143
+        }
+      ]
+    },
+    {
+      "image": "not-applicable.jpg",
+      "preprocessing": {
+        "original_sha256": "74dd62c7fb17e0b65d4f4a1df18891a6d49022a7419f354c8a7ca3ec835fc00e",
+        "original_bytes": 675767,
+        "prepared_sha256": "d7aed494abe4dbdfb072095edb4b7886271efa8644195394237e5f67f2255517",
+        "prepared_bytes": 283078,
+        "width": 1024,
+        "height": 576,
+        "source_format": "JPEG",
+        "mime": "image/jpeg"
+      },
+      "expected_routes": [
+        "rejected"
+      ],
+      "status": "extracted",
+      "extraction": {
+        "document_type": "unrelated",
+        "project": {
+          "value": null,
+          "evidence": null,
+          "confidence": 0.0
+        },
+        "database": {
+          "value": null,
+          "evidence": null,
+          "confidence": 0.0
+        },
+        "framework": {
+          "value": null,
+          "evidence": null,
+          "confidence": 0.0
+        }
+      },
+      "routing": {
+        "route": "rejected",
+        "reasons": [
+          "This image was recognised as unrelated, not a project decision sheet. Upload a sheet listing project, database and framework."
+        ],
+        "flags": {},
+        "fields": {}
+      },
+      "route_matches": true,
+      "manual_evidence_review": "pending",
+      "wall_latency_ms": 4311,
+      "usage": [
+        {
+          "ts": "2026-12-12T15:47:01+00:00",
+          "kind": "chat",
+          "model": "openai/gpt-4o-mini",
+          "requested_model": "openai/gpt-4o-mini",
+          "tokens_in": 25772,
+          "tokens_out": 58,
+          "usage_available": true,
+          "cost_usd": 0.0039006,
+          "cost_source": "provider",
+          "latency_ms": 4274
+        }
+      ]
+    }
+  ],
+  "completed": 4,
+  "route_matches": 1,
+  "logged_requests": 4,
+  "known_logged_cost_usd": 0.0156258,
+  "unknown_cost_entries": 0
+}

@@ -1101,3 +1101,20 @@ three-person safety exercise.
 - Limitations: no paid model requests were made in these guard batches.
   Live prompt behavior and the actual team exercise remain separate.
 - Review and CI evidence will be linked after the PR is completed.
+
+## December 12 - Live vision classification correction
+
+- Driver: mishakakhniashvili.
+- Intended reviewer: anaBalukha.
+- AI assistance: ChatGPT prepared the experimental script,
+  diagnosed the classification issue and proposed the prompt correction.
+- Baseline: four successful live requests, one correct route.
+- Defect: project decision sheets classified as unrelated.
+- Correction: explicit document classification instructions.
+- Script issue: the initial file writer appended a literal newline
+  escape, causing import errors. Misha corrected it and reran the tests.
+- Verification: 502 product tests and 10/10 offline golden cases.
+- Live rerun: four correct routes on the same four photographs.
+- Combined measured provider cost: $0.0313284.
+- Limitation: the same examples were used for prompt correction.
+- Evidence: docs/evidence/multimodal-2026-12-12/README.md.

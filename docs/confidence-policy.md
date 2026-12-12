@@ -64,3 +64,21 @@ no flags                              → accepted
 - The thresholds have not been tuned on real images. No real extraction has been run since this rewrite.
 - Revisit the thresholds after the first twenty real images, and record the change in a decision record.
 - Passing the evidence check means the model's value matches the model's evidence. It does not prove either one is really on the image.
+
+## 7 · December 12 live verification
+
+The earlier statement that no real extraction had been
+run is historical.
+
+Real model outputs now demonstrate accepted, review,
+confirm and rejected routes on four staged photographs.
+
+The missing database remained empty in the degraded case.
+The ambiguous database alternatives required confirmation.
+
+The routing policy and threshold were unchanged.
+A highlighted draft is not trusted state or approval.
+
+See [live evidence](evidence/multimodal-2026-12-12/README.md).
+
+The four-image experiment does not calibrate confidence.

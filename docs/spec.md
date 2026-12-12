@@ -356,3 +356,14 @@ and external-text fencing at the documented model boundaries.
 The original product acceptance criteria remain unchanged.
 Fencing is not a guarantee of model obedience.
 General automatic conversation recovery remains incomplete.
+
+## December 12 live vision update
+
+Live clean, degraded, ambiguous and unrelated image
+demonstrations have been completed.
+
+Corrected result: 4/4 expected routes.
+
+The original product acceptance criteria remain unchanged.
+
+See [live multimodal evidence](evidence/multimodal-2026-12-12/README.md).
