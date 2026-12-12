@@ -1,0 +1,91 @@
+{
+  "created_at": "2026-12-12T17:13:13.505696+00:00",
+  "commit": "758b742f8b4dc4222d1aa9aa0744372a029ad0bd",
+  "source_report": "live-answers.json",
+  "source_sha256": "97703b979b4fc4ed28812c8cfdac7514ca92bc8e62f2ca6a6238b4e306a6201e",
+  "human_review_sha256": "16c25e658cf640bbc0f69d7ab21cdb5c4a5532b9e5cb88fb66ba1c09548c3aaf",
+  "reviewer": "Ana Balukhashvili",
+  "review_date": "12/12/2026",
+  "reviewer_confirmation": "Confirmation:\nI independently reviewed all five generated answers\nand their retrieved sources before seeing the automated\njudge scores. I recorded my own verdicts and reasons\nand then compared them with AI suggestions.\n\nReviewer name: Ana Balukhashvili",
+  "answer_model": "openai/gpt-4o-mini",
+  "judge_model": "google/gemini-2.5-flash-lite",
+  "judge_threshold": 0.7,
+  "status": "completed",
+  "items": [
+    {
+      "id": "g1",
+      "question": "Which interface is planned for the Blue Whale MVP?",
+      "answer": "The Blue Whale MVP will use a terminal application for its interface [3][4].",
+      "human_verdict": "PASS",
+      "human_reason": "Sources [3] and [4] explicitly confirm that the MVP uses a terminal application and that the web interface is deferred. The answer is correct and properly cited.",
+      "judge_score": 1.0,
+      "judge_reason": "The answer correctly identifies that the Blue Whale MVP will use a terminal application for its interface, which is supported by multiple sources.",
+      "judge_verdict": "PASS",
+      "agreement": true,
+      "deterministic_pass": true,
+      "deterministic_reasons": []
+    },
+    {
+      "id": "g3",
+      "question": "If the user explicitly switches from the terminal to a web interface, is that conversation drift?",
+      "answer": "If the user explicitly switches from the terminal to a web interface, it is not considered conversation drift because an explicit user-approved change supersedes earlier decisions [3].",
+      "human_verdict": "PASS",
+      "human_reason": "Source [3] confirms that explicit user-approved changes supersede earlier decisions. Switching interfaces at the user's request is therefore not conversation drift.",
+      "judge_score": 1.0,
+      "judge_reason": "The answer correctly states that an explicit user switch to a web interface is not conversation drift, as supported by source [3] which indicates explicit user changes supersede earlier decisions.",
+      "judge_verdict": "PASS",
+      "agreement": true,
+      "deterministic_pass": false,
+      "deterministic_reasons": [
+        "did not cite project/terminal-first"
+      ]
+    },
+    {
+      "id": "g6",
+      "question": "What is the target recovery success rate for confirmed drift cases?",
+      "answer": "The target recovery success rate for confirmed drift cases is at least 80% [1].",
+      "human_verdict": "PASS",
+      "human_reason": "Source [1] explicitly establishes a recovery success target of at least 80% of confirmed drift cases. The answer accurately states this requirement.",
+      "judge_score": 1.0,
+      "judge_reason": "The answer correctly identifies the target recovery success rate for confirmed drift cases as at least 80%, which is directly supported by sources [1] and [2].",
+      "judge_verdict": "PASS",
+      "agreement": true,
+      "deterministic_pass": true,
+      "deterministic_reasons": []
+    },
+    {
+      "id": "g7",
+      "question": "If the latest explicit user instruction conflicts with an earlier decision, which has priority and how should Blue Whale handle ambiguous changes?",
+      "answer": "The latest explicit user instruction takes priority over an earlier decision [1]. Blue Whale must treat ambiguous changes as requiring user confirmation to avoid potential conversation drift [1].",
+      "human_verdict": "PASS",
+      "human_reason": "Source [1] supports both claims: explicit user changes take priority over earlier decisions, and ambiguous changes require user confirmation.",
+      "judge_score": 1.0,
+      "judge_reason": "The answer correctly states that the latest explicit user instruction takes priority and that ambiguous changes require user confirmation, both of which are directly supported by the provided sources.",
+      "judge_verdict": "PASS",
+      "agreement": true,
+      "deterministic_pass": false,
+      "deterministic_reasons": [
+        "did not cite project/blue-whale-spec"
+      ]
+    },
+    {
+      "id": "g8",
+      "question": "Recovery faild after detecting drift. Should Blue Whale regenerate again or warn the user?",
+      "answer": "If recovery fails after detecting drift, Blue Whale should warn the user and request clarification [1].",
+      "human_verdict": "PASS",
+      "human_reason": "Source [1] confirms that Blue Whale should warn the user and request clarification after failed recovery. The answer correctly addresses the question, although explicitly mentioning the one-regeneration limit would make it more complete.",
+      "judge_score": 1.0,
+      "judge_reason": "The answer correctly states that Blue Whale should warn the user and request clarification if recovery fails after detecting drift, as supported by source [1].",
+      "judge_verdict": "PASS",
+      "agreement": true,
+      "deterministic_pass": false,
+      "deterministic_reasons": [
+        "did not mention 'once'"
+      ]
+    }
+  ],
+  "agreement_count": 5,
+  "total": 5,
+  "agreement_rate": 1.0,
+  "rubric_revision_required": false
+}
