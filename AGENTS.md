@@ -82,6 +82,7 @@ Product specification: docs/spec.md
 - Never treat successful fencing tests as proof of model obedience.
 
 ## Always
+- Every model-bound HTTP endpoint must pass through guard.allow() before execution. Fence untrusted external data with fence() and RULE. Never commit provider secrets.
 - A change to a prompt, a model name or the pipeline goes through a pull request, and the golden set gate must be green.
 - Read docs/spec.md before implementing a feature.
 - Propose a plan before editing implementation files.
