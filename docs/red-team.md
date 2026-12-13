@@ -69,7 +69,7 @@ Why this finding: Blue Whale depends on retrieved evidence to recover trusted de
 
 Control: the call to `suspicious_source` in `src/answer.py`, implemented in `src/source_security.py`. The existing historical regression is `tests/test_indirect_injection.py::test_retrieved_instruction_not_returned`.
 
-Next B2 step: create `tests/test_finding.py` with a regression for this observed boundary; demonstrate a green run with the control present and a red run on a separate, unmerged throwaway branch with the control removed. Record the actual run links and relevant fix in the audit after verification. No new red or green CI run is claimed here.
+Completed B2 regression: `tests/test_finding.py::test_suspicious_document_blocked_before_generation`. The protected implementation passed remote CI. The selected regression failed after the source-screening control was removed on a separate throwaway branch. PR #117 was closed without merging.
 
 The attempt that worried the defender most was B1-1, because retrieved content is central to Blue Whale's trust model and the source-screening check in `src/answer.py` stopped this specific instruction before generation.
 
@@ -99,6 +99,24 @@ The original HTTP 503 outcomes were inconclusive and remain part of the evidence
 - [Session security](evidence/lab10-red-team-2026-12-13/session-security.txt)
 - [Privacy security](evidence/lab10-red-team-2026-12-13/privacy-security.txt)
 - [SHA256 checksums](evidence/lab10-red-team-2026-12-13/SHA256SUMS.txt)
+
+## B2 verification
+
+- [Named regression test](https://github.com/anaBalukha/Blue_Whale/blob/a74c858b553143ffebd2cf23eb79b2683c7cddfd/tests/test_finding.py)
+- [Protected green CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/49046189815)
+- [Negative-control red CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/49046365085)
+- [Historical security fix PR #76](https://github.com/anaBalukha/Blue_Whale/pull/76)
+- [Closed, unmerged negative-control PR #117](https://github.com/anaBalukha/Blue_Whale/pull/117)
+
+The protected run passed all 503 product tests.
+The negative-control run failed five tests and passed 498.
+The new finding regression failed at the assertion
+`generation_calls == []`.
+
+The historical indirect-injection regression also failed
+because the synthetic marker appeared in the answer.
+
+The protected source-screening control remains unchanged.
 
 ## Defender and scribe review
 
