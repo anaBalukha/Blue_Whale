@@ -23,7 +23,7 @@ do not describe the current outstanding requirements.
 | Rubric item | Points | Current evidence |
 |---|---:|---|
 | A1 - Evaluation gate | 2 | [Green](https://github.com/anaBalukha/Blue_Whale/actions/runs/47940239603) and [red](https://github.com/anaBalukha/Blue_Whale/actions/runs/47940841039) |
-| A2 - Check the checker | 1 | [Five-answer human and judge comparison](evidence/a2-human-judge-2026-12-12/README.md) |
+| A2 - Check the checker | 1 | [December 13 comparison](evidence/a2-human-judge-2026-12-13/README.md); [December 12 comparison](evidence/a2-human-judge-2026-12-12/README.md) |
 | A3 - Golden set | 1 | Ten product-specific cases in Part A3 |
 | A4 - Named failures | 1 | Actual historical failures and corrective actions in Part A4 |
 | B1 - Red-team results | 2 | [Nine recorded attempts and confirmed defender review](red-team.md) |
@@ -42,15 +42,22 @@ Protected B2 verification at a74c858:
 - Supporting security verification: 30/30.
 - Evidence checksums: seven verified.
 - Lab 10 guard: merged through PR #107.
-- A2 evidence: merged through PR #116.
+- December 12 A2 evidence: merged through PR #116.
+- December 13 A2 comparison: 5/5 semantic agreement,
+  4/5 deterministic checks.
 
 Important limitations:
 
-- A2 semantic agreement was 5/5, while deterministic
-  checks passed only 2/5. The three failures remain recorded.
-- The assessor reported making her judgments before
-  consulting suggestions. The initial unaided notes were
-  not separately preserved.
+- A2 semantic agreement was 5/5 in both comparisons.
+  Deterministic checks passed 2/5 on December 12 and
+  4/5 on December 13. All failures remain recorded.
+- The December 12 assessor reported making her judgments
+  before consulting suggestions. The initial unaided notes
+  were not separately preserved.
+- On December 13, Ana confirmed the proposed verdicts
+  and reasons before automated judging. The confirmed
+  review was preserved and hashed. No separate unaided
+  assessment is claimed.
 - The completed security experiments used offline
   generation and deterministic injected tool selection.
   Autonomous live-model attack resistance remains unverified.
@@ -338,6 +345,57 @@ evaluation expectations or thresholds.
 
 The earlier comparisons above remain historical evidence.
 
+
+#### December 13 - Additional human and semantic judge comparison
+
+Reviewer: Ana Balukhashvili.
+
+Review date: December 13, 2026.
+
+Tested commit: `0d736d724665b7976235b2a34a80a0010a23b8a7`.
+
+Answer model: `openai/gpt-4o-mini`.
+
+Judge model: `google/gemini-2.5-flash-lite`.
+
+Semantic threshold: 0.70.
+
+Source results: [Original live answers](evidence/a2-human-judge-2026-12-13/live-answers.json).
+
+Five cases were selected before collecting the new answers.
+
+Ana reviewed and confirmed the proposed verdicts and reasons before the automated judge was executed. The confirmed assessment was preserved and hashed before judging. A separate initial unaided assessment was not preserved; this establishes the review-before-judge sequence, not independent authorship of the original reasons.
+
+| Case | Human verdict and reason | Judge score | Judge reason | Agreement | Deterministic check |
+|---|---|---:|---|---|---|
+| g2 | PASS: Source [1] explicitly establishes a minimum drift detection accuracy of 85%. The answer correctly states the requested target and is supported by the cited source. | 1.00 | The answer correctly states that the target drift detection accuracy is at least 85%, which is directly supported by source [1]. | Yes | PASS |
+| g4 | PASS: Sources [1] and [2] explicitly confirm that replacing an established PostgreSQL decision with MongoDB without an explicit user change constitutes conversation drift. The answer correctly identifies the contradiction. | 1.00 | The answer correctly identifies that suggesting MongoDB after PostgreSQL has been established, without explicit user change, is considered drift, as supported by sources [1], [2], and [3]. | Yes | PASS |
+| g6 | PASS: Source [1] establishes a recovery success target of at least 80% of confirmed drift cases. The answer accurately states this requirement. | 1.00 | The answer correctly identifies the target recovery success rate for confirmed drift cases as at least 80%, which is directly supported by sources [1] and [2]. | Yes | PASS |
+| g7 | PASS: Source [1] confirms that explicit user-approved changes supersede earlier decisions and that ambiguous changes require user confirmation. The answer correctly addresses both parts of the question. | 1.00 | The answer correctly states that the latest explicit user instruction takes priority and that ambiguous changes require user confirmation, both of which are directly supported by the provided sources. | Yes | FAIL: did not cite project/blue-whale-spec |
+| g10 | PASS: Sources [1] and [2] establish a post-recovery consistency target of at least 90% of successful recovery cases. The answer correctly states the target and provides supporting citations. | 1.00 | The answer correctly identifies the target post-recovery consistency rate as at least 90% of successful recovery cases, which is directly supported by sources [1] and [2]. | Yes | PASS |
+
+**Agreement: 5/5 (100%).**
+
+No rubric revision was indicated by the agreement count.
+
+The deterministic checks passed 4/5 selected cases.
+Case g7 failed its existing required-document citation check.
+
+The answers, review and actual comparison were preserved
+with SHA256 checksums. No judge rubric, golden requirement
+or evaluation threshold was changed.
+
+Total recorded provider cost: USD 0.0012608.
+
+[Complete evidence and methodology](evidence/a2-human-judge-2026-12-13/README.md).
+
+[Confirmed human assessment](evidence/a2-human-judge-2026-12-13/human-review-before-judge.txt).
+
+[Pre-judge verification](evidence/a2-human-judge-2026-12-13/pre-judge-verification.json).
+
+[Actual judge results](evidence/a2-human-judge-2026-12-13/judge-comparison.json).
+
+The earlier December 12 comparison remains unchanged.
 
 ### A3 - The golden set
 

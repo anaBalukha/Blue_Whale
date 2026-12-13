@@ -1171,3 +1171,29 @@ three-person safety exercise.
   session identities and unrecorded total collaborative
   planning/review duration.
 - Production changes: none in the final evidence branch.
+
+## December 13 - Additional A2 comparison
+
+- Driver: mishakakhniashvili.
+- Human reviewer: Ana Balukhashvili.
+- Task: collect five fresh live answers and compare the
+  confirmed human assessment with the semantic judge.
+- Tooling: ChatGPT prepared the execution and validation
+  scripts and proposed assessment wording for review.
+- Initial issue: the live index rebuild returned HTTP 400
+  before any answers were collected.
+- Correction: reuse an existing live embedding index after
+  checking the embedding model and all 40 corpus chunks.
+- Review: Ana confirmed all five proposed verdicts and
+  reasons before the automated judge was executed.
+- Verification: original answers, review packet and
+  confirmed assessment were hashed before judging.
+- Result: 5/5 semantic agreement and 4/5 deterministic checks.
+- Remaining failure: g7 did not cite project/blue-whale-spec.
+- Decision: retain the original golden requirements and
+  unchanged 0.70 semantic threshold.
+- Limitation: a separate initial unaided assessment was
+  not preserved for this comparison.
+- Combined recorded provider cost: USD 0.0012608.
+- Evidence: docs/evidence/a2-human-judge-2026-12-13/README.md.
+- Production implementation changes: none.

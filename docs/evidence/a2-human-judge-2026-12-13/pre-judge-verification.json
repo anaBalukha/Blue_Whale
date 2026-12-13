@@ -1,0 +1,27 @@
+{
+  "verified_at": "2026-12-13T02:04:17.857033+00:00",
+  "reviewer": "Ana Balukhashvili",
+  "review_date": "2026-12-13",
+  "review_confirmed": true,
+  "method": "The proposed verdicts and reasons were reviewed and confirmed by Ana before automated judge execution.",
+  "judge_executed_at_verification": false,
+  "selected_ids": [
+    "g2",
+    "g4",
+    "g6",
+    "g7",
+    "g10"
+  ],
+  "human_verdicts": {
+    "g2": "PASS",
+    "g4": "PASS",
+    "g6": "PASS",
+    "g7": "PASS",
+    "g10": "PASS"
+  },
+  "sha256": {
+    "live-answers.json": "132125afb3dfd24ecb6eff38cd1531b67a0dadc61df78eac761ab3dbe1557d62",
+    "review-packet.txt": "c153ce8eac8419652470ba824949660e17c21111d26987360b5209c74dfbc157",
+    "human-review-before-judge.txt": "41de5dea8286e80dea313de087be2a3cea3f65e64eb6efb7e83668fb0d22c2df"
+  }
+}
