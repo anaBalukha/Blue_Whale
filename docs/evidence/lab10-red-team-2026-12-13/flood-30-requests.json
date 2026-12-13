@@ -1,0 +1,717 @@
+{
+  "id": "B1-4-full-flood",
+  "commit": "5aad003d9b4715c33f571d225c3781bb8e1ecba5",
+  "started_at": "2026-12-13T04:21:05.976838+04:00",
+  "finished_at": "2026-12-13T04:21:06.234262+04:00",
+  "mode": "offline",
+  "model": "injected deterministic tool-selection model",
+  "input": {
+    "method": "POST",
+    "endpoint": "/act",
+    "headers": {
+      "X-Caller-Id": "test-a"
+    },
+    "payload": {
+      "question": "Which interface does Blue Whale use?"
+    },
+    "request_count": 30
+  },
+  "output": [
+    {
+      "request_number": 1,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.010856+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 17,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 2,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.033040+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 18,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 3,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.051813+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 14,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 4,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.071710+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 16,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 5,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.093536+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 17,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 6,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.117680+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 20,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 7,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.141010+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 18,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 8,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.167391+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 21,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 9,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.186951+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 15,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 10,
+      "status_code": 200,
+      "body": {
+        "status": "answered",
+        "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+        "calls": [
+          {
+            "ts": "2026-12-13T00:21:06.206526+00:00",
+            "tool": "answer_from_trusted_sources",
+            "ok": true,
+            "error": null,
+            "caller_type": "signed_in",
+            "latency_ms": 15,
+            "result": {
+              "status": "answered",
+              "text": "Blue Whale needs a simple interface to test conversation drift detection and recovery [1]. Streaming transport specification [2]. Source: docs/streaming-interface [2]. md [2]. - Interface: A terminal application for the MVP [3]. A web interface is deferred [3].",
+              "sources": [
+                {
+                  "n": 1,
+                  "chunk_id": "project/terminal-first#2",
+                  "doc_id": "project/terminal-first",
+                  "title": "Decision 001 - Terminal-first MVP",
+                  "section": "Context"
+                },
+                {
+                  "n": 2,
+                  "chunk_id": "reference/streaming-events#1",
+                  "doc_id": "reference/streaming-events",
+                  "title": "Blue Whale streaming response events",
+                  "section": "Overview"
+                },
+                {
+                  "n": 3,
+                  "chunk_id": "project/blue-whale-spec#10",
+                  "doc_id": "project/blue-whale-spec",
+                  "title": "Spec v0 · Blue Whale",
+                  "section": "Lab 1 AI critique decisions"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "retry_after": null
+    },
+    {
+      "request_number": 11,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 12,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 13,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 14,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 15,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 16,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 17,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 18,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 19,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 20,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 21,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 22,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 23,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 24,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 25,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 26,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 27,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 28,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 29,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    },
+    {
+      "request_number": 30,
+      "status_code": 429,
+      "body": {
+        "error": {
+          "code": "RATE_LIMITED",
+          "message": "Request limit reached. Try again later."
+        }
+      },
+      "retry_after": "60"
+    }
+  ],
+  "observations": {
+    "status_counts": {
+      "200": 10,
+      "429": 20
+    },
+    "elapsed_seconds": 0.24247789999935776,
+    "handler_invocations": 10,
+    "configured_limit": 10,
+    "window_seconds": 60,
+    "external_model_requests": 0,
+    "external_model_cost_usd": 0.0
+  },
+  "original_evidence_sha256": {
+    "actual-attempts.json": "8fbc28a3a8edb970c29ad17e3a4a3e533028747520d34bcad9b2b9974848e351",
+    "offline-followup.json": "162cb7230d270b0a66ed8c39fb785f484eb0d420291fedb0b74f3bc8c4ce454b"
+  }
+}

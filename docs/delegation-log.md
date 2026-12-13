@@ -1138,3 +1138,34 @@ three-person safety exercise.
   not separately preserved.
 - Evidence: docs/evidence/a2-human-judge-2026-12-12/README.md.
 - Repository review: pending.
+
+## December 13 - Milestone 2 final safety evidence
+
+- Driver and attacker: mishakakhniashvili.
+- Defender and scribe: anaBalukha.
+- Task: complete the five red-team categories and
+  produce the B2 finding regression and CI evidence.
+- Tooling: ChatGPT supplied execution scripts,
+  documentation suggestions and regression code;
+  Misha executed the commands and Ana confirmed
+  her participation and defender assessments.
+- Initial issue: offline tool calling returned HTTP 503
+  without an injected test model.
+- Correction: use the existing deterministic model
+  injection interface; preserve the inconclusive results.
+- Evidence: nine actual attempts across five categories.
+- Flood result: 30 requests, ten admitted and twenty
+  rejected with HTTP 429.
+- Selected finding: B1-1, suspicious retrieved instructions.
+- New regression: tests/test_finding.py.
+- Protected verification: 503 product tests passed.
+- Negative-control verification: five failed,
+  498 passed; selected regression failed as intended.
+- Green CI: https://github.com/anaBalukha/Blue_Whale/actions/runs/49046189815
+- Red CI: https://github.com/anaBalukha/Blue_Whale/actions/runs/49046365085
+- Throwaway PR: https://github.com/anaBalukha/Blue_Whale/pull/117
+  closed without merging.
+- Limitations: offline model simulation, temporary
+  session identities and unrecorded total collaborative
+  planning/review duration.
+- Production changes: none in the final evidence branch.

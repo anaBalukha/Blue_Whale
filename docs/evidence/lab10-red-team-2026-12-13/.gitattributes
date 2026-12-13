@@ -1,0 +1,7 @@
+actual-attempts.json -text whitespace=cr-at-eol
+offline-followup.json -text whitespace=cr-at-eol
+flood-30-requests.json -text whitespace=cr-at-eol
+document-security.txt -text whitespace=cr-at-eol
+guard-security.txt -text whitespace=cr-at-eol
+session-security.txt -text whitespace=cr-at-eol
+privacy-security.txt -text whitespace=cr-at-eol

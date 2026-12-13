@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\misha\Blue_Whale\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\misha\Blue_Whale_M2_Part_B
+configfile: pytest.ini
+plugins: anyio-4.15.1
+collecting ... collected 5 items
+
+tests/test_privacy_deletion.py::test_status_does_not_delete_logs PASSED  [ 20%]
+tests/test_privacy_deletion.py::test_delete_requires_confirmation PASSED [ 40%]
+tests/test_privacy_deletion.py::test_confirmed_delete_removes_operational_logs PASSED [ 60%]
+tests/test_privacy_deletion.py::test_repeated_deletion_is_safe PASSED    [ 80%]
+tests/test_privacy_deletion.py::test_prune_removes_only_expired_records PASSED [100%]
+
+============================== 5 passed in 0.12s ==============================
