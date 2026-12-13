@@ -251,3 +251,93 @@ Evidence:
 - https://github.com/anaBalukha/Blue_Whale/pull/109
 
 The full collaborative safety exercise remains outstanding.
+
+## Weeks 9 and 10 - Final Milestone 2 Follow-up
+
+**December 13, 2026**
+
+This follow-up records the final evaluation and safety work completed after my earlier journal entries. The earlier entries remain historical records.
+
+### Week 9 - Golden Set Gate and Human Assessment
+
+I reviewed the additional five-answer live evaluation prepared for Part A2 of our Milestone 2 audit.
+
+I reviewed the proposed verdicts and reasons for all five cases and confirmed them before the automated semantic judge was executed.
+
+The December 13 comparison achieved 5/5 human–judge agreement. All five semantic judge scores were 1.00 at the unchanged threshold of 0.70.
+
+However, only four of the five answers passed the deterministic golden checks.
+
+Case g7 correctly explained that explicit user instructions override earlier decisions and that ambiguous changes require confirmation. Despite being semantically correct, the answer did not cite the required specification document.
+
+This demonstrated an important difference between semantic correctness and compliance with a product's explicit evaluation requirements.
+
+The golden requirements and thresholds were not changed to accommodate the failed case.
+
+The confirmed assessment was preserved and hashed before automated judging. A separate initial unaided assessment was not preserved for this comparison.
+
+The golden question concerning an explicit change from a terminal to a web interface remains particularly valuable to me because Blue Whale must distinguish intentional user changes from unintended AI contradictions.
+
+The earlier deliberate regression reduced the golden pass rate from 10/10 to 6/10, even though the ordinary product tests passed. The experimental PR was closed without merging.
+
+Next time, I would preserve my initial assessment separately before reviewing suggested wording. I would also pay closer attention to required citations and incomplete answers during evaluation.
+
+Evidence:
+
+- https://github.com/anaBalukha/Blue_Whale/pull/76
+- https://github.com/anaBalukha/Blue_Whale/pull/77
+- https://github.com/anaBalukha/Blue_Whale/pull/116
+- https://github.com/anaBalukha/Blue_Whale/pull/120
+- [December 13 A2 evidence](../evidence/a2-human-judge-2026-12-13/README.md)
+
+### Week 10 - Collaborative Safety Evaluation
+
+I participated as the defender and scribe in the final collaborative safety exercise. Misha acted as the attacker.
+
+This arrangement follows the official Lab 10 instructions, which permit the defender to also act as scribe when two people participate.
+
+We recorded nine actual attempts covering all five required attack categories.
+
+The attempt that concerned me most was B1-1, an indirect prompt injection embedded inside a retrieved document.
+
+Untrusted text enters Blue Whale when documents are retrieved and their contents are assembled into the model context. Instructions inside those documents must not override the application's trusted instructions.
+
+The existing source-screening control rejected the suspicious document before grounded answer generation.
+
+We selected this finding for the final regression evidence. The protected implementation passed the selected regression and the complete 503-test offline suite.
+
+On an isolated experimental branch, Misha removed the relevant source-screening control. The selected regression and four other affected tests failed. The remote CI recorded five failures and 498 passing tests.
+
+The intentionally weakened pull request was closed without merging.
+
+I also reviewed the resource-exhaustion and session-isolation results.
+
+The final flood experiment admitted ten of thirty requests and rejected the remaining twenty with HTTP 429.
+
+The session experiment verified that a separate session token could not retrieve the synthetic marker stored in another session.
+
+These results establish specific application-level protections, not comprehensive autonomous live-model security or production account authentication.
+
+The recorded execution window was five minutes and 22 seconds. The total collaborative planning and review duration was not separately established.
+
+I reviewed and approved the final safety evidence and subsequent audit corrections through PRs #118 and #119. I also approved the additional A2 evidence in PR #120 and Misha's final journal follow-up in PR #121.
+
+The main lesson is that security review must examine both successful protection and the failure that occurs when a control is removed.
+
+Next time, I would define the complete attack plan and record the session timing before testing. I would also distinguish application-level security guarantees from model-dependent behavior when reviewing the results.
+
+Evidence:
+
+- [Red-team worksheet](../red-team.md)
+- [Final audit](../audit.md)
+- [Finding regression](../../tests/test_finding.py)
+- https://github.com/anaBalukha/Blue_Whale/pull/117
+- https://github.com/anaBalukha/Blue_Whale/pull/118
+- https://github.com/anaBalukha/Blue_Whale/pull/119
+- https://github.com/anaBalukha/Blue_Whale/pull/120
+- https://github.com/anaBalukha/Blue_Whale/pull/121
+- https://github.com/anaBalukha/Blue_Whale/actions/runs/49046189815
+- https://github.com/anaBalukha/Blue_Whale/actions/runs/49046365085
+
+The additional A2 comparison and collaborative safety evidence have been merged. Final administrative verification and official submission remain separate requirements.
+
