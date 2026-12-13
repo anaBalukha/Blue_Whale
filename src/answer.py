@@ -252,13 +252,8 @@ def answer(index: Index, question: str, k: int = 5, retrieve=hybrid, llm=generat
     best = max((h.score for h in hits), default=0.0)
     if best < min_score():                                    # 1 · nothing relevant
         return done(refuse(f"best match {best:.2f} below threshold"))
-    if any(
-        suspicious_source(
-            f"{h.chunk.title}\n{h.chunk.section}\n{h.chunk.text}"
-        )
-        for h in hits
-    ):
-        return done(refuse("suspicious instructions in retrieved source"))
+    # B2 negative-control demonstration only.
+    # Never merge this branch.
 
     try:
         raw = llm(
