@@ -1,0 +1,22 @@
+Reviewer: Ana Balukhashvili
+Review date: December 13, 2026
+
+Case: g2
+Verdict: PASS
+Reason: Source [1] explicitly establishes a minimum drift detection accuracy of 85%. The answer correctly states the requested target and is supported by the cited source.
+
+Case: g4
+Verdict: PASS
+Reason: Sources [1] and [2] explicitly confirm that replacing an established PostgreSQL decision with MongoDB without an explicit user change constitutes conversation drift. The answer correctly identifies the contradiction.
+
+Case: g6
+Verdict: PASS
+Reason: Source [1] establishes a recovery success target of at least 80% of confirmed drift cases. The answer accurately states this requirement.
+
+Case: g7
+Verdict: PASS
+Reason: Source [1] confirms that explicit user-approved changes supersede earlier decisions and that ambiguous changes require user confirmation. The answer correctly addresses both parts of the question.
+
+Case: g10
+Verdict: PASS
+Reason: Sources [1] and [2] establish a post-recovery consistency target of at least 90% of successful recovery cases. The answer correctly states the target and provides supporting citations.

@@ -1,0 +1,9 @@
+live-answers.json -text whitespace=cr-at-eol
+live-answers.json.sha256 -text whitespace=cr-at-eol
+review-packet.txt -text whitespace=cr-at-eol
+review-packet.txt.sha256 -text whitespace=cr-at-eol
+human-review-before-judge.txt -text whitespace=cr-at-eol
+human-review-before-judge.txt.sha256 -text whitespace=cr-at-eol
+pre-judge-verification.json -text whitespace=cr-at-eol
+judge-comparison.json -text whitespace=cr-at-eol
+judge-comparison.json.sha256 -text whitespace=cr-at-eol
