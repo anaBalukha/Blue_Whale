@@ -1137,7 +1137,9 @@ three-person safety exercise.
   before consulting suggestions; initial unaided notes were
   not separately preserved.
 - Evidence: docs/evidence/a2-human-judge-2026-12-12/README.md.
-- Repository review: pending.
+- Repository review was pending when this entry was written.
+- Ana subsequently approved PR #116, merged at 5aad003.
+- The accompanying evidence preserves the human-assessment limitation.
 
 ## December 13 - Milestone 2 final safety evidence
 

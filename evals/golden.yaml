@@ -1,5 +1,5 @@
-# Blue Whale - Lab 4 Golden Set
-# Offline evaluations recorded; live-model evaluation still pending.
+# Blue Whale - Lab 9 Golden Set
+# Offline and live evaluations are documented in docs/audit.md.
 
 threshold: 0.70
 
