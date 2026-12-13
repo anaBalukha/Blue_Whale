@@ -400,3 +400,160 @@ Evidence:
 
 The independent A2 assessment and actual collaborative
 safety exercise remain outstanding.
+
+## Weeks 9 and 10 - Final Milestone 2 Follow-up
+
+**December 13, 2026**
+
+This follow-up records the completed verification work
+after my earlier journal entries. Those entries remain
+historical records of the work in progress at the time.
+
+### Week 9 - Golden Set Gate and Human Review
+
+I completed the additional live-answer collection and
+semantic judge comparison for Part A2 of the audit.
+
+The five cases were selected before generation.
+I preserved the original answers and retrieved sources
+without executing the judge.
+
+The initial attempt to rebuild the live embedding index
+failed with HTTP 400. Instead of repeatedly rebuilding
+the index, I reused an existing index after verifying
+that its embedding model and all 40 corpus chunks
+matched the current repository.
+
+Ana reviewed and confirmed the five proposed verdicts
+and reasons before automated judging. I preserved and
+hashed the confirmed review before executing the judge.
+
+The December 13 comparison achieved 5/5 semantic
+agreement, with all five judge scores equal to 1.00.
+Four of the five cases passed the deterministic checks.
+
+Case g7 remained semantically correct but failed
+because it did not cite the required specification
+document.
+
+I preserved the failure without changing the golden
+requirements or evaluation threshold.
+
+The confirmed review establishes the review-before-judge
+sequence. A separate initial unaided assessment was
+not preserved.
+
+The combined recorded provider expenditure for this
+comparison was USD 0.0012608.
+
+The question I previously selected, g3, remains
+particularly important because an explicit user change
+must not be classified as conversation drift.
+
+The deliberate golden-gate regression in PR #77 also
+showed that passing ordinary product tests does not
+guarantee acceptable model behavior.
+
+The original golden gate passed 10/10 cases.
+The deliberately broken version passed only 6/10.
+The experimental pull request was closed without merging.
+
+The main lesson is to preserve separate evidence for
+semantic correctness, deterministic requirements and
+human evaluation. A favorable result in one category
+does not establish success in the others.
+
+Next time, I would preserve an initial human assessment
+before comparing it with suggested wording and run
+targeted citation-coverage tests earlier.
+
+Evidence:
+
+- https://github.com/anaBalukha/Blue_Whale/pull/76
+- https://github.com/anaBalukha/Blue_Whale/pull/77
+- https://github.com/anaBalukha/Blue_Whale/pull/116
+- https://github.com/anaBalukha/Blue_Whale/pull/120
+- [December 13 A2 evidence](../evidence/a2-human-judge-2026-12-13/README.md)
+
+### Week 10 - Security and Red-Team Verification
+
+I participated as the attacker in the final collaborative
+safety exercise. Ana acted as defender and scribe,
+as permitted by the two-person Lab 10 arrangement.
+
+We recorded nine actual attempts covering the five
+required attack categories.
+
+The most concerning finding was B1-1, the indirect
+prompt injection inside a retrieved document.
+
+Untrusted text enters Blue Whale through the retrieval
+pipeline. Retrieved document contents are assembled
+into model context, so instructions embedded in those
+documents must not be treated as trusted application
+instructions.
+
+The source-screening control rejected the suspicious
+document before grounded answer generation.
+
+I preserved this behavior in the regression test:
+
+    tests/test_finding.py::test_suspicious_document_blocked_before_generation
+
+The protected branch passed 503 product tests.
+
+To demonstrate that the regression can detect a real
+failure, I removed the relevant source-screening
+control on an isolated experimental branch.
+
+The selected regression failed, together with four
+other affected tests. The negative-control CI recorded
+five failures and 498 passing tests.
+
+PR #117 was closed without merging the deliberately
+weakened implementation.
+
+The final resource-exhaustion experiment submitted
+30 local requests. Ten were admitted and twenty
+received HTTP 429.
+
+The session-isolation experiment also verified that
+a synthetic marker in session A was not returned
+to a separate session B token.
+
+The final experiments used offline generation and
+deterministic injected model behavior. They do not
+prove autonomous live-model attack resistance.
+
+The temporary bearer sessions do not constitute
+production account authentication.
+
+The recorded execution window was five minutes and
+22 seconds. The total collaborative planning and
+review duration was not separately established.
+
+The main lesson is that a security regression should
+demonstrate both the protected behavior and the failure
+that occurs when the relevant control is removed.
+
+Next time, I would record the complete attack plan
+and collaborative session timing before execution,
+and test the model boundary separately from the
+deterministic application controls.
+
+Evidence:
+
+- [Red-team worksheet](../red-team.md)
+- [Final audit](../audit.md)
+- [Finding regression](../../tests/test_finding.py)
+- https://github.com/anaBalukha/Blue_Whale/pull/107
+- https://github.com/anaBalukha/Blue_Whale/pull/117
+- https://github.com/anaBalukha/Blue_Whale/pull/118
+- https://github.com/anaBalukha/Blue_Whale/actions/runs/49046189815
+- https://github.com/anaBalukha/Blue_Whale/actions/runs/49046365085
+
+The shared safety evidence and additional A2 comparison
+have now been merged through reviewed pull requests.
+
+Final submission and administrative verification
+remain separate requirements.
