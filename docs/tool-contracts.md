@@ -160,7 +160,13 @@ The tool must work through normal function calling and the existing MCP server.
 
 ## answer_from_trusted_sources
 
-Status: Implemented and offline-tested. External host and live model verification pending.
+Status: Implemented and offline-tested. Scoped live function-calling and local stdio MCP demonstrations were completed on December 11, 2026.
+
+The function-calling demonstration used an injected real paid gateway. The local MCP demonstration discovered four tools and returned a live grounded answer.
+
+These demonstrations do not establish strict end-to-end grounding or live compatibility with every external MCP host. Third-party host verification of this shared tool remains unestablished.
+
+[Live feature evidence](evidence/live-features-2026-12-11/README.md).
 
 This tool is separate from the three individual HW2 tools.
 

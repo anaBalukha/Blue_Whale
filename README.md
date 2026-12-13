@@ -9,7 +9,7 @@ suggestions contradict previously confirmed decisions.
 - Bounded decision-summary recovery (separate pilot path).
 - Hybrid BM25/vector retrieval from trusted project documents.
 - Grounded answers, citation validation and safe refusals.
-- Lab 3 multimodal extraction and confidence routing (offline validation corrections merged in PR #106; live image verification pending).
+- Lab 3 multimodal extraction and confidence routing (offline corrections in PR #106; live phone-photo verification in PR #115).
 - Strict tool contracts and shared execution gates.
 - Bounded tool-calling loop with a maximum of three model rounds.
 - Four read-only tools exposed through MCP and function calling.
@@ -65,7 +65,7 @@ See [tool contracts](docs/tool-contracts.md) and
 - Automatic interception and recovery of arbitrary ordinary chat responses.
 - Held-out natural-language conversation evaluation and full state extraction.
 - Production deployment.
-- Real-model multimodal extraction and routing verification.
+- Held-out multimodal accuracy evaluation and confidence calibration.
 
 The structured comparison benchmark and bounded recovery pilot do not
 establish unrestricted natural-language conversation recovery accuracy.
@@ -377,8 +377,44 @@ routes before the prompt correction and 4/4 afterward.
 
 See [the complete experiment](docs/evidence/multimodal-2026-12-12/README.md).
 
-Earlier statements about pending live image verification
-describe historical checkpoints.
+The December 12 implementation checkpoint above describes the status before the live image experiments.
 
 The result is a four-example demonstration, not a
 general vision-accuracy benchmark.
+
+## December 13 Milestone 2 verification
+
+Submission baseline: `d3223f3`.
+
+- Full product regression: 503/503 passed.
+- Offline golden evaluation: 10/10 at threshold 0.70.
+- Trusted corpus: 40 indexed chunks.
+- December 12 A2 comparison: 5/5 semantic agreement
+  and 2/5 deterministic acceptance.
+- December 13 A2 comparison: 5/5 semantic agreement
+  and 4/5 deterministic acceptance.
+- Lab 10: nine recorded safety attempts covering
+  all five required attack categories.
+- Selected regression: suspicious retrieved instructions
+  blocked before grounded answer generation.
+- Evidence integrity: 21/21 checksums verified.
+
+[Safety and Evaluation Audit](docs/audit.md) |
+[December 13 A2 evidence](docs/evidence/a2-human-judge-2026-12-13/README.md) |
+[Red-team worksheet](docs/red-team.md) |
+[Regression test](tests/test_finding.py) |
+[Verified baseline CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/49057198636)
+
+The audit records the limitations of the human assessment,
+offline security testing and collaborative execution timing.
+
+The broader security scan found no leaks in the available
+Git history. This is not a guarantee about inaccessible
+or deleted references.
+
+The bounded recovery pilot does not establish unrestricted
+natural-language conversation recovery accuracy.
+
+This checkpoint describes the verified submission baseline.
+Subsequent documentation maintenance does not change that
+historical baseline.

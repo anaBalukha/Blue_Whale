@@ -38,7 +38,7 @@ by trusted documents.
 - Provider: OpenRouter.
 - Retriever: hybrid vector similarity and BM25. The historical offline baseline used k=3. The current verified offline evaluation uses k=5.
 - Initial experimental threshold: 0.70 (offline baseline 1/5). Runtime default: 0.25; the recorded 4/5 run used BLUE_WHALE_MIN_SCORE=0.30.
-- Offline tuning: the historical k=3 run passed 4/5. The corrected multi-document generator passed 5/5 at k=5 with BLUE_WHALE_MIN_SCORE=0.30. See Decision 003 and the committed result files. Three subsequent local live evaluations passed 9/10 cases on the earlier corpus. Successful remote live evaluation and live verification of the expanded corpus remain pending.
+- Offline tuning: the historical k=3 run passed 4/5. The corrected multi-document generator passed 5/5 at k=5 with BLUE_WHALE_MIN_SCORE=0.30. See Decision 003 and the committed result files. Three subsequent local live evaluations passed 9/10 cases on the earlier corpus. Subsequent remote live evaluations of the expanded corpus are recorded below and in docs/audit.md.
 - Record the embedding model used to build each index.
 
 ## 4. Answering
@@ -74,5 +74,16 @@ Next action: Ask the user to clarify or confirm the decision.
 - AC5: The five-case live golden evaluation reaches
   a pass rate of at least 0.70.
 
-Status: Retrieval, citation checking and refusals are implemented and offline-tested.
-Three completed local live evaluations are preserved under docs/evidence/lab9/. The expanded corpus has not yet been evaluated with real models.
+Status: Retrieval, citation checking and refusals are implemented and verified through offline tests and scoped live evaluations.
+
+Three historical local live evaluations are preserved under docs/evidence/lab9/.
+
+The expanded 40-chunk corpus was subsequently evaluated with real models. The December 12 post-guard remote live run passed 7/10 golden cases at the unchanged 0.70 threshold.
+
+The December 13 five-answer A2 comparison achieved 5/5 semantic agreement and 4/5 deterministic acceptance. This selected sample is not a full ten-case evaluation.
+
+The required-document citation and answer-completeness failures remain documented in the audit.
+
+The automatic pull-request golden gate is offline. Live evaluation uses a separate manually dispatched workflow.
+
+[Remote live CI](https://github.com/anaBalukha/Blue_Whale/actions/runs/48898875202) | [A2 comparison](evidence/a2-human-judge-2026-12-13/README.md) | [Audit](audit.md)

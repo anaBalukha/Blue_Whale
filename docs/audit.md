@@ -208,7 +208,7 @@ Results: [Live Run 2](evidence/lab9/live-run-2.json).
 
 Review methodology: human-approved, AI-assisted.
 Additional human-reviewed AI-assisted evidence is recorded below.
-Independent blind assessment was pending at this historical checkpoint. See the December 12 comparison below for the latest evidence.
+Independent blind assessment was pending at this historical checkpoint. See the December 12 and December 13 comparisons below for the subsequent evidence and documented methodology limitations.
 
 | Item | Human-approved verdict and reason | Judge score | Judge reason | Agreement |
 |---|---|---:|---|---|
